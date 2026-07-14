@@ -1,5 +1,0 @@
-2026/07/13-16:56:20.816 4254 Creating DB D:\projects\approval_workflow_web\.chrome-manual\21-attachments-security-14332-1783936576253\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/07/13-16:56:20.843 4254 Reusing MANIFEST D:\projects\approval_workflow_web\.chrome-manual\21-attachments-security-14332-1783936576253\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/07/13-16:56:21.717 6728 Level-0 table #5: started
-2026/07/13-16:56:21.729 6728 Level-0 table #5: 682905 bytes OK
-2026/07/13-16:56:21.733 6728 Delete type=0 #3
