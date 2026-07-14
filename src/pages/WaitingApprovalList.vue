@@ -78,6 +78,10 @@
                   Amount
                   <span class="sort-icon" v-if="sortKey === 'Amount'">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
                 </th>
+                <th @click="sortBy('ApproveStatus')">
+                  Status
+                  <span class="sort-icon" v-if="sortKey === 'ApproveStatus'">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                </th>
                 <th @click="sortBy('StepName')">
                   Step
                   <span class="sort-icon" v-if="sortKey === 'StepName'">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
@@ -87,7 +91,7 @@
             </thead>
             <tbody>
               <tr v-if="paginatedRows.length === 0">
-                <td colspan="8" class="no-data">No pending approvals</td>
+                <td colspan="9" class="no-data">No pending approvals</td>
               </tr>
               <tr
                 v-for="row in paginatedRows"
@@ -100,7 +104,8 @@
                 <td>{{ row.RequesterName || row.RequesterUsername || '-' }}</td>
                 <td>{{ row.RequesterDepartment || '-' }}</td>
                 <td class="text-right-amount">{{ formatNumber(row.Amount) }}</td>
-                <td>{{ row.StepName || '-' }}</td>
+                <td>{{ displayRowStatus(row) }}</td>
+                <td>{{ flowStepLabel(row.StepName) }}</td>
                 <td class="action-col">
                   <button class="icon-btn open-btn" @click.stop="openApproval(row)">Open</button>
                 </td>
@@ -199,37 +204,257 @@
               </div>
               <div class="form-row">
                 <label>Document No.</label>
-                <input :value="detail.DocNo || '-'" readonly />
+                <input :value="detail.DocNo || '-'" class="doc-no-input" readonly />
               </div>
             </div>
 
-            <div class="textarea-block">
-              <label>Project Title Description</label>
-              <textarea :value="detail.ProjectTitle || '-'" readonly></textarea>
-            </div>
+            <template v-if="!isCompareForm && !isFreeForm">
+              <div class="textarea-block">
+                <label>Project Title Description</label>
+                <textarea :value="detail.ProjectTitle || '-'" readonly></textarea>
+              </div>
 
-            <div class="form-row spacing-top">
-              <label>Pay-in to bank account</label>
-              <input :value="detail.BankInfo || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Notification e-mail</label>
-              <input :value="detail.NotifyEmail || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Remark</label>
-              <input :value="detail.Remark || '-'" readonly />
-            </div>
+              <div class="form-row spacing-top">
+                <label>Pay-in to bank account of : Bank Name</label>
+                <input :value="(detail.BankInfo || '').split('\n')[0] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Account Number</label>
+                <input :value="(detail.BankInfo || '').split('\n')[1] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Notification e-mail</label>
+                <input :value="detail.NotifyEmail || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Remark</label>
+                <input :value="detail.Remark || '-'" readonly />
+              </div>
+            </template>
+
+            <template v-if="isFreeForm">
+              <div class="form-row">
+                <label>Urgency</label>
+                <input :value="detailFreeFormMeta.urgency === 'urgent' ? 'Urgent' : 'Normal'" readonly />
+              </div>
+              <div class="form-row">
+                <label>Subject</label>
+                <input :value="detail.ProjectTitle || detailFreeFormMeta.subject || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>To</label>
+                <input :value="detailFreeFormMeta.to || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>CC.</label>
+                <input :value="freeFormData.ccList.map((c) => c.Name).join(', ') || '-'" readonly />
+              </div>
+              <div class="textarea-block">
+                <label>Details</label>
+                <div class="freeform-readonly-html" v-html="detailFreeFormDetailsHtml"></div>
+              </div>
+            </template>
           </div>
 
           <div class="item-section">
-            <table class="item-table">
+            <!-- Settlement summary -->
+            <div v-if="isAdvanceSettlement" class="settl-summary">
+              <div class="settl-row"><span class="settl-lbl">Ref.Advance No.</span><span class="settl-val">{{ detailAdvMeta.refNo || '-' }}</span></div>
+              <div class="settl-row settl-adv"><span class="settl-lbl">ADVANCED</span><span class="settl-val">{{ formatNumber(detailAdvMeta.advancedAmount) }}</span></div>
+              <div class="settl-row settl-exp"><span class="settl-lbl">EXPENSES</span><span class="settl-val">{{ formatNumber(settlExpenses) }}</span></div>
+              <div class="settl-row settl-ret"><span class="settl-lbl">Return/Add To Guardforce</span><span class="settl-val">{{ formatNumber(Math.abs(settlReturn)) }}{{ settlReturn < 0 ? ' (Add)' : '' }}</span></div>
+            </div>
+
+            <!-- Settlement items -->
+            <table v-if="isAdvanceSettlement" class="item-table">
+              <thead>
+                <tr>
+                  <th style="width:10%">DATE</th>
+                  <th style="width:46%">DESCRIPTION</th>
+                  <th style="width:12%" class="text-center">AMOUNT</th>
+                  <th style="width:10%" class="text-center">VAT 7%</th>
+                  <th style="width:9%" class="text-center">( WHT )</th>
+                  <th style="width:13%" class="text-center">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in detail.Items || []" :key="item.Id || index">
+                  <td>{{ item.ItemDate || '-' }}</td>
+                  <td>{{ item.ItemDescription || '-' }}</td>
+                  <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
+                  <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
+                  <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(settlExpenses) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <!-- DAR Cost/AD/NBV table -->
+            <table v-else-if="isDar" class="dar-cost-table">
+              <thead>
+                <tr>
+                  <th style="width:20%"></th>
+                  <th style="width:27%" class="text-center">Original Cost</th>
+                  <th style="width:27%" class="text-center">Revaluation</th>
+                  <th style="width:26%" class="text-center">Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dar-row-lbl">Cost :</td>
+                  <td class="text-right-amount">{{ darCostOrig ? formatNumber(darCostOrig) : '-' }}</td>
+                  <td class="text-right-amount">{{ darCostReval ? formatNumber(darCostReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ darCostBal ? formatNumber(darCostBal) : '-' }}</td>
+                </tr>
+                <tr>
+                  <td class="dar-row-lbl">AD :</td>
+                  <td class="text-right-amount">{{ darAdOrig ? formatNumber(darAdOrig) : '-' }}</td>
+                  <td class="text-right-amount">{{ darAdReval ? formatNumber(darAdReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ darAdBal ? formatNumber(darAdBal) : '-' }}</td>
+                </tr>
+                <tr class="dar-nbv-row">
+                  <td class="dar-row-lbl fw-bold">NBV :</td>
+                  <td class="text-right-amount fw-bold">{{ darNbvOrig ? formatNumber(darNbvOrig) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ darNbvReval ? formatNumber(darNbvReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ darNbvBal ? formatNumber(darNbvBal) : '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Compare Form (Price Comparison) -->
+            <div v-else-if="isCompareForm" class="compare-form-section">
+              <div class="form-grid">
+                <div class="form-row">
+                  <label>Category</label>
+                  <input :value="detailCompareMeta.category || '-'" readonly />
+                </div>
+                <div class="form-row">
+                  <label>Currency</label>
+                  <input :value="detailCompareMeta.currency || '-'" readonly />
+                </div>
+              </div>
+
+              <table class="item-table compare-table">
+                <thead>
+                  <tr>
+                    <th style="width:3%">No</th>
+                    <th style="width:9%">Item Code</th>
+                    <th style="width:22%">Description</th>
+                    <th style="width:6%">Unit</th>
+                    <th style="width:6%">Qty</th>
+                    <th style="width:6%">Current Price</th>
+                    <th v-for="vendor in compareData.vendors" :key="`vh-${vendor.Id}`" colspan="2" class="text-center">
+                      {{ vendor.VendorName || '-' }}
+                    </th>
+                    <th style="width:6%">Price Variance %</th>
+                  </tr>
+                  <tr>
+                    <th colspan="6"></th>
+                    <template v-for="vendor in compareData.vendors" :key="`vsub-${vendor.Id}`">
+                      <th class="text-center">Price</th>
+                      <th class="text-center">Total</th>
+                    </template>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(item, index) in compareData.items" :key="item.Id || index">
+                    <td class="text-center">{{ index + 1 }}</td>
+                    <td>{{ item.ItemCode || '-' }}</td>
+                    <td>{{ item.Description || '-' }}</td>
+                    <td>{{ item.Unit || '-' }}</td>
+                    <td class="text-right-amount">{{ item.Quantity ? formatNumber(item.Quantity) : '-' }}</td>
+                    <td class="text-right-amount">{{ item.CurrentPrice ? formatNumber(item.CurrentPrice) : '-' }}</td>
+                    <template v-for="vendor in compareData.vendors" :key="`vp-${vendor.Id}`">
+                      <td class="text-right-amount">{{ formatNumber(getItemVendorPrice(item, vendor.Id)) }}</td>
+                      <td class="text-right-amount">{{ formatNumber(getItemVendorTotal(item, vendor.Id)) }}</td>
+                    </template>
+                    <td class="text-right-amount">{{ item.PriceVariancePercent != null ? formatNumber(item.PriceVariancePercent) : '-' }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">Total</td>
+                    <template v-for="vendor in compareData.vendors" :key="`vt-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(compareVendorTotal(vendor.Id)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">VAT ({{ formatNumber(detail.VatRate) }}%)</td>
+                    <template v-for="vendor in compareData.vendors" :key="`vvat-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(compareVendorVat(vendor.Id)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">Grand Total</td>
+                    <template v-for="vendor in compareData.vendors" :key="`vgt-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(compareVendorGrandTotal(vendor.Id)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <table class="item-table compare-terms-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%">Terms</th>
+                    <th v-for="vendor in compareData.vendors" :key="`term-h-${vendor.Id}`" class="text-center">
+                      {{ vendor.VendorName || '-' }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">Payment Term</td>
+                    <td v-for="vendor in compareData.vendors" :key="`pt-${vendor.Id}`">{{ vendor.PaymentTerm || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Warranty</td>
+                    <td v-for="vendor in compareData.vendors" :key="`wr-${vendor.Id}`">{{ vendor.Warranty || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Delivery Lead Time</td>
+                    <td v-for="vendor in compareData.vendors" :key="`dl-${vendor.Id}`">{{ vendor.DeliveryLeadTime || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Price Validity</td>
+                    <td v-for="vendor in compareData.vendors" :key="`pv-${vendor.Id}`">{{ vendor.PriceValidity || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Remark</td>
+                    <td v-for="vendor in compareData.vendors" :key="`rk-${vendor.Id}`">{{ vendor.Remark || '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="textarea-block">
+                <label>Procurement Comment ความเห็นของแผนกจัดซื้อ</label>
+                <textarea :value="detailCompareMeta.procurementComment || '-'" readonly></textarea>
+              </div>
+            </div>
+
+            <!-- Standard items -->
+            <table v-else class="item-table">
               <thead>
                 <tr>
                   <th style="width: 5%">No</th>
-                  <th style="width: 55%">Project Description</th>
-                  <th style="width: 10%">Qty</th>
-                  <th style="width: 15%">Price</th>
+                  <th :style="{ width: isFreeForm ? '33%' : '55%' }">{{ isFreeForm ? 'Description' : 'Project Description' }}</th>
+                  <th style="width: 8%">Qty</th>
+                  <th style="width: 12%">Price</th>
+                  <th v-if="isFreeForm" style="width: 10%">Unit</th>
+                  <th v-if="isFreeForm" style="width: 15%">Remark</th>
                   <th style="width: 15%">Amount</th>
                 </tr>
               </thead>
@@ -239,13 +464,23 @@
                   <td>{{ item.ItemDescription || '-' }}</td>
                   <td class="text-right-amount">{{ Number(item.Qty || 0) }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
+                  <td v-if="isFreeForm">{{ item.Unit || '-' }}</td>
+                  <td v-if="isFreeForm">{{ item.Remark || '-' }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="4" class="text-end fw-bold">Total:</td>
-                  <td class="text-right-amount fw-bold">{{ formatNumber(detail.Amount) }}</td>
+                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.subTotalAmount) }}</td>
+                </tr>
+                <tr>
+                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(detailVatSummary.vatRate) }}%):</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.vatAmount) }}</td>
+                </tr>
+                <tr>
+                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.totalAmount) }}</td>
                 </tr>
               </tfoot>
             </table>
@@ -264,8 +499,8 @@
             <div class="attach-label">Attach File</div>
             <div class="attach-card" v-for="file in attachmentRows" :key="file.name">
               <div class="file-display">
-                <a :href="`${API_BASE}/uploads/${file.name}`" target="_blank" class="file-name">{{
-                  file.name
+                <a :href="`${API_BASE}/uploads/${file.name}`" target="_blank" class="file-name" :title="file.name">{{
+                  file.displayName
                 }}</a>
               </div>
             </div>
@@ -305,7 +540,7 @@
                 <tr v-for="action in detail.Actions" :key="action.action_id">
                   <td>{{ formatDateTime(action.action_at) }}</td>
                   <td>{{ action.ActorName || action.ActorUsername || '-' }}</td>
-                  <td>{{ action.action }}</td>
+                  <td>{{ normalizeApprovalStatus(action.action) }}</td>
                   <td>{{ action.remark || '-' }}</td>
                 </tr>
               </tbody>
@@ -335,6 +570,19 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import { fetchJson } from '@/services/api'
+import { notifyError, notifySuccess, notifyWarning, runConfirmedAction } from '@/services/notify'
+import {
+  normalizeApprovalStatus,
+  normalizeOptionalApprovalStatus,
+  normalizeWorkflowStepName,
+  workflowStatusSymbol,
+  groupWorkflowSteps,
+} from '@/utils/workflowText'
+import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
+import { attachmentRowsFromRecord } from '@/utils/fileUtils'
+import { getDetailVatSummary } from '@/utils/financialUtils'
+import { resolveTemplateKey } from '@/utils/reportTemplate'
+import DOMPurify from 'dompurify'
 
 const router = useRouter()
 const API_BASE = import.meta.env.VITE_API_APP_URL
@@ -375,25 +623,9 @@ const formatNumber = (value) =>
     maximumFractionDigits: 2,
   })
 
-const formatDateForUI = (value) => {
-  if (!value) return '-'
-  const date = new Date(value)
-  const dd = String(date.getDate()).padStart(2, '0')
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const yyyy = date.getFullYear()
-  return `${dd}-${mm}-${yyyy}`
-}
+const displayRowStatus = (row) =>
+  normalizeOptionalApprovalStatus(row.ApproveStatus) || normalizeOptionalApprovalStatus(row.DocStatus) || '-'
 
-const formatDateTime = (value) => {
-  if (!value) return '-'
-  const date = new Date(value)
-  const dd = String(date.getDate()).padStart(2, '0')
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const yyyy = date.getFullYear()
-  const hh = String(date.getHours()).padStart(2, '0')
-  const mi = String(date.getMinutes()).padStart(2, '0')
-  return `${dd}/${mm}/${yyyy} ${hh}:${mi}`
-}
 
 const handleAuthError = (err) => {
   if (err?.status !== 401) return false
@@ -405,11 +637,13 @@ const handleAuthError = (err) => {
 }
 
 const rowStatuses = (row) =>
-  [row.ApproveStatus, row.DocStatus].map((value) => String(value || '').trim()).filter(Boolean)
+  [displayRowStatus(row), normalizeOptionalApprovalStatus(row.DocStatus)]
+    .map((value) => String(value || '').trim())
+    .filter(Boolean)
 
 const statusOptions = computed(() =>
   availableStatuses.value.length
-    ? availableStatuses.value
+    ? [...new Set(availableStatuses.value.map((status) => normalizeOptionalApprovalStatus(status)).filter(Boolean))]
     : [...new Set(rows.value.flatMap((row) => rowStatuses(row)))]
 )
 
@@ -440,8 +674,18 @@ const sortedRows = computed(() => {
   if (!sortKey.value) return filteredRows.value
 
   return [...filteredRows.value].sort((a, b) => {
-    const valueA = sortKey.value === 'RequesterName' ? a.RequesterName || a.RequesterUsername || '' : a[sortKey.value] ?? ''
-    const valueB = sortKey.value === 'RequesterName' ? b.RequesterName || b.RequesterUsername || '' : b[sortKey.value] ?? ''
+    const valueA =
+      sortKey.value === 'RequesterName'
+        ? a.RequesterName || a.RequesterUsername || ''
+        : sortKey.value === 'ApproveStatus'
+          ? displayRowStatus(a)
+          : a[sortKey.value] ?? ''
+    const valueB =
+      sortKey.value === 'RequesterName'
+        ? b.RequesterName || b.RequesterUsername || ''
+        : sortKey.value === 'ApproveStatus'
+          ? displayRowStatus(b)
+          : b[sortKey.value] ?? ''
     const numberA = Number(valueA)
     const numberB = Number(valueB)
     const bothNumbers = !Number.isNaN(numberA) && !Number.isNaN(numberB) && valueA !== '' && valueB !== ''
@@ -474,20 +718,53 @@ const pageNumbers = computed(() => {
 
 const activeDocTypeId = computed(() => {
   if (!detail.value) return null
-  const value = detail.value.DocTypeId ?? detail.value.DocType
-  const numeric = Number(value)
-  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) {
-    return numeric
-  }
-  return docTypes.value.find((item) => item.DocType === String(value))?.Id ?? null
+  return resolveDocTypeId(detail.value)
 })
 
+const resolveDocTypeId = (record) => {
+  const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
+  const numeric = Number(value)
+  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) return numeric
+
+  const label = String(record?.DocTypeName ?? record?.DocumentType ?? record?.DocType ?? '').trim()
+  return docTypes.value.find((item) => String(item.DocType).trim() === label)?.Id ?? null
+}
+
 const attachmentRows = computed(() => {
-  if (!detail.value) return []
-  return [detail.value.File1, detail.value.File2, detail.value.File3, detail.value.File4]
-    .filter(Boolean)
-    .map((name) => ({ name }))
+  return attachmentRowsFromRecord(detail.value)
 })
+const detailVatSummary = computed(() => getDetailVatSummary(detail.value, detail.value?.Items || []))
+const isAdvanceSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'advancesettlement')
+const isDar = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'dar')
+const isCompareForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'compareform')
+const isFreeForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'freeform')
+const detailAdvMeta = computed(() => { try { return JSON.parse(detail.value?.AdvanceMeta || '{}') } catch { return {} } })
+const detailCompareMeta = computed(() => { try { return JSON.parse(detail.value?.CompareMeta || '{}') } catch { return {} } })
+const detailFreeFormMeta = computed(() => { try { return JSON.parse(detail.value?.FreeFormMeta || '{}') } catch { return {} } })
+const detailFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(detailFreeFormMeta.value.details || ''))
+const freeFormData = ref({ ccList: [], approvers: [] })
+const compareData = ref({ vendors: [], items: [] })
+const getItemVendorPrice = (item, vendorId) => item.prices?.find((p) => p.vendorId === vendorId)?.price || 0
+const getItemVendorTotal = (item, vendorId) => item.prices?.find((p) => p.vendorId === vendorId)?.total || 0
+const compareVendorTotal = (vendorId) =>
+  (compareData.value.items || []).reduce((sum, item) => sum + getItemVendorTotal(item, vendorId), 0)
+const compareVendorVat = (vendorId) => compareVendorTotal(vendorId) * (Number(detail.value?.VatRate || 0) / 100)
+const compareVendorGrandTotal = (vendorId) => compareVendorTotal(vendorId) + compareVendorVat(vendorId)
+const settlExpenses = computed(() => (detail.value?.Items || []).reduce((s, item) => {
+  const amt = Number(item.Amount ?? 0)
+  const vat = Number(item.VatAmount ?? 0)
+  return s + amt + vat - Number(item.WHT ?? 0)
+}, 0))
+const settlReturn = computed(() => Number(detailAdvMeta.value.advancedAmount || 0) - Number(detailAdvMeta.value.expenses || 0))
+const darCostOrig  = computed(() => Number(detailAdvMeta.value.darCostOrig  ?? 0))
+const darCostReval = computed(() => Number(detailAdvMeta.value.darCostReval ?? 0))
+const darAdOrig    = computed(() => Number(detailAdvMeta.value.darAdOrig    ?? 0))
+const darAdReval   = computed(() => Number(detailAdvMeta.value.darAdReval   ?? 0))
+const darCostBal   = computed(() => darCostOrig.value + darCostReval.value)
+const darAdBal     = computed(() => darAdOrig.value + darAdReval.value)
+const darNbvOrig   = computed(() => darCostOrig.value + darAdOrig.value)
+const darNbvReval  = computed(() => darCostReval.value + darAdReval.value)
+const darNbvBal    = computed(() => darCostBal.value + darAdBal.value)
 
 const flowSteps = computed(() => {
   if (!detail.value) return []
@@ -502,9 +779,9 @@ const flowSteps = computed(() => {
     status: 'CREATED',
   }
 
-  const visibleSteps = (detail.value.Steps || []).filter((step) => step.status !== 'SKIPPED')
+  const visibleSteps = (detail.value.Steps || []).filter((step) => step.status !== 'SKIPPED' && step.status !== 'APPROVED_BY_OTHER')
 
-  return [createdStep, ...visibleSteps]
+  return groupWorkflowSteps([createdStep, ...visibleSteps])
 })
 
 const nextPage = () => {
@@ -563,12 +840,38 @@ const loadData = async () => {
   }
 }
 
+const loadCompareData = async (approvalId) => {
+  if (!approvalId) return
+  try {
+    compareData.value = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/compare-data`)
+  } catch (err) {
+    console.error('Failed to load compare data', err)
+    compareData.value = { vendors: [], items: [] }
+  }
+}
+
+const loadFreeFormData = async (approvalId) => {
+  if (!approvalId) return
+  try {
+    freeFormData.value = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/free-form-data`)
+  } catch (err) {
+    console.error('Failed to load free form data', err)
+    freeFormData.value = { ccList: [], approvers: [] }
+  }
+}
+
 const loadDetail = async (id) => {
   detailLoading.value = true
   detailError.value = ''
   detail.value = null
   try {
     detail.value = await fetchJson(`${API_BASE}/api/approvals/${id}`)
+    if (resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'compareform') {
+      await loadCompareData(id)
+    }
+    if (resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'freeform') {
+      await loadFreeFormData(id)
+    }
   } catch (err) {
     console.error('Load waiting approval detail failed:', err)
     if (!handleAuthError(err)) {
@@ -597,31 +900,58 @@ const closeModal = () => {
 const submitAction = async (action) => {
   if (!detail.value || actionLoading.value) return
   if ((action === 'REJECT' || action === 'RETURN') && !remark.value.trim()) {
-    alert('Please enter a remark before proceeding.')
+    notifyWarning('Please enter a remark before proceeding.')
     return
   }
 
   actionLoading.value = true
   try {
-    const result = await fetchJson(`${API_BASE}/api/approvals/${detail.value.Id}/action`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+    const confirmed = await runConfirmedAction(
+      {
+        confirmMessage:
+          action === 'APPROVE'
+            ? 'Approve this document?'
+            : action === 'REJECT'
+              ? 'Reject this document?'
+              : 'Return this document to the requester?',
+        confirmOptions: {
+          confirmLabel: action === 'APPROVE' ? 'Approve' : action === 'REJECT' ? 'Reject' : 'Return',
+        },
+        loadingMessage:
+          action === 'APPROVE'
+            ? 'Approving document...'
+            : action === 'REJECT'
+              ? 'Rejecting document...'
+              : 'Returning document...',
       },
-      body: JSON.stringify({
-        action,
-        remark: remark.value,
-      }),
-    })
+      () =>
+        fetchJson(`${API_BASE}/api/approvals/${detail.value.Id}/action`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            action,
+            remark: remark.value,
+            stepId: selectedRow.value?.StepId || null,
+          }),
+        })
+    )
+    if (!confirmed.confirmed) return
 
-    // alert(`ดำเนินการสำเร็จ: ${result.result || action}`)
-    alert(`Approve Successfully`)
+    const successMessage =
+      action === 'RETURN'
+        ? 'Return to Requestor successfully'
+        : action === 'REJECT'
+          ? 'Rejected successfully'
+          : 'Approved successfully'
+    notifySuccess(successMessage)
     closeModal()
     await loadData()
   } catch (err) {
     console.error('Approval action failed:', err)
     if (!handleAuthError(err)) {
-      alert(err.message || 'Action failed.')
+      notifyError(err.message || 'Action failed.')
     }
   } finally {
     actionLoading.value = false
@@ -638,39 +968,9 @@ const flowNodeClass = (step) => {
   return 'waiting'
 }
 
-const flowSymbol = (step) => {
-  if (step.status === 'CREATED') return '✓'
-  if (step.status === 'APPROVED') return '✓'
-  if (step.status === 'PENDING') return '•'
-  if (step.status === 'REJECTED') return '!'
-  if (step.status === 'RETURNED') return '↺'
-  if (step.status === 'SKIPPED') return '»'
-  return '○'
-}
+const flowSymbol = (step) => workflowStatusSymbol(step.status)
 
-const flowStepLabel = (stepName) => {
-  const label = String(stepName || '').trim()
-  const exactMap = {
-    'หัวหน้างานอนุมัติ': 'Manager Approval',
-    'เลขานายใหญ่อนุมัติ': 'Director Secretary Approval',
-    'Director อนุมัติ': 'Director Approval',
-    'CEO อนุมัติ': 'CEO Approval',
-    'CFO อนุมัติ': 'CFO Approval',
-    'ผู้จัดการบัญชีอนุมัติ': 'Accounting Manager Approval',
-    'ผู้จัดการจัดซื้ออนุมัติ': 'Purchasing Manager Approval',
-  }
-
-  if (exactMap[label]) return exactMap[label]
-
-  return label
-    .replace('หัวหน้างาน', 'Manager')
-    .replace('เลขานายใหญ่', 'Director Secretary')
-    .replace('ผู้จัดการบัญชี', 'Accounting Manager')
-    .replace('ผู้จัดการจัดซื้อ', 'Purchasing Manager')
-    .replace('ผู้อำนวยการ', 'Director')
-    .replace(/\s*อนุมัติ/g, ' Approval')
-    .trim()
-}
+const flowStepLabel = (stepName) => normalizeWorkflowStepName(stepName)
 
 const flowTrackStyle = (steps) => {
   const visibleSteps = Array.isArray(steps) ? steps : []
@@ -707,6 +1007,17 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.freeform-readonly-html {
+  border: 1px solid #cfd8d4;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 80px;
+  font-size: 13px;
+  background: #f8faf9;
+}
+.freeform-readonly-html :deep(p) {
+  margin: 0 0 6px;
+}
 .page-shell {
   display: flex;
   flex-direction: column;
@@ -759,7 +1070,7 @@ onMounted(async () => {
 
 .modern-table {
   width: 100%;
-  min-width: 960px;
+  min-width: 1120px;
   border-collapse: collapse;
 }
 
@@ -779,6 +1090,12 @@ onMounted(async () => {
   padding: 10px 12px;
   font-size: 13px;
   border-top: 1px solid #e6ece9;
+}
+.modern-table th:first-child,
+.modern-table td:first-child {
+  width: 160px;
+  min-width: 160px;
+  white-space: nowrap;
 }
 
 .modern-table tbody tr:nth-child(even) {
@@ -1103,6 +1420,12 @@ onMounted(async () => {
   background: #fff;
 }
 
+.doc-no-input {
+  background: #f1f3f2 !important;
+  color: #52615a;
+  cursor: not-allowed;
+}
+
 .spacing-top {
   margin-top: 10px;
 }
@@ -1141,6 +1464,19 @@ onMounted(async () => {
 .remark-section {
   margin-top: 22px;
 }
+
+.settl-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.settl-row { display: flex; align-items: center; gap: 8px; background: #f8faf9; border: 1px solid #cde0d4; border-radius: 6px; padding: 6px 12px; }
+.settl-lbl { font-weight: 700; font-size: 12px; color: #244131; white-space: nowrap; }
+.settl-val { font-size: 13px; font-weight: 600; }
+.settl-adv .settl-lbl { color: #1a6b3c; }
+.settl-exp .settl-lbl { color: #b55a00; }
+.settl-ret .settl-lbl { color: #0055a5; }
+.dar-cost-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.dar-cost-table th { background: #dce8e0; font-size: 12px; font-weight: 700; padding: 6px 10px; border: 1px solid #c0d6c8; }
+.dar-cost-table td { border: 1px solid #d0ddd5; padding: 5px 10px; vertical-align: middle; font-size: 13px; }
+.dar-row-lbl { font-weight: 700; white-space: nowrap; }
+.dar-nbv-row td { border-top: 2px solid #6a9e80 !important; background: #f3f8f5; }
 
 .item-table {
   width: 100%;

@@ -1,366 +1,45 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { manualContent } from '../src/content/manualContent.js'
 
 const root = process.cwd()
 const screenshotsDir = path.join(root, 'docs', 'manual', 'screenshots')
 const buildRoot = path.join(root, 'docs', 'manual', 'build')
+const docsOutputDir = path.join(root, 'docs', 'manual', 'output')
+const publicOutputDir = path.join(root, 'public', 'manual', 'output')
 
-const screenshots = {
-  login: '01-login.png',
-  dashboardRequester: '02-dashboard-requester.png',
-  dashboardApprover: '03-dashboard-approver.png',
-  approvalRequests: '04-approval-requests.png',
-  createDocument: '05-create-document-modal.png',
-  editReturned: '06-edit-returned-document.png',
-  pendingApprovals: '07-pending-approvals.png',
-  pendingDetail: '08-pending-approval-detail.png',
-  history: '09-approval-history.png',
-  historyDetail: '10-history-detail.png',
-  publicApprove: '11-public-approve.png',
+const figureFiles = {
+  '/manual/screenshots/01-login.png': '01-login.png',
+  '/manual/screenshots/02-dashboard-requester.png': '02-dashboard-requester.png',
+  '/manual/screenshots/03-dashboard-approver.png': '03-dashboard-approver.png',
+  '/manual/screenshots/04-approval-requests.png': '04-approval-requests.png',
+  '/manual/screenshots/05-create-document-modal.png': '05-create-document-modal.png',
+  '/manual/screenshots/06-edit-returned-document.png': '06-edit-returned-document.png',
+  '/manual/screenshots/07-pending-approvals.png': '07-pending-approvals.png',
+  '/manual/screenshots/08-pending-approval-detail.png': '08-pending-approval-detail.png',
+  '/manual/screenshots/09-approval-history.png': '09-approval-history.png',
+  '/manual/screenshots/10-history-detail.png': '10-history-detail.png',
+  '/manual/screenshots/11-public-approve.png': '11-public-approve.png',
+  '/manual/screenshots/12-template-list.png': '12-template-list.png',
+  '/manual/screenshots/13-template-form.png': '13-template-form.png',
+  '/manual/screenshots/14-user-management.png': '14-user-management.png',
+  '/manual/screenshots/15-document-type-picker.png': '15-document-type-picker.png',
+  '/manual/screenshots/16-approver2-config.png': '16-approver2-config.png',
+  '/manual/screenshots/17-application-logs.png': '17-application-logs.png',
+  '/manual/screenshots/18-report-view.png': '18-report-view.png',
+  '/manual/screenshots/19-user-manual.png': '19-user-manual.png',
+  '/manual/screenshots/20-public-acknowledge.png': '20-public-acknowledge.png',
+  '/manual/screenshots/21-attachments-security.png': '21-attachments-security.png',
 }
 
 const manuals = {
   th: {
     output: 'Approval-Workflow-System-User-Manual-TH',
-    title: 'คู่มือการใช้งานระบบ Approval Workflow System',
-    subtitle:
-      'เอกสารฉบับนี้จัดทำจากหน้าจอใช้งานจริงของระบบ ณ วันที่ 24 มีนาคม 2026 เพื่ออธิบายขั้นตอนการใช้งานสำหรับผู้สร้างเอกสาร ผู้อนุมัติ และผู้ใช้งานที่รับลิงก์จากอีเมล',
-    sections: [
-      {
-        title: '1. ภาพรวมระบบและบทบาทผู้ใช้งาน',
-        intro:
-          'ระบบ Approval Workflow System ใช้สำหรับสร้างเอกสารคำขอ ส่งเอกสารเข้ากระบวนการอนุมัติ ติดตามสถานะ และอนุมัติผ่านหน้าในระบบหรือผ่านลิงก์จากอีเมล',
-        notes: [
-          'Requester ใช้สำหรับสร้าง แก้ไข และติดตามเอกสารของตนเอง',
-          'Approver ใช้สำหรับตรวจสอบเอกสารที่รอการดำเนินการ และสามารถ Approve, Reject หรือ Return ได้',
-          'ผู้รับลิงก์จากอีเมลสามารถเปิดหน้า Public Approval เพื่ออนุมัติจากลิงก์โดยตรง',
-        ],
-      },
-      {
-        title: '2. หน้าเข้าสู่ระบบ (Login)',
-        intro:
-          'หน้าจอเข้าสู่ระบบประกอบด้วยช่อง Username, Password และปุ่ม Sign In สำหรับเข้าสู่ระบบด้วยบัญชีผู้ใช้งานที่ได้รับสิทธิ์',
-        steps: [
-          'กรอก Username และ Password ให้ถูกต้อง',
-          'กดปุ่ม Sign In เพื่อเข้าสู่ระบบ',
-          'หากข้อมูลไม่ถูกต้อง ระบบจะแสดงข้อความผิดพลาดบนหน้าจอ',
-        ],
-        figure: { caption: 'รูปที่ 1 หน้าเข้าสู่ระบบ', file: screenshots.login },
-      },
-      {
-        title: '3. หน้า Dashboard ของผู้สร้างเอกสาร',
-        intro:
-          'เมื่อเข้าสู่ระบบด้วยบทบาท Requester ระบบจะแสดง Dashboard ที่สรุปเอกสารของแผนก การ์ดสรุป และรายการกิจกรรมล่าสุด',
-        steps: [
-          'ตรวจสอบการ์ดสรุปยอดด้านบนของหน้า',
-          'ดูรายการเอกสารล่าสุดของแผนกจากบล็อก Latest Department Documents',
-          'ใช้ปุ่ม Open List หรือ View All เพื่อนำทางไปยังหน้ารายการที่เกี่ยวข้อง',
-        ],
-        figure: { caption: 'รูปที่ 2 Dashboard สำหรับ Requester', file: screenshots.dashboardRequester },
-      },
-      {
-        title: '4. หน้า Dashboard ของผู้อนุมัติ',
-        intro:
-          'เมื่อเข้าสู่ระบบด้วยสิทธิ์ผู้อนุมัติ ระบบจะแสดงจำนวนงานที่รอการดำเนินการ เอกสารล่าสุด และ recent activity ที่เกี่ยวข้องกับบัญชีดังกล่าว',
-        steps: [
-          'ดูจำนวน Your Pending Items เพื่อประเมินจำนวนงานที่รออนุมัติ',
-          'ตรวจสอบรายการในบล็อก Your Pending Approvals',
-          'กด Open List เพื่อเปิดหน้า Pending Approvals โดยตรง',
-        ],
-        figure: { caption: 'รูปที่ 3 Dashboard สำหรับ Approver', file: screenshots.dashboardApprover },
-      },
-      {
-        title: '5. หน้า Approval Requests',
-        intro:
-          'หน้า Approval Requests ใช้แสดงเอกสารของแผนกเดียวกับผู้ใช้งาน พร้อมช่องค้นหา การกรองสถานะ และรายการเอกสารในตาราง',
-        steps: [
-          'ใช้ Search เพื่อค้นหาจากเลขเอกสาร ชื่อรายการ หรือประเภทเอกสาร',
-          'ใช้ Status เพื่อกรองเอกสารตามสถานะจริงของระบบ',
-          'ตรวจสอบตารางเอกสารและใช้ปุ่ม Edit หรือ Delete ตามสิทธิ์และสถานะ',
-        ],
-        figure: { caption: 'รูปที่ 4 หน้า Approval Requests', file: screenshots.approvalRequests },
-      },
-      {
-        title: '6. การสร้างเอกสารใหม่',
-        intro:
-          'Requester สามารถกด Create Document เพื่อเปิดแบบฟอร์มเพิ่มเอกสาร ซึ่งประกอบด้วย Document Type, ข้อมูลหัวเอกสาร, รายการสินค้า และไฟล์แนบ',
-        steps: [
-          'กดปุ่ม Create Document',
-          'เลือก Document Type ให้ตรงกับประเภทเอกสาร',
-          'กรอกข้อมูลหัวเอกสาร เช่น Country, Company, Request Date และ Project Title Description',
-          'กรอกข้อมูลในตาราง Items ได้แก่ Project Description, Qty, Price และ Amount',
-          'แนบไฟล์ในส่วน Attach File ตามความจำเป็น',
-          'กด Save & Submit เพื่อส่งเข้า workflow หรือ Save Draft เพื่อบันทึกฉบับร่าง',
-        ],
-        figure: { caption: 'รูปที่ 5 หน้าต่าง Add Form', file: screenshots.createDocument },
-      },
-      {
-        title: '7. การแก้ไขเอกสารที่ถูกส่งกลับ',
-        intro:
-          'เมื่อเอกสารถูก Return ผู้สร้างเอกสารสามารถเปิดแบบฟอร์ม Edit เพื่อแก้ไขข้อมูลเดิมและส่งใหม่ได้',
-        steps: [
-          'ค้นหาเอกสารที่มีผลลัพธ์เป็น Returned',
-          'กดปุ่ม Edit เพื่อเปิดหน้าต่างแก้ไข',
-          'แก้ไขข้อมูลที่จำเป็น เช่น รายละเอียดโครงการ รายการสินค้า หรือไฟล์แนบ',
-          'กด Save & Submit เพื่อส่งเอกสารกลับเข้าสู่ workflow',
-        ],
-        notes: [
-          'Document Type ถูกล็อกไม่ให้เปลี่ยนสำหรับเอกสารที่ถูก Return',
-        ],
-        figure: { caption: 'รูปที่ 6 หน้าต่าง Edit Form สำหรับเอกสารที่ถูก Return', file: screenshots.editReturned },
-      },
-      {
-        title: '8. หน้า Pending Approvals',
-        intro:
-          'ผู้อนุมัติใช้หน้า Pending Approvals เพื่อดูรายการเอกสารที่อยู่ในขั้นตอนที่ต้องดำเนินการในลำดับของตน',
-        steps: [
-          'ใช้ Search เพื่อค้นหาเลขเอกสาร ชื่อรายการ ผู้ขอ หรือแผนก',
-          'ใช้ Status เพื่อกรองผลลัพธ์',
-          'กดปุ่ม Open เพื่อเปิดรายละเอียดเอกสารสำหรับอนุมัติ',
-        ],
-        figure: { caption: 'รูปที่ 7 หน้า Pending Approvals', file: screenshots.pendingApprovals },
-      },
-      {
-        title: '9. การอนุมัติจากหน้า Pending Detail',
-        intro:
-          'หน้าต่าง Approval Detail จะแสดงข้อมูลหัวเอกสาร รายการสินค้า Remark ไฟล์แนบ และ Approval Steps แบบ navigator เพื่อช่วยให้ผู้อนุมัติพิจารณาเอกสารได้ครบถ้วน',
-        steps: [
-          'ตรวจสอบข้อมูลเอกสารและรายการสินค้า',
-          'อ่าน Remark และ Approval History ที่เกี่ยวข้อง',
-          'ดู Approval Steps เพื่อทราบว่าขณะนี้เอกสารอยู่ในลำดับใด',
-          'กรอก Remark หากจะ Reject หรือ Return',
-          'กด Approve, Reject หรือ Return ตามผลการพิจารณา',
-        ],
-        figure: { caption: 'รูปที่ 8 หน้าต่าง Approval Detail สำหรับผู้อนุมัติ', file: screenshots.pendingDetail },
-      },
-      {
-        title: '10. หน้า Approval History',
-        intro:
-          'หน้า Approval History ใช้ติดตามเอกสารที่ผู้ใช้งานเคยดำเนินการ หรือเอกสารของตนที่มีความเคลื่อนไหวล่าสุด พร้อม summary card และตัวกรองด้านบน',
-        steps: [
-          'ตรวจสอบการ์ดสรุป Approved, Returned, Rejected และ In Progress',
-          'ใช้ Search และ Status เพื่อค้นหารายการย้อนหลัง',
-          'กด Open เพื่อดูรายละเอียดเอกสารแต่ละรายการ',
-        ],
-        figure: { caption: 'รูปที่ 9 หน้า Approval History', file: screenshots.history },
-      },
-      {
-        title: '11. รายละเอียดเอกสารจากหน้า Approval History',
-        intro:
-          'เมื่อเปิดเอกสารจากหน้า Approval History ระบบจะแสดงหน้าต่างแบบอ่านอย่างเดียว พร้อม Approval Steps และ Approval History สำหรับตรวจสอบย้อนหลัง',
-        steps: [
-          'ตรวจสอบข้อมูลหัวเอกสาร รายการสินค้า และไฟล์แนบ',
-          'ดู Approval Steps เพื่อทราบว่าแต่ละลำดับอยู่ในสถานะใด',
-          'ตรวจสอบ Approval History เพื่อดูเวลา ผู้ดำเนินการ และหมายเหตุย้อนหลัง',
-        ],
-        figure: { caption: 'รูปที่ 10 หน้าต่าง Approval Detail จากหน้า History', file: screenshots.historyDetail },
-      },
-      {
-        title: '12. การอนุมัติผ่านลิงก์จากอีเมล',
-        intro:
-          'เมื่อระบบส่งอีเมลแจ้งอนุมัติ ผู้รับสามารถคลิกลิงก์เพื่อเปิดหน้า Public Approval ได้โดยตรง โดยไม่ต้องเข้าผ่านเมนูหลักของระบบ',
-        steps: [
-          'เปิดอีเมลแจ้งอนุมัติและคลิกลิงก์เอกสาร',
-          'ตรวจสอบข้อมูลหัวเอกสาร รายการสินค้า และ Approval Steps',
-          'กรอก Remark หากต้องการ Reject หรือ Return',
-          'กด Approve, Reject หรือ Return ตามผลการพิจารณา',
-        ],
-        notes: [
-          'หากลิงก์หมดอายุ ถูกใช้ไปแล้ว หรือถูก revoke ระบบจะไม่อนุญาตให้ดำเนินการต่อ',
-        ],
-        figure: { caption: 'รูปที่ 11 หน้า Public Approval จากลิงก์อีเมล', file: screenshots.publicApprove },
-      },
-      {
-        title: '13. ความหมายของสถานะในระบบ',
-        notes: [
-          'Draft: เอกสารถูกบันทึกไว้แต่ยังไม่ถูกส่งเข้า workflow',
-          'Inprocess: เอกสารถูกส่งเข้า workflow แล้ว และกำลังรอการดำเนินการในขั้นตอนปัจจุบัน',
-          'Approved: เอกสารถูกอนุมัติครบทุกขั้นตอนแล้ว',
-          'Returned: เอกสารถูกส่งกลับให้ผู้สร้างแก้ไขและส่งใหม่',
-          'Rejected: เอกสารถูกปฏิเสธและ workflow สิ้นสุด',
-        ],
-      },
-      {
-        title: '14. ข้อแนะนำในการใช้งาน',
-        notes: [
-          'ควรระบุรายละเอียดโครงการและข้อมูลรายการสินค้าให้ครบก่อนส่งอนุมัติ',
-          'เมื่อเอกสารถูก Return ควรอ่าน Remark ของผู้อนุมัติทุกครั้งก่อนแก้ไข',
-          'หากอนุมัติผ่านลิงก์อีเมล ควรดำเนินการภายในเวลาที่ลิงก์ยังไม่หมดอายุ',
-          'ควรใช้หน้า Approval History เพื่อตรวจสอบผลย้อนหลังและติดตามเวลาการดำเนินการของแต่ละขั้นตอน',
-        ],
-      },
-    ],
+    ...manualContent.th,
   },
   en: {
     output: 'Approval-Workflow-System-User-Manual-EN',
-    title: 'Approval Workflow System User Manual',
-    subtitle:
-      'This manual was prepared from live system screens captured on March 24, 2026. It documents the workflow for requesters, approvers, and users who act from approval links sent by email.',
-    sections: [
-      {
-        title: '1. System Overview and User Roles',
-        intro:
-          'Approval Workflow System is used to create request documents, submit them into an approval workflow, monitor status, and perform approval actions either inside the application or from a public email link.',
-        notes: [
-          'Requester users can create, edit, and monitor their own documents.',
-          'Approver users can review pending documents and perform Approve, Reject, or Return.',
-          'Users who receive the email link can open the Public Approval page directly and act on the document.',
-        ],
-      },
-      {
-        title: '2. Login Screen',
-        intro:
-          'The login screen contains the Username field, Password field, and Sign In button used to access the system with an authorized account.',
-        steps: [
-          'Enter a valid Username and Password.',
-          'Click Sign In to enter the system.',
-          'If the credentials are invalid, the system shows an on-screen error message.',
-        ],
-        figure: { caption: 'Figure 1. Login screen', file: screenshots.login },
-      },
-      {
-        title: '3. Requester Dashboard',
-        intro:
-          'When signed in as a requester, the dashboard displays summary cards, department documents, and recent activity to help track work quickly.',
-        steps: [
-          'Review the summary cards at the top of the page.',
-          'Check the Latest Department Documents panel on the right side.',
-          'Use Open List or View All to navigate to related pages.',
-        ],
-        figure: { caption: 'Figure 2. Requester dashboard', file: screenshots.dashboardRequester },
-      },
-      {
-        title: '4. Approver Dashboard',
-        intro:
-          'When signed in with approval permissions, the dashboard shows pending item counts, pending tasks, and recent actions related to the approver account.',
-        steps: [
-          'Review Your Pending Items to see how many documents require action.',
-          'Inspect the Your Pending Approvals block.',
-          'Use Open List to navigate directly to the pending approvals page.',
-        ],
-        figure: { caption: 'Figure 3. Approver dashboard', file: screenshots.dashboardApprover },
-      },
-      {
-        title: '5. Approval Requests Page',
-        intro:
-          'The Approval Requests page lists request documents from the same department as the signed-in user and provides search, filtering, edit, and delete actions based on status and permission.',
-        steps: [
-          'Use Search to find a document by document number, title, or document type.',
-          'Use Status to filter the list by available system statuses.',
-          'Review the table and use Edit or Delete according to permission and current document status.',
-        ],
-        figure: { caption: 'Figure 4. Approval Requests page', file: screenshots.approvalRequests },
-      },
-      {
-        title: '6. Creating a New Document',
-        intro:
-          'Requesters can click Create Document to open the add form. The form includes document type selection, header information, item lines, and attachments.',
-        steps: [
-          'Click Create Document.',
-          'Select the appropriate Document Type.',
-          'Enter the header values such as Country, Company, Request Date, and Project Title Description.',
-          'Enter item details in the Items table, including Project Description, Qty, Price, and Amount.',
-          'Attach supporting files in the Attach File section when required.',
-          'Click Save & Submit to start the workflow or Save Draft to keep a draft copy.',
-        ],
-        figure: { caption: 'Figure 5. Add Form used to create a new document', file: screenshots.createDocument },
-      },
-      {
-        title: '7. Editing a Returned Document',
-        intro:
-          'When a document is returned, the requester can reopen the form, revise the existing data, and submit the document again.',
-        steps: [
-          'Locate the document whose latest result is Returned.',
-          'Click Edit to open the edit form.',
-          'Update the necessary fields, item lines, or attachments.',
-          'Click Save & Submit to return the document to the workflow.',
-        ],
-        notes: [
-          'Document Type is locked and cannot be changed for returned documents.',
-        ],
-        figure: { caption: 'Figure 6. Edit Form for a returned document', file: screenshots.editReturned },
-      },
-      {
-        title: '8. Pending Approvals Page',
-        intro:
-          'Approvers use the Pending Approvals page to review the documents currently assigned to their workflow step.',
-        steps: [
-          'Use Search to find a document by document number, title, requester, or department.',
-          'Use Status to narrow the list.',
-          'Click Open for the document you want to review.',
-        ],
-        figure: { caption: 'Figure 7. Pending Approvals page', file: screenshots.pendingApprovals },
-      },
-      {
-        title: '9. Acting from the Pending Detail Window',
-        intro:
-          'The Approval Detail window presents the document header, item list, remark field, attachments, and approval navigator so the approver can make a decision with full context.',
-        steps: [
-          'Review the header information and item details carefully.',
-          'Read the remark and approval history when available.',
-          'Inspect the Approval Steps navigator to understand the current workflow position.',
-          'Enter a remark when rejecting or returning the document.',
-          'Click Approve, Reject, or Return as needed.',
-        ],
-        figure: { caption: 'Figure 8. Pending approval detail window', file: screenshots.pendingDetail },
-      },
-      {
-        title: '10. Approval History Page',
-        intro:
-          'The Approval History page summarizes documents the user has acted on and documents owned by the user that have recent workflow activity.',
-        steps: [
-          'Review the summary cards for Approved, Returned, Rejected, and In Progress.',
-          'Use Search and Status to locate historical records.',
-          'Click Open to inspect a document in detail.',
-        ],
-        figure: { caption: 'Figure 9. Approval History page', file: screenshots.history },
-      },
-      {
-        title: '11. Approval History Detail Window',
-        intro:
-          'Opening a record from Approval History shows a read-only detail window with document information, attachments, approval steps, and approval history.',
-        steps: [
-          'Review the document header, item lines, and attachments.',
-          'Use the Approval Steps navigator to see completed, returned, and waiting stages.',
-          'Use the Approval History section to review timestamps, actors, actions, and remarks.',
-        ],
-        figure: { caption: 'Figure 10. History detail window', file: screenshots.historyDetail },
-      },
-      {
-        title: '12. Approving from the Email Link',
-        intro:
-          'When the system sends an approval email, the approver can click the public link and open a standalone approval page without entering the main navigation.',
-        steps: [
-          'Open the approval email and click the document link.',
-          'Review the document header, item details, and approval navigator.',
-          'Enter a remark if you plan to Reject or Return.',
-          'Click Approve, Reject, or Return to complete the action.',
-        ],
-        notes: [
-          'If the public link is expired, already used, or revoked, the page will no longer allow action.',
-        ],
-        figure: { caption: 'Figure 11. Public approval page opened from email', file: screenshots.publicApprove },
-      },
-      {
-        title: '13. Status Definitions',
-        notes: [
-          'Draft: The document is saved but has not been submitted into the workflow.',
-          'Inprocess: The document is already in the workflow and is waiting at the current step.',
-          'Approved: The document completed all approval steps successfully.',
-          'Returned: The document was returned to the requester for revision and resubmission.',
-          'Rejected: The document was rejected and the workflow ended.',
-        ],
-      },
-      {
-        title: '14. Usage Recommendations',
-        notes: [
-          'Provide a clear project title and complete item details before submitting a document.',
-          'When a document is returned, always read the approver remark before editing.',
-          'If acting from the email link, complete the action before the public token expires.',
-          'Use Approval History to review previous actions and timestamps for every workflow step.',
-        ],
-      },
-    ],
+    ...manualContent.en,
   },
 }
 
@@ -381,7 +60,6 @@ const pngSize = (buffer) => ({
 })
 
 const pxToEmu = (px) => Math.round(px * 9525)
-
 const pageWidthEmu = 6.4 * 914400
 
 const paragraph = (text, options = {}) => {
@@ -417,6 +95,109 @@ const blankParagraph = (after = 80) => `
     <w:pPr><w:spacing w:after="${after}"/></w:pPr>
   </w:p>
 `
+
+const crcTable = new Uint32Array(256)
+for (let i = 0; i < 256; i += 1) {
+  let c = i
+  for (let j = 0; j < 8; j += 1) {
+    c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
+  }
+  crcTable[i] = c >>> 0
+}
+
+const crc32 = (buffer) => {
+  let crc = 0xffffffff
+  for (const byte of buffer) {
+    crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8)
+  }
+  return (crc ^ 0xffffffff) >>> 0
+}
+
+const dosDateTime = (date = new Date()) => {
+  const year = Math.max(1980, date.getFullYear())
+  const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2)
+  const dosDate = ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
+  return { dosTime, dosDate }
+}
+
+const listFiles = (dir, prefix = '') => {
+  const entries = []
+  for (const name of fs.readdirSync(dir)) {
+    const absolute = path.join(dir, name)
+    const relative = prefix ? `${prefix}/${name}` : name
+    const stat = fs.statSync(absolute)
+    if (stat.isDirectory()) {
+      entries.push(...listFiles(absolute, relative))
+    } else {
+      entries.push({ absolute, relative })
+    }
+  }
+  return entries
+}
+
+const buildZip = (sourceDir, outputFile) => {
+  const localParts = []
+  const centralParts = []
+  const files = listFiles(sourceDir)
+  const { dosTime, dosDate } = dosDateTime()
+  let offset = 0
+
+  for (const file of files) {
+    const nameBuffer = Buffer.from(file.relative.replaceAll('\\', '/'), 'utf8')
+    const data = fs.readFileSync(file.absolute)
+    const crc = crc32(data)
+
+    const localHeader = Buffer.alloc(30)
+    localHeader.writeUInt32LE(0x04034b50, 0)
+    localHeader.writeUInt16LE(20, 4)
+    localHeader.writeUInt16LE(0x0800, 6)
+    localHeader.writeUInt16LE(0, 8)
+    localHeader.writeUInt16LE(dosTime, 10)
+    localHeader.writeUInt16LE(dosDate, 12)
+    localHeader.writeUInt32LE(crc, 14)
+    localHeader.writeUInt32LE(data.length, 18)
+    localHeader.writeUInt32LE(data.length, 22)
+    localHeader.writeUInt16LE(nameBuffer.length, 26)
+    localHeader.writeUInt16LE(0, 28)
+    localParts.push(localHeader, nameBuffer, data)
+
+    const centralHeader = Buffer.alloc(46)
+    centralHeader.writeUInt32LE(0x02014b50, 0)
+    centralHeader.writeUInt16LE(20, 4)
+    centralHeader.writeUInt16LE(20, 6)
+    centralHeader.writeUInt16LE(0x0800, 8)
+    centralHeader.writeUInt16LE(0, 10)
+    centralHeader.writeUInt16LE(dosTime, 12)
+    centralHeader.writeUInt16LE(dosDate, 14)
+    centralHeader.writeUInt32LE(crc, 16)
+    centralHeader.writeUInt32LE(data.length, 20)
+    centralHeader.writeUInt32LE(data.length, 24)
+    centralHeader.writeUInt16LE(nameBuffer.length, 28)
+    centralHeader.writeUInt16LE(0, 30)
+    centralHeader.writeUInt16LE(0, 32)
+    centralHeader.writeUInt16LE(0, 34)
+    centralHeader.writeUInt16LE(0, 36)
+    centralHeader.writeUInt32LE(0, 38)
+    centralHeader.writeUInt32LE(offset, 42)
+    centralParts.push(centralHeader, nameBuffer)
+
+    offset += localHeader.length + nameBuffer.length + data.length
+  }
+
+  const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0)
+  const end = Buffer.alloc(22)
+  end.writeUInt32LE(0x06054b50, 0)
+  end.writeUInt16LE(0, 4)
+  end.writeUInt16LE(0, 6)
+  end.writeUInt16LE(files.length, 8)
+  end.writeUInt16LE(files.length, 10)
+  end.writeUInt32LE(centralSize, 12)
+  end.writeUInt32LE(offset, 16)
+  end.writeUInt16LE(0, 20)
+
+  fs.mkdirSync(path.dirname(outputFile), { recursive: true })
+  fs.writeFileSync(outputFile, Buffer.concat([...localParts, ...centralParts, end]))
+}
 
 const imageParagraph = (buffer, fileName, label, rels, mediaTargets) => {
   const { width, height } = pngSize(buffer)
@@ -475,36 +256,41 @@ const imageParagraph = (buffer, fileName, label, rels, mediaTargets) => {
   `
 }
 
-const buildBody = (manual, rels, mediaTargets) => {
+const buildBody = (manual, rels, mediaTargets, lang) => {
   const body = []
   body.push(paragraph(manual.title, { size: 34, bold: true, color: '135C31', after: 160 }))
   body.push(paragraph(manual.subtitle, { size: 22, color: '45685A', after: 220 }))
 
   manual.sections.forEach((section) => {
     body.push(paragraph(section.title, { size: 28, bold: true, color: '135C31', before: 220, after: 140, keepNext: true }))
-    if (section.intro) {
-      body.push(paragraph(section.intro, { size: 22, after: 120 }))
-    }
+    if (section.intro) body.push(paragraph(section.intro, { size: 22, after: 120 }))
     if (section.steps?.length) {
-      section.steps.forEach((step, index) => {
-        body.push(paragraph(`${index + 1}. ${step}`, { size: 22, after: 80 }))
-      })
+      section.steps.forEach((step, index) => body.push(paragraph(`${index + 1}. ${step}`, { size: 22, after: 80 })))
     }
-    if (section.notes?.length) {
-      section.notes.forEach((note) => {
-        body.push(paragraph(`- ${note}`, { size: 22, after: 80 }))
-      })
+    if (section.bullets?.length) {
+      section.bullets.forEach((bullet) => body.push(paragraph(`- ${bullet}`, { size: 22, after: 80 })))
     }
-    if (section.figure) {
-      const fileName = section.figure.file
+    if (section.image) {
+      const fileName = figureFiles[section.image]
       const buffer = fs.readFileSync(path.join(screenshotsDir, fileName))
-      body.push(paragraph(section.figure.caption, { size: 20, color: '5A7A6B', before: 120, after: 80, align: 'center' }))
-      body.push(imageParagraph(buffer, fileName, section.figure.caption, rels, mediaTargets))
+      body.push(paragraph(section.caption, { size: 20, color: '5A7A6B', before: 120, after: 80, align: 'center' }))
+      body.push(imageParagraph(buffer, fileName, section.caption, rels, mediaTargets))
     }
     body.push(blankParagraph(120))
   })
 
-  body.push(paragraph(`Generated from the current project workspace on ${new Date().toISOString().slice(0, 10)}.`, { size: 18, color: '5A7A6B', before: 180, after: 60 }))
+  const generatedDate = new Date().toISOString().slice(0, 10)
+  const generatedText = lang === 'th'
+    ? `ปรับปรุงจากระบบเวอร์ชันปัจจุบันเมื่อ ${generatedDate}`
+    : `Updated from the current system version on ${generatedDate}.`
+  body.push(
+    paragraph(generatedText, {
+      size: 18,
+      color: '5A7A6B',
+      before: 180,
+      after: 60,
+    })
+  )
   return body.join('\n')
 }
 
@@ -598,7 +384,7 @@ const buildManual = (lang, manual) => {
     '<Relationship Id="rStyle" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
   ]
   const mediaTargets = []
-  const bodyXml = buildBody(manual, rels, mediaTargets)
+  const bodyXml = buildBody(manual, rels, mediaTargets, lang)
 
   const langRoot = path.join(buildRoot, lang)
   fs.rmSync(langRoot, { recursive: true, force: true })
@@ -625,9 +411,18 @@ const buildManual = (lang, manual) => {
   mediaTargets.forEach(({ fileName, buffer }) => {
     fs.writeFileSync(path.join(langRoot, 'word', 'media', fileName), buffer)
   })
+
+  const docxFile = `${manual.output}.docx`
+  const docsOutput = path.join(docsOutputDir, docxFile)
+  const publicOutput = path.join(publicOutputDir, docxFile)
+  buildZip(langRoot, docsOutput)
+  fs.mkdirSync(publicOutputDir, { recursive: true })
+  fs.copyFileSync(docsOutput, publicOutput)
 }
 
 fs.mkdirSync(buildRoot, { recursive: true })
+fs.mkdirSync(docsOutputDir, { recursive: true })
+fs.mkdirSync(publicOutputDir, { recursive: true })
 Object.entries(manuals).forEach(([lang, manual]) => buildManual(lang, manual))
 
-console.log('Rebuilt Word packages with embedded images at', buildRoot)
+console.log('Rebuilt Word packages and .docx downloads at', docsOutputDir, 'and', publicOutputDir)

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual Capture</title>
+    <style>
+      html,
+      body,
+      #app,
+      iframe {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border: 0;
+        overflow: hidden;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const params = new URLSearchParams(location.search)
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+      async function run() {
+        try {
+          const user = params.get('user')
+          const token = params.get('token')
+          const targetPath = params.get('path') || '/'
+          const wait = Number(params.get('wait') || '2500')
+          const actionScript = params.get('script') || ''
+
+          if (user && token) {
+            localStorage.setItem('user', user)
+            localStorage.setItem('access_token', token)
+            localStorage.setItem('authToken', token)
+          } else {
+            localStorage.clear()
+          }
+
+          const frame = document.createElement('iframe')
+          frame.src = targetPath
+          document.getElementById('app').appendChild(frame)
+
+          await new Promise((resolve, reject) => {
+            frame.onload = resolve
+            frame.onerror = reject
+          })
+
+          await sleep(wait)
+
+          if (actionScript) {
+            const runner = new Function(
+              'frameWindow',
+              'frameDocument',
+              'sleep',
+              `return (async () => {
+                const window = frameWindow;
+                const document = frameDocument;
+                ${actionScript}
+              })();`
+            )
+            await runner(frame.contentWindow, frame.contentDocument, sleep)
+          }
+
+          frame.contentWindow.scrollTo(0, 0)
+          await sleep(500)
+          document.title = 'READY'
+        } catch (err) {
+          console.error(err)
+          document.title = 'ERROR'
+        }
+      }
+
+      run()
+    </script>
+  </body>
+</html>

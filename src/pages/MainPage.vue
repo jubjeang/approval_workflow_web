@@ -47,7 +47,7 @@
                   <div class="activity-meta">{{ item.DocType || '-' }} · {{ item.RequesterDepartment || '-' }}</div>
                 </div>
                 <div class="activity-side">
-                  <span class="status-badge waiting">{{ item.ApproveStatus || item.DocStatus || '-' }}</span>
+                  <span class="status-badge waiting">{{ displayApproveStatus(item.ApproveStatus || item.DocStatus) }}</span>
                   <div class="amount">{{ formatNumber(item.Amount) }}</div>
                 </div>
               </li>
@@ -71,7 +71,7 @@
                   <div class="activity-title">{{ item.ProjectTitle || '-' }}</div>
                 </div>
                 <div class="activity-side">
-                  <span class="status-badge" :class="docBadgeClass(item.DocStatus)">{{ item.DocStatus || '-' }}</span>
+                  <span class="status-badge" :class="docBadgeClass(item.DocStatus)">{{ displayApproveStatus(item.DocStatus) }}</span>
                 </div>
               </li>
             </ul>
@@ -167,37 +167,257 @@
               </div>
               <div class="form-row">
                 <label>Document No.</label>
-                <input :value="pendingDetail.DocNo || '-'" readonly />
+                <input :value="pendingDetail.DocNo || '-'" class="doc-no-input" readonly />
               </div>
             </div>
 
-            <div class="textarea-block">
-              <label>Project Title Description</label>
-              <textarea :value="pendingDetail.ProjectTitle || '-'" readonly></textarea>
-            </div>
+            <template v-if="!isPendingCompareForm && !isPendingFreeForm">
+              <div class="textarea-block">
+                <label>Project Title Description</label>
+                <textarea :value="pendingDetail.ProjectTitle || '-'" readonly></textarea>
+              </div>
 
-            <div class="form-row spacing-top">
-              <label>Pay-in to bank account</label>
-              <input :value="pendingDetail.BankInfo || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Notification e-mail</label>
-              <input :value="pendingDetail.NotifyEmail || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Remark</label>
-              <input :value="pendingDetail.Remark || '-'" readonly />
-            </div>
+              <div class="form-row spacing-top">
+                <label>Pay-in to bank account of : Bank Name</label>
+                <input :value="(pendingDetail.BankInfo || '').split('\n')[0] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Account Number</label>
+                <input :value="(pendingDetail.BankInfo || '').split('\n')[1] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Notification e-mail</label>
+                <input :value="pendingDetail.NotifyEmail || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Remark</label>
+                <input :value="pendingDetail.Remark || '-'" readonly />
+              </div>
+            </template>
+
+            <template v-if="isPendingFreeForm">
+              <div class="form-row">
+                <label>Urgency</label>
+                <input :value="pendingFreeFormMeta.urgency === 'urgent' ? 'Urgent' : 'Normal'" readonly />
+              </div>
+              <div class="form-row">
+                <label>Subject</label>
+                <input :value="pendingDetail.ProjectTitle || pendingFreeFormMeta.subject || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>To</label>
+                <input :value="pendingFreeFormMeta.to || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>CC.</label>
+                <input :value="pendingFreeFormData.ccList.map((c) => c.Name).join(', ') || '-'" readonly />
+              </div>
+              <div class="textarea-block">
+                <label>Details</label>
+                <div class="freeform-readonly-html" v-html="pendingFreeFormDetailsHtml"></div>
+              </div>
+            </template>
           </div>
 
           <div class="item-section">
-            <table class="item-table">
+            <!-- Settlement summary -->
+            <div v-if="isPendingSettlement" class="settl-summary">
+              <div class="settl-row"><span class="settl-lbl">Ref.Advance No.</span><span class="settl-val">{{ pendingAdvMeta.refNo || '-' }}</span></div>
+              <div class="settl-row settl-adv"><span class="settl-lbl">ADVANCED</span><span class="settl-val">{{ formatNumber(pendingAdvMeta.advancedAmount) }}</span></div>
+              <div class="settl-row settl-exp"><span class="settl-lbl">EXPENSES</span><span class="settl-val">{{ formatNumber(pendingSettlExpenses) }}</span></div>
+              <div class="settl-row settl-ret"><span class="settl-lbl">Return/Add To Guardforce</span><span class="settl-val">{{ formatNumber(Math.abs(pendingSettlReturn)) }}{{ pendingSettlReturn < 0 ? ' (Add)' : '' }}</span></div>
+            </div>
+
+            <!-- Settlement items -->
+            <table v-if="isPendingSettlement" class="item-table">
+              <thead>
+                <tr>
+                  <th style="width:10%">DATE</th>
+                  <th style="width:46%">DESCRIPTION</th>
+                  <th style="width:12%" class="text-center">AMOUNT</th>
+                  <th style="width:10%" class="text-center">VAT 7%</th>
+                  <th style="width:9%" class="text-center">( WHT )</th>
+                  <th style="width:13%" class="text-center">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in pendingDetail.Items || []" :key="item.Id || index">
+                  <td>{{ item.ItemDate || '-' }}</td>
+                  <td>{{ item.ItemDescription || '-' }}</td>
+                  <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
+                  <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
+                  <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingSettlExpenses) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <!-- DAR Cost/AD/NBV (pending) -->
+            <table v-else-if="isPendingDar" class="dar-cost-table">
+              <thead>
+                <tr>
+                  <th style="width:20%"></th>
+                  <th style="width:27%" class="text-center">Original Cost</th>
+                  <th style="width:27%" class="text-center">Revaluation</th>
+                  <th style="width:26%" class="text-center">Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dar-row-lbl">Cost :</td>
+                  <td class="text-right-amount">{{ pendingDarCostOrig ? formatNumber(pendingDarCostOrig) : '-' }}</td>
+                  <td class="text-right-amount">{{ pendingDarCostReval ? formatNumber(pendingDarCostReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ pendingDarCostBal ? formatNumber(pendingDarCostBal) : '-' }}</td>
+                </tr>
+                <tr>
+                  <td class="dar-row-lbl">AD :</td>
+                  <td class="text-right-amount">{{ pendingDarAdOrig ? formatNumber(pendingDarAdOrig) : '-' }}</td>
+                  <td class="text-right-amount">{{ pendingDarAdReval ? formatNumber(pendingDarAdReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ pendingDarAdBal ? formatNumber(pendingDarAdBal) : '-' }}</td>
+                </tr>
+                <tr class="dar-nbv-row">
+                  <td class="dar-row-lbl fw-bold">NBV :</td>
+                  <td class="text-right-amount fw-bold">{{ pendingDarNbvOrig ? formatNumber(pendingDarNbvOrig) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ pendingDarNbvReval ? formatNumber(pendingDarNbvReval) : '-' }}</td>
+                  <td class="text-right-amount fw-bold">{{ pendingDarNbvBal ? formatNumber(pendingDarNbvBal) : '-' }}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Compare Form (Price Comparison) -->
+            <div v-else-if="isPendingCompareForm" class="compare-form-section">
+              <div class="form-grid">
+                <div class="form-row">
+                  <label>Category</label>
+                  <input :value="pendingCompareMeta.category || '-'" readonly />
+                </div>
+                <div class="form-row">
+                  <label>Currency</label>
+                  <input :value="pendingCompareMeta.currency || '-'" readonly />
+                </div>
+              </div>
+
+              <table class="item-table compare-table">
+                <thead>
+                  <tr>
+                    <th style="width:3%">No</th>
+                    <th style="width:9%">Item Code</th>
+                    <th style="width:22%">Description</th>
+                    <th style="width:6%">Unit</th>
+                    <th style="width:6%">Qty</th>
+                    <th style="width:6%">Current Price</th>
+                    <th v-for="vendor in pendingCompareData.vendors" :key="`vh-${vendor.Id}`" colspan="2" class="text-center">
+                      {{ vendor.VendorName || '-' }}
+                    </th>
+                    <th style="width:6%">Price Variance %</th>
+                  </tr>
+                  <tr>
+                    <th colspan="6"></th>
+                    <template v-for="vendor in pendingCompareData.vendors" :key="`vsub-${vendor.Id}`">
+                      <th class="text-center">Price</th>
+                      <th class="text-center">Total</th>
+                    </template>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(item, index) in pendingCompareData.items" :key="item.Id || index">
+                    <td class="text-center">{{ index + 1 }}</td>
+                    <td>{{ item.ItemCode || '-' }}</td>
+                    <td>{{ item.Description || '-' }}</td>
+                    <td>{{ item.Unit || '-' }}</td>
+                    <td class="text-right-amount">{{ item.Quantity ? formatNumber(item.Quantity) : '-' }}</td>
+                    <td class="text-right-amount">{{ item.CurrentPrice ? formatNumber(item.CurrentPrice) : '-' }}</td>
+                    <template v-for="vendor in pendingCompareData.vendors" :key="`vp-${vendor.Id}`">
+                      <td class="text-right-amount">{{ formatNumber(getItemVendorPrice(item, vendor.Id)) }}</td>
+                      <td class="text-right-amount">{{ formatNumber(getItemVendorTotal(item, vendor.Id)) }}</td>
+                    </template>
+                    <td class="text-right-amount">{{ item.PriceVariancePercent != null ? formatNumber(item.PriceVariancePercent) : '-' }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">Total</td>
+                    <template v-for="vendor in pendingCompareData.vendors" :key="`vt-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorTotal(pendingCompareData, vendor.Id)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">VAT ({{ formatNumber(pendingDetail.VatRate) }}%)</td>
+                    <template v-for="vendor in pendingCompareData.vendors" :key="`vvat-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorVat(pendingCompareData, vendor.Id, pendingDetail.VatRate)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td colspan="6" class="text-end fw-bold">Grand Total</td>
+                    <template v-for="vendor in pendingCompareData.vendors" :key="`vgt-${vendor.Id}`">
+                      <td></td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorTotal(pendingCompareData, vendor.Id) + getCompareVendorVat(pendingCompareData, vendor.Id, pendingDetail.VatRate)) }}</td>
+                    </template>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <table class="item-table compare-terms-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%">Terms</th>
+                    <th v-for="vendor in pendingCompareData.vendors" :key="`term-h-${vendor.Id}`" class="text-center">
+                      {{ vendor.VendorName || '-' }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">Payment Term</td>
+                    <td v-for="vendor in pendingCompareData.vendors" :key="`pt-${vendor.Id}`">{{ vendor.PaymentTerm || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Warranty</td>
+                    <td v-for="vendor in pendingCompareData.vendors" :key="`wr-${vendor.Id}`">{{ vendor.Warranty || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Delivery Lead Time</td>
+                    <td v-for="vendor in pendingCompareData.vendors" :key="`dl-${vendor.Id}`">{{ vendor.DeliveryLeadTime || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Price Validity</td>
+                    <td v-for="vendor in pendingCompareData.vendors" :key="`pv-${vendor.Id}`">{{ vendor.PriceValidity || '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">Remark</td>
+                    <td v-for="vendor in pendingCompareData.vendors" :key="`rk-${vendor.Id}`">{{ vendor.Remark || '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="textarea-block">
+                <label>Procurement Comment ความเห็นของแผนกจัดซื้อ</label>
+                <textarea :value="pendingCompareMeta.procurementComment || '-'" readonly></textarea>
+              </div>
+            </div>
+
+            <!-- Standard items -->
+            <table v-else class="item-table">
               <thead>
                 <tr>
                   <th style="width: 5%">No</th>
-                  <th style="width: 55%">Project Description</th>
-                  <th style="width: 10%">Qty</th>
-                  <th style="width: 15%">Price</th>
+                  <th :style="{ width: isPendingFreeForm ? '33%' : '55%' }">{{ isPendingFreeForm ? 'Description' : 'Project Description' }}</th>
+                  <th style="width: 8%">Qty</th>
+                  <th style="width: 12%">Price</th>
+                  <th v-if="isPendingFreeForm" style="width: 10%">Unit</th>
+                  <th v-if="isPendingFreeForm" style="width: 15%">Remark</th>
                   <th style="width: 15%">Amount</th>
                 </tr>
               </thead>
@@ -207,13 +427,23 @@
                   <td>{{ item.ItemDescription || '-' }}</td>
                   <td class="text-right-amount">{{ Number(item.Qty || 0) }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
+                  <td v-if="isPendingFreeForm">{{ item.Unit || '-' }}</td>
+                  <td v-if="isPendingFreeForm">{{ item.Remark || '-' }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="4" class="text-end fw-bold">Total:</td>
-                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingDetail.Amount) }}</td>
+                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.subTotalAmount) }}</td>
+                </tr>
+                <tr>
+                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(pendingVatSummary.vatRate) }}%):</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.vatAmount) }}</td>
+                </tr>
+                <tr>
+                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.totalAmount) }}</td>
                 </tr>
               </tfoot>
             </table>
@@ -232,7 +462,12 @@
             <div class="attach-label">Attach File</div>
             <div v-for="file in attachmentRows" :key="file.name" class="attach-card">
               <div class="file-display">
-                <a :href="`${API_BASE}/uploads/${file.name}`" target="_blank" class="file-name">{{ file.name }}</a>
+                <a
+                  :href="`${API_BASE}/uploads/${file.name}`"
+                  target="_blank"
+                  class="file-name"
+                  :title="file.name"
+                >{{ file.displayName }}</a>
               </div>
             </div>
           </div>
@@ -247,9 +482,9 @@
                   class="flow-node-wrap"
                 >
                   <div class="flow-node" :class="flowNodeClass(step)">
-                    <span>{{ flowSymbol(step) }}</span>
+                    <span>{{ workflowSymbol(step) }}</span>
                   </div>
-                  <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
+                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
                   <div class="flow-subtext">{{ flowApprover(step) }}</div>
                 </div>
               </div>
@@ -271,7 +506,7 @@
                 <tr v-for="action in pendingDetail.Actions" :key="action.action_id">
                   <td>{{ formatDateTime(action.action_at) }}</td>
                   <td>{{ action.ActorName || action.ActorUsername || '-' }}</td>
-                  <td>{{ action.action }}</td>
+                  <td>{{ normalizeApprovalStatus(action.action) }}</td>
                   <td>{{ action.remark || '-' }}</td>
                 </tr>
               </tbody>
@@ -343,39 +578,259 @@
               </div>
               <div class="form-row">
                 <label>Document No.</label>
-                <input :value="historyDetail.DocNo || '-'" readonly />
+                <input :value="historyDetail.DocNo || '-'" class="doc-no-input" readonly />
               </div>
             </div>
 
-            <div class="textarea-block">
-              <label>Project Title Description</label>
-              <textarea :value="historyDetail.ProjectTitle || '-'" readonly></textarea>
-            </div>
+            <template v-if="!isHistoryCompareForm && !isHistoryFreeForm">
+              <div class="textarea-block">
+                <label>Project Title Description</label>
+                <textarea :value="historyDetail.ProjectTitle || '-'" readonly></textarea>
+              </div>
 
-            <div class="form-row spacing-top">
-              <label>Pay-in to bank account</label>
-              <input :value="historyDetail.BankInfo || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Notification e-mail</label>
-              <input :value="historyDetail.NotifyEmail || '-'" readonly />
-            </div>
-            <div class="form-row spacing-top">
-              <label>Remark</label>
-              <input :value="historyDetail.Remark || '-'" readonly />
-            </div>
+              <div class="form-row spacing-top">
+                <label>Pay-in to bank account of : Bank Name</label>
+                <input :value="(historyDetail.BankInfo || '').split('\n')[0] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Account Number</label>
+                <input :value="(historyDetail.BankInfo || '').split('\n')[1] || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Notification e-mail</label>
+                <input :value="historyDetail.NotifyEmail || '-'" readonly />
+              </div>
+              <div class="form-row spacing-top">
+                <label>Remark</label>
+                <input :value="historyDetail.Remark || '-'" readonly />
+              </div>
+            </template>
+
+            <template v-if="isHistoryFreeForm">
+              <div class="form-row">
+                <label>Urgency</label>
+                <input :value="historyFreeFormMeta.urgency === 'urgent' ? 'Urgent' : 'Normal'" readonly />
+              </div>
+              <div class="form-row">
+                <label>Subject</label>
+                <input :value="historyDetail.ProjectTitle || historyFreeFormMeta.subject || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>To</label>
+                <input :value="historyFreeFormMeta.to || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>CC.</label>
+                <input :value="historyFreeFormData.ccList.map((c) => c.Name).join(', ') || '-'" readonly />
+              </div>
+              <div class="textarea-block">
+                <label>Details</label>
+                <div class="freeform-readonly-html" v-html="historyFreeFormDetailsHtml"></div>
+              </div>
+            </template>
           </div>
 
           <div class="item-section">
             <div class="block-head">Items</div>
             <div class="table-shell">
-              <table class="item-table">
+              <!-- Settlement summary -->
+              <div v-if="isHistorySettlement" class="settl-summary">
+                <div class="settl-row"><span class="settl-lbl">Ref.Advance No.</span><span class="settl-val">{{ historyAdvMeta.refNo || '-' }}</span></div>
+                <div class="settl-row settl-adv"><span class="settl-lbl">ADVANCED</span><span class="settl-val">{{ formatNumber(historyAdvMeta.advancedAmount) }}</span></div>
+                <div class="settl-row settl-exp"><span class="settl-lbl">EXPENSES</span><span class="settl-val">{{ formatNumber(historySettlExpenses) }}</span></div>
+                <div class="settl-row settl-ret"><span class="settl-lbl">Return/Add To Guardforce</span><span class="settl-val">{{ formatNumber(Math.abs(historySettlReturn)) }}{{ historySettlReturn < 0 ? ' (Add)' : '' }}</span></div>
+              </div>
+
+              <!-- Settlement items -->
+              <table v-if="isHistorySettlement" class="item-table">
+                <thead>
+                  <tr>
+                    <th style="width:10%">DATE</th>
+                    <th style="width:46%">DESCRIPTION</th>
+                    <th style="width:12%" class="text-center">AMOUNT</th>
+                    <th style="width:10%" class="text-center">VAT 7%</th>
+                    <th style="width:9%" class="text-center">( WHT )</th>
+                    <th style="width:13%" class="text-center">TOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(item, index) in historyDetail.Items || []" :key="item.Id || index">
+                    <td>{{ item.ItemDate || '-' }}</td>
+                    <td>{{ item.ItemDescription || '-' }}</td>
+                    <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
+                    <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
+                    <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historySettlExpenses) }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <!-- DAR Cost/AD/NBV (history) -->
+              <table v-else-if="isHistoryDar" class="dar-cost-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%"></th>
+                    <th style="width:27%" class="text-center">Original Cost</th>
+                    <th style="width:27%" class="text-center">Revaluation</th>
+                    <th style="width:26%" class="text-center">Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="dar-row-lbl">Cost :</td>
+                    <td class="text-right-amount">{{ historyDarCostOrig ? formatNumber(historyDarCostOrig) : '-' }}</td>
+                    <td class="text-right-amount">{{ historyDarCostReval ? formatNumber(historyDarCostReval) : '-' }}</td>
+                    <td class="text-right-amount fw-bold">{{ historyDarCostBal ? formatNumber(historyDarCostBal) : '-' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="dar-row-lbl">AD :</td>
+                    <td class="text-right-amount">{{ historyDarAdOrig ? formatNumber(historyDarAdOrig) : '-' }}</td>
+                    <td class="text-right-amount">{{ historyDarAdReval ? formatNumber(historyDarAdReval) : '-' }}</td>
+                    <td class="text-right-amount fw-bold">{{ historyDarAdBal ? formatNumber(historyDarAdBal) : '-' }}</td>
+                  </tr>
+                  <tr class="dar-nbv-row">
+                    <td class="dar-row-lbl fw-bold">NBV :</td>
+                    <td class="text-right-amount fw-bold">{{ historyDarNbvOrig ? formatNumber(historyDarNbvOrig) : '-' }}</td>
+                    <td class="text-right-amount fw-bold">{{ historyDarNbvReval ? formatNumber(historyDarNbvReval) : '-' }}</td>
+                    <td class="text-right-amount fw-bold">{{ historyDarNbvBal ? formatNumber(historyDarNbvBal) : '-' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Compare Form (Price Comparison) -->
+              <div v-else-if="isHistoryCompareForm" class="compare-form-section">
+                <div class="form-grid">
+                  <div class="form-row">
+                    <label>Category</label>
+                    <input :value="historyCompareMeta.category || '-'" readonly />
+                  </div>
+                  <div class="form-row">
+                    <label>Currency</label>
+                    <input :value="historyCompareMeta.currency || '-'" readonly />
+                  </div>
+                </div>
+
+                <table class="item-table compare-table">
+                  <thead>
+                    <tr>
+                      <th style="width:3%">No</th>
+                      <th style="width:9%">Item Code</th>
+                      <th style="width:22%">Description</th>
+                      <th style="width:6%">Unit</th>
+                      <th style="width:6%">Qty</th>
+                      <th style="width:6%">Current Price</th>
+                      <th v-for="vendor in historyCompareData.vendors" :key="`vh-${vendor.Id}`" colspan="2" class="text-center">
+                        {{ vendor.VendorName || '-' }}
+                      </th>
+                      <th style="width:6%">Price Variance %</th>
+                    </tr>
+                    <tr>
+                      <th colspan="6"></th>
+                      <template v-for="vendor in historyCompareData.vendors" :key="`vsub-${vendor.Id}`">
+                        <th class="text-center">Price</th>
+                        <th class="text-center">Total</th>
+                      </template>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(item, index) in historyCompareData.items" :key="item.Id || index">
+                      <td class="text-center">{{ index + 1 }}</td>
+                      <td>{{ item.ItemCode || '-' }}</td>
+                      <td>{{ item.Description || '-' }}</td>
+                      <td>{{ item.Unit || '-' }}</td>
+                      <td class="text-right-amount">{{ item.Quantity ? formatNumber(item.Quantity) : '-' }}</td>
+                      <td class="text-right-amount">{{ item.CurrentPrice ? formatNumber(item.CurrentPrice) : '-' }}</td>
+                      <template v-for="vendor in historyCompareData.vendors" :key="`vp-${vendor.Id}`">
+                        <td class="text-right-amount">{{ formatNumber(getItemVendorPrice(item, vendor.Id)) }}</td>
+                        <td class="text-right-amount">{{ formatNumber(getItemVendorTotal(item, vendor.Id)) }}</td>
+                      </template>
+                      <td class="text-right-amount">{{ item.PriceVariancePercent != null ? formatNumber(item.PriceVariancePercent) : '-' }}</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="6" class="text-end fw-bold">Total</td>
+                      <template v-for="vendor in historyCompareData.vendors" :key="`vt-${vendor.Id}`">
+                        <td></td>
+                        <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorTotal(historyCompareData, vendor.Id)) }}</td>
+                      </template>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td colspan="6" class="text-end fw-bold">VAT ({{ formatNumber(historyDetail.VatRate) }}%)</td>
+                      <template v-for="vendor in historyCompareData.vendors" :key="`vvat-${vendor.Id}`">
+                        <td></td>
+                        <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorVat(historyCompareData, vendor.Id, historyDetail.VatRate)) }}</td>
+                      </template>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td colspan="6" class="text-end fw-bold">Grand Total</td>
+                      <template v-for="vendor in historyCompareData.vendors" :key="`vgt-${vendor.Id}`">
+                        <td></td>
+                        <td class="text-right-amount fw-bold">{{ formatNumber(getCompareVendorTotal(historyCompareData, vendor.Id) + getCompareVendorVat(historyCompareData, vendor.Id, historyDetail.VatRate)) }}</td>
+                      </template>
+                      <td></td>
+                    </tr>
+                  </tfoot>
+                </table>
+
+                <table class="item-table compare-terms-table">
+                  <thead>
+                    <tr>
+                      <th style="width:18%">Terms</th>
+                      <th v-for="vendor in historyCompareData.vendors" :key="`term-h-${vendor.Id}`" class="text-center">
+                        {{ vendor.VendorName || '-' }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fw-bold">Payment Term</td>
+                      <td v-for="vendor in historyCompareData.vendors" :key="`pt-${vendor.Id}`">{{ vendor.PaymentTerm || '-' }}</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-bold">Warranty</td>
+                      <td v-for="vendor in historyCompareData.vendors" :key="`wr-${vendor.Id}`">{{ vendor.Warranty || '-' }}</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-bold">Delivery Lead Time</td>
+                      <td v-for="vendor in historyCompareData.vendors" :key="`dl-${vendor.Id}`">{{ vendor.DeliveryLeadTime || '-' }}</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-bold">Price Validity</td>
+                      <td v-for="vendor in historyCompareData.vendors" :key="`pv-${vendor.Id}`">{{ vendor.PriceValidity || '-' }}</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-bold">Remark</td>
+                      <td v-for="vendor in historyCompareData.vendors" :key="`rk-${vendor.Id}`">{{ vendor.Remark || '-' }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="textarea-block">
+                  <label>Procurement Comment ความเห็นของแผนกจัดซื้อ</label>
+                  <textarea :value="historyCompareMeta.procurementComment || '-'" readonly></textarea>
+                </div>
+              </div>
+
+              <!-- Standard items -->
+              <table v-else class="item-table">
                 <thead>
                   <tr>
                     <th style="width: 5%">No</th>
-                    <th style="width: 55%">Project Description</th>
-                    <th style="width: 10%">Qty</th>
-                    <th style="width: 15%">Price</th>
+                    <th :style="{ width: isHistoryFreeForm ? '33%' : '55%' }">{{ isHistoryFreeForm ? 'Description' : 'Project Description' }}</th>
+                    <th style="width: 8%">Qty</th>
+                    <th style="width: 12%">Price</th>
+                    <th v-if="isHistoryFreeForm" style="width: 10%">Unit</th>
+                    <th v-if="isHistoryFreeForm" style="width: 15%">Remark</th>
                     <th style="width: 15%">Amount</th>
                   </tr>
                 </thead>
@@ -385,13 +840,23 @@
                     <td>{{ item.ItemDescription || '-' }}</td>
                     <td class="text-right-amount">{{ Number(item.Qty || 0) }}</td>
                     <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
+                    <td v-if="isHistoryFreeForm">{{ item.Unit || '-' }}</td>
+                    <td v-if="isHistoryFreeForm">{{ item.Remark || '-' }}</td>
                     <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <td colspan="4" class="text-end fw-bold">Total:</td>
-                    <td class="text-right-amount fw-bold">{{ formatNumber(historyDetail.Amount) }}</td>
+                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.subTotalAmount) }}</td>
+                  </tr>
+                  <tr>
+                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(historyVatSummary.vatRate) }}%):</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.vatAmount) }}</td>
+                  </tr>
+                  <tr>
+                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.totalAmount) }}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -402,7 +867,12 @@
             <div class="attach-label">Attach File</div>
             <div v-for="file in historyAttachmentRows" :key="file.name" class="attach-card">
               <div class="file-display">
-                <a :href="`${API_BASE}/uploads/${file.name}`" target="_blank" class="file-name">{{ file.name }}</a>
+                <a
+                  :href="`${API_BASE}/uploads/${file.name}`"
+                  target="_blank"
+                  class="file-name"
+                  :title="file.name"
+                >{{ file.displayName }}</a>
               </div>
             </div>
           </div>
@@ -417,9 +887,9 @@
                   class="flow-node-wrap"
                 >
                   <div class="flow-node" :class="flowNodeClass(step)">
-                    <span>{{ flowSymbol(step) }}</span>
+                    <span>{{ workflowSymbol(step) }}</span>
                   </div>
-                  <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
+                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
                   <div class="flow-subtext">{{ flowApprover(step) }}</div>
                 </div>
               </div>
@@ -442,7 +912,7 @@
                   <tr v-for="action in historyDetail.Actions" :key="action.action_id">
                     <td>{{ formatDateTime(action.action_at) }}</td>
                     <td>{{ action.ActorName || action.ActorUsername || '-' }}</td>
-                    <td>{{ action.action }}</td>
+                    <td>{{ normalizeApprovalStatus(action.action) }}</td>
                     <td>{{ action.remark || '-' }}</td>
                   </tr>
                 </tbody>
@@ -460,7 +930,14 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import { fetchJson } from '@/services/api'
+import { notifyError, notifySuccess, notifyWarning, runConfirmedAction } from '@/services/notify'
 import { useAuthStore } from '@/stores/auth'
+import { groupWorkflowSteps, normalizeApprovalStatus, normalizeWorkflowStepName, workflowStatusSymbol } from '@/utils/workflowText'
+import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
+import { attachmentRowsFromRecord } from '@/utils/fileUtils'
+import { getDetailVatSummary } from '@/utils/financialUtils'
+import { resolveTemplateKey } from '@/utils/reportTemplate'
+import DOMPurify from 'dompurify'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -476,6 +953,7 @@ const dashboard = ref({
   acted: [],
 })
 const showPendingModal = ref(false)
+const selectedPendingItem = ref(null)
 const pendingDetail = ref(null)
 const detailLoading = ref(false)
 const detailError = ref('')
@@ -528,7 +1006,7 @@ const summaryCards = computed(() => {
       },
       {
         key: 'inprocess',
-        label: 'Inprocess',
+        label: 'In Progress',
         value: departmentInprocess,
         note: 'Documents still in progress in your department',
         tone: 'blue',
@@ -584,37 +1062,91 @@ const summaryCards = computed(() => {
 
 const activeDocTypeId = computed(() => {
   if (!pendingDetail.value) return null
-  const value = pendingDetail.value.DocTypeId ?? pendingDetail.value.DocType
-  const numeric = Number(value)
-  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) {
-    return numeric
-  }
-  return docTypes.value.find((item) => item.DocType === String(value))?.Id ?? null
+  return resolveDocTypeId(pendingDetail.value)
 })
 
 const activeHistoryDocTypeId = computed(() => {
   if (!historyDetail.value) return null
-  const value = historyDetail.value.DocTypeId ?? historyDetail.value.DocType
-  const numeric = Number(value)
-  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) {
-    return numeric
-  }
-  return docTypes.value.find((item) => item.DocType === String(value))?.Id ?? null
+  return resolveDocTypeId(historyDetail.value)
 })
 
+const resolveDocTypeId = (record) => {
+  const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
+  const numeric = Number(value)
+  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) return numeric
+
+  const label = String(record?.DocTypeName ?? record?.DocumentType ?? record?.DocType ?? '').trim()
+  return docTypes.value.find((item) => String(item.DocType).trim() === label)?.Id ?? null
+}
+
 const attachmentRows = computed(() => {
-  if (!pendingDetail.value) return []
-  return [pendingDetail.value.File1, pendingDetail.value.File2, pendingDetail.value.File3, pendingDetail.value.File4]
-    .filter(Boolean)
-    .map((name) => ({ name }))
+  return attachmentRowsFromRecord(pendingDetail.value)
 })
 
 const historyAttachmentRows = computed(() => {
-  if (!historyDetail.value) return []
-  return [historyDetail.value.File1, historyDetail.value.File2, historyDetail.value.File3, historyDetail.value.File4]
-    .filter(Boolean)
-    .map((name) => ({ name }))
+  return attachmentRowsFromRecord(historyDetail.value)
 })
+const pendingVatSummary = computed(() => getDetailVatSummary(pendingDetail.value, pendingDetail.value?.Items || []))
+const historyVatSummary = computed(() => getDetailVatSummary(historyDetail.value, historyDetail.value?.Items || []))
+
+const isPendingSettlement = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'advancesettlement')
+const isPendingDar = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'dar')
+const isPendingCompareForm = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'compareform')
+const isPendingFreeForm = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'freeform')
+const pendingCompareMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.CompareMeta || '{}') } catch { return {} } })
+const pendingFreeFormMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.FreeFormMeta || '{}') } catch { return {} } })
+const pendingFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(pendingFreeFormMeta.value.details || ''))
+const pendingFreeFormData = ref({ ccList: [], approvers: [] })
+const pendingCompareData = ref({ vendors: [], items: [] })
+const pendingAdvMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.AdvanceMeta || '{}') } catch { return {} } })
+const pendingSettlExpenses = computed(() => (pendingDetail.value?.Items || []).reduce((s, item) => {
+  const amt = Number(item.Amount ?? 0)
+  const vat = Number(item.VatAmount ?? 0)
+  return s + amt + vat - Number(item.WHT ?? 0)
+}, 0))
+const pendingSettlReturn = computed(() => Number(pendingAdvMeta.value.advancedAmount || 0) - Number(pendingAdvMeta.value.expenses || 0))
+const pendingDarCostOrig  = computed(() => Number(pendingAdvMeta.value.darCostOrig  ?? 0))
+const pendingDarCostReval = computed(() => Number(pendingAdvMeta.value.darCostReval ?? 0))
+const pendingDarAdOrig    = computed(() => Number(pendingAdvMeta.value.darAdOrig    ?? 0))
+const pendingDarAdReval   = computed(() => Number(pendingAdvMeta.value.darAdReval   ?? 0))
+const pendingDarCostBal   = computed(() => pendingDarCostOrig.value + pendingDarCostReval.value)
+const pendingDarAdBal     = computed(() => pendingDarAdOrig.value + pendingDarAdReval.value)
+const pendingDarNbvOrig   = computed(() => pendingDarCostOrig.value + pendingDarAdOrig.value)
+const pendingDarNbvReval  = computed(() => pendingDarCostReval.value + pendingDarAdReval.value)
+const pendingDarNbvBal    = computed(() => pendingDarCostBal.value + pendingDarAdBal.value)
+
+const isHistorySettlement = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'advancesettlement')
+const isHistoryDar = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'dar')
+const isHistoryCompareForm = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'compareform')
+const isHistoryFreeForm = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'freeform')
+const historyCompareMeta = computed(() => { try { return JSON.parse(historyDetail.value?.CompareMeta || '{}') } catch { return {} } })
+const historyFreeFormMeta = computed(() => { try { return JSON.parse(historyDetail.value?.FreeFormMeta || '{}') } catch { return {} } })
+const historyFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(historyFreeFormMeta.value.details || ''))
+const historyFreeFormData = ref({ ccList: [], approvers: [] })
+const historyCompareData = ref({ vendors: [], items: [] })
+const historyAdvMeta = computed(() => { try { return JSON.parse(historyDetail.value?.AdvanceMeta || '{}') } catch { return {} } })
+const historySettlExpenses = computed(() => (historyDetail.value?.Items || []).reduce((s, item) => {
+  const amt = Number(item.Amount ?? 0)
+  const vat = Number(item.VatAmount ?? 0)
+  return s + amt + vat - Number(item.WHT ?? 0)
+}, 0))
+const historySettlReturn = computed(() => Number(historyAdvMeta.value.advancedAmount || 0) - Number(historyAdvMeta.value.expenses || 0))
+const historyDarCostOrig  = computed(() => Number(historyAdvMeta.value.darCostOrig  ?? 0))
+const historyDarCostReval = computed(() => Number(historyAdvMeta.value.darCostReval ?? 0))
+const historyDarAdOrig    = computed(() => Number(historyAdvMeta.value.darAdOrig    ?? 0))
+const historyDarAdReval   = computed(() => Number(historyAdvMeta.value.darAdReval   ?? 0))
+const historyDarCostBal   = computed(() => historyDarCostOrig.value + historyDarCostReval.value)
+const historyDarAdBal     = computed(() => historyDarAdOrig.value + historyDarAdReval.value)
+const historyDarNbvOrig   = computed(() => historyDarCostOrig.value + historyDarAdOrig.value)
+const historyDarNbvReval  = computed(() => historyDarCostReval.value + historyDarAdReval.value)
+const historyDarNbvBal    = computed(() => historyDarCostBal.value + historyDarAdBal.value)
+
+const getItemVendorPrice = (item, vendorId) => item.prices?.find((p) => p.vendorId === vendorId)?.price || 0
+const getItemVendorTotal = (item, vendorId) => item.prices?.find((p) => p.vendorId === vendorId)?.total || 0
+const getCompareVendorTotal = (compareData, vendorId) =>
+  (compareData.items || []).reduce((sum, item) => sum + getItemVendorTotal(item, vendorId), 0)
+const getCompareVendorVat = (compareData, vendorId, vatRate) =>
+  getCompareVendorTotal(compareData, vendorId) * (Number(vatRate || 0) / 100)
 
 const flowSteps = computed(() => {
   if (!pendingDetail.value) return []
@@ -629,8 +1161,8 @@ const flowSteps = computed(() => {
     status: 'CREATED',
   }
 
-  const visibleSteps = (pendingDetail.value.Steps || []).filter((step) => step.status !== 'SKIPPED')
-  return [createdStep, ...visibleSteps]
+  const visibleSteps = (pendingDetail.value.Steps || []).filter((step) => step.status !== 'SKIPPED' && step.status !== 'APPROVED_BY_OTHER')
+  return groupWorkflowSteps([createdStep, ...visibleSteps])
 })
 
 const historyFlowSteps = computed(() => {
@@ -646,8 +1178,8 @@ const historyFlowSteps = computed(() => {
     status: 'CREATED',
   }
 
-  const visibleSteps = (historyDetail.value.Steps || []).filter((step) => step.status !== 'SKIPPED')
-  return [createdStep, ...visibleSteps]
+  const visibleSteps = (historyDetail.value.Steps || []).filter((step) => step.status !== 'SKIPPED' && step.status !== 'APPROVED_BY_OTHER')
+  return groupWorkflowSteps([createdStep, ...visibleSteps])
 })
 
 const formatNumber = (value) =>
@@ -656,30 +1188,10 @@ const formatNumber = (value) =>
     maximumFractionDigits: 2,
   })
 
-const formatDateForUI = (value) => {
-  if (!value) return '-'
-  const date = new Date(value)
-  const dd = String(date.getDate()).padStart(2, '0')
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const yyyy = date.getFullYear()
-  return `${dd}-${mm}-${yyyy}`
-}
-
-const formatDateTime = (value) => {
-  if (!value) return '-'
-  const date = new Date(value)
-  const dd = String(date.getDate()).padStart(2, '0')
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const yyyy = date.getFullYear()
-  const hh = String(date.getHours()).padStart(2, '0')
-  const mi = String(date.getMinutes()).padStart(2, '0')
-  return `${dd}/${mm}/${yyyy} ${hh}:${mi}`
-}
-
 const actionLabel = (action) => {
-  if (action === 'APPROVE') return 'Approve'
-  if (action === 'RETURN') return 'Return'
-  if (action === 'REJECT') return 'Reject'
+  if (action === 'APPROVE') return 'Approved'
+  if (action === 'RETURN') return 'Returned'
+  if (action === 'REJECT') return 'Rejected'
   return action || '-'
 }
 
@@ -696,6 +1208,12 @@ const docBadgeClass = (status) => {
   if (status === 'Draft') return 'returned'
   return 'inprocess'
 }
+
+const displayApproveStatus = (value) => normalizeApprovalStatus(value)
+
+const workflowStepLabel = (stepName) => normalizeWorkflowStepName(stepName)
+
+const workflowSymbol = (step) => workflowStatusSymbol(step.status)
 
 const handleAuthError = (err) => {
   if (err?.status !== 401) return false
@@ -714,40 +1232,6 @@ const flowNodeClass = (step) => {
   if (step.status === 'RETURNED') return 'returned'
   if (step.status === 'SKIPPED') return 'skipped'
   return 'waiting'
-}
-
-const flowSymbol = (step) => {
-  if (step.status === 'CREATED') return '✓'
-  if (step.status === 'APPROVED') return '✓'
-  if (step.status === 'PENDING') return '•'
-  if (step.status === 'REJECTED') return '!'
-  if (step.status === 'RETURNED') return '↺'
-  if (step.status === 'SKIPPED') return '»'
-  return '○'
-}
-
-const flowStepLabel = (stepName) => {
-  const label = String(stepName || '').trim()
-  const exactMap = {
-    'หัวหน้างานอนุมัติ': 'Manager Approval',
-    'เลขานายใหญ่อนุมัติ': 'Director Secretary Approval',
-    'Director อนุมัติ': 'Director Approval',
-    'CEO อนุมัติ': 'CEO Approval',
-    'CFO อนุมัติ': 'CFO Approval',
-    'ผู้จัดการบัญชีอนุมัติ': 'Accounting Manager Approval',
-    'ผู้จัดการจัดซื้ออนุมัติ': 'Purchasing Manager Approval',
-  }
-
-  if (exactMap[label]) return exactMap[label]
-
-  return label
-    .replace('หัวหน้างาน', 'Manager')
-    .replace('เลขานายใหญ่', 'Director Secretary')
-    .replace('ผู้จัดการบัญชี', 'Accounting Manager')
-    .replace('ผู้จัดการจัดซื้อ', 'Purchasing Manager')
-    .replace('ผู้อำนวยการ', 'Director')
-    .replace(/\s*อนุมัติ/g, ' Approval')
-    .trim()
 }
 
 const flowTrackStyle = (steps) => {
@@ -786,12 +1270,38 @@ const loadDocTypes = async () => {
   }
 }
 
+const loadCompareData = async (approvalId, target) => {
+  if (!approvalId) return
+  try {
+    target.value = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/compare-data`)
+  } catch (err) {
+    console.error('Failed to load compare data', err)
+    target.value = { vendors: [], items: [] }
+  }
+}
+
+const loadFreeFormData = async (approvalId, target) => {
+  if (!approvalId) return
+  try {
+    target.value = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/free-form-data`)
+  } catch (err) {
+    console.error('Failed to load free form data', err)
+    target.value = { ccList: [], approvers: [] }
+  }
+}
+
 const loadPendingDetail = async (id) => {
   detailLoading.value = true
   detailError.value = ''
   pendingDetail.value = null
   try {
     pendingDetail.value = await fetchJson(`${API_BASE}/api/approvals/${id}`)
+    if (resolveTemplateKey(pendingDetail.value?.DocType || '') === 'compareform') {
+      await loadCompareData(id, pendingCompareData)
+    }
+    if (resolveTemplateKey(pendingDetail.value?.DocType || '') === 'freeform') {
+      await loadFreeFormData(id, pendingFreeFormData)
+    }
   } catch (err) {
     console.error('Load dashboard pending detail failed:', err)
     if (!handleAuthError(err)) {
@@ -808,6 +1318,12 @@ const loadHistoryDetail = async (id) => {
   historyDetail.value = null
   try {
     historyDetail.value = await fetchJson(`${API_BASE}/api/approvals/${id}`)
+    if (resolveTemplateKey(historyDetail.value?.DocType || '') === 'compareform') {
+      await loadCompareData(id, historyCompareData)
+    }
+    if (resolveTemplateKey(historyDetail.value?.DocType || '') === 'freeform') {
+      await loadFreeFormData(id, historyFreeFormData)
+    }
   } catch (err) {
     console.error('Load dashboard history detail failed:', err)
     if (!handleAuthError(err)) {
@@ -820,6 +1336,7 @@ const loadHistoryDetail = async (id) => {
 
 const openPendingApproval = async (item) => {
   if (!canApprove.value) return
+  selectedPendingItem.value = item
   showPendingModal.value = true
   actionRemark.value = ''
   await loadPendingDetail(item.Id)
@@ -827,6 +1344,7 @@ const openPendingApproval = async (item) => {
 
 const closePendingModal = () => {
   showPendingModal.value = false
+  selectedPendingItem.value = null
   pendingDetail.value = null
   detailError.value = ''
   actionRemark.value = ''
@@ -846,30 +1364,58 @@ const closeHistoryModal = () => {
 const submitPendingAction = async (action) => {
   if (!pendingDetail.value || actionLoading.value) return
   if ((action === 'REJECT' || action === 'RETURN') && !actionRemark.value.trim()) {
-    alert('Please enter a remark before proceeding.')
+    notifyWarning('Please enter a remark before proceeding.')
     return
   }
 
   actionLoading.value = true
   try {
-    await fetchJson(`${API_BASE}/api/approvals/${pendingDetail.value.Id}/action`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
+    const confirmed = await runConfirmedAction(
+      {
+        confirmMessage:
+          action === 'APPROVE'
+            ? 'Approve this document?'
+            : action === 'REJECT'
+              ? 'Reject this document?'
+              : 'Return this document to the requester?',
+        confirmOptions: {
+          confirmLabel: action === 'APPROVE' ? 'Approve' : action === 'REJECT' ? 'Reject' : 'Return',
+        },
+        loadingMessage:
+          action === 'APPROVE'
+            ? 'Approving document...'
+            : action === 'REJECT'
+              ? 'Rejecting document...'
+              : 'Returning document...',
       },
-      body: JSON.stringify({
-        action,
-        remark: actionRemark.value,
-      }),
-    })
+      () =>
+        fetchJson(`${API_BASE}/api/approvals/${pendingDetail.value.Id}/action`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            action,
+            remark: actionRemark.value,
+            stepId: selectedPendingItem.value?.StepId || null,
+          }),
+        })
+    )
+    if (!confirmed.confirmed) return
 
-    alert('Approve Successfully')
+    const successMessage =
+      action === 'RETURN'
+        ? 'Return to Requestor successfully'
+        : action === 'REJECT'
+          ? 'Rejected successfully'
+          : 'Approved successfully'
+    notifySuccess(successMessage)
     closePendingModal()
     await loadData()
   } catch (err) {
     console.error('Dashboard approval action failed:', err)
     if (!handleAuthError(err)) {
-      alert(err.message || 'Action failed.')
+      notifyError(err.message || 'Action failed.')
     }
   } finally {
     actionLoading.value = false
@@ -904,6 +1450,17 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.freeform-readonly-html {
+  border: 1px solid #cfd8d4;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-height: 80px;
+  font-size: 13px;
+  background: #f8faf9;
+}
+.freeform-readonly-html :deep(p) {
+  margin: 0 0 6px;
+}
 .dashboard-shell {
   display: flex;
   flex-direction: column;
@@ -1126,13 +1683,19 @@ onMounted(async () => {
 }
 
 .panel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   border: none;
   border-radius: 12px;
   background: #178f43;
   color: #fff;
   height: 40px;
+  min-width: 124px;
   padding: 0 16px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1406,6 +1969,12 @@ onMounted(async () => {
   background: #fff;
 }
 
+.doc-no-input {
+  background: #f1f3f2 !important;
+  color: #52615a;
+  cursor: not-allowed;
+}
+
 .spacing-top {
   margin-top: 10px;
 }
@@ -1457,6 +2026,19 @@ onMounted(async () => {
   border-radius: 12px;
   padding: 20px;
 }
+
+.settl-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.settl-row { display: flex; align-items: center; gap: 8px; background: #f8faf9; border: 1px solid #cde0d4; border-radius: 6px; padding: 6px 12px; }
+.settl-lbl { font-weight: 700; font-size: 12px; color: #244131; white-space: nowrap; }
+.settl-val { font-size: 13px; font-weight: 600; }
+.settl-adv .settl-lbl { color: #1a6b3c; }
+.settl-exp .settl-lbl { color: #b55a00; }
+.settl-ret .settl-lbl { color: #0055a5; }
+.dar-cost-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.dar-cost-table th { background: #dce8e0; font-size: 12px; font-weight: 700; padding: 6px 10px; border: 1px solid #c0d6c8; }
+.dar-cost-table td { border: 1px solid #d0ddd5; padding: 5px 10px; vertical-align: middle; font-size: 13px; }
+.dar-row-lbl { font-weight: 700; white-space: nowrap; }
+.dar-nbv-row td { border-top: 2px solid #6a9e80 !important; background: #f3f8f5; }
 
 .item-table {
   width: 100%;

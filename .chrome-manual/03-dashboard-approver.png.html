@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manual capture</title>
+    <style>html,body,#app,iframe{margin:0;width:100%;height:100%;border:0;overflow:hidden;background:#fff}</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (async () => {
+        try {
+          localStorage.setItem('user', "{\"user_id\":2,\"employee_id\":2,\"username\":\"vrf.approver\",\"first_name\":\"IT_Manager\",\"last_name\":\"Manager\",\"email\":\"vrfapprover@guardforcecash.co.th\",\"department\":\"IT\",\"division_name\":\"IT\",\"app_id\":3,\"roles\":[\"Approver\"],\"permissions\":[\"approval:approve\",\"approval:comment\",\"approval:reject\",\"doc:view_all\",\"report:view\"]}");localStorage.setItem('access_token', "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJlbXBsb3llZV9pZCI6MiwidXNlcm5hbWUiOiJ2cmYuYXBwcm92ZXIiLCJmaXJzdF9uYW1lIjoiSVRfTWFuYWdlciIsImxhc3RfbmFtZSI6Ik1hbmFnZXIiLCJlbWFpbCI6InZyZmFwcHJvdmVyQGd1YXJkZm9yY2VjYXNoLmNvLnRoIiwiZGVwYXJ0bWVudCI6IklUIiwiZGl2aXNpb25fbmFtZSI6IklUIiwiYXBwX2lkIjozLCJyb2xlcyI6WyJBcHByb3ZlciJdLCJwZXJtaXNzaW9ucyI6WyJhcHByb3ZhbDphcHByb3ZlIiwiYXBwcm92YWw6Y29tbWVudCIsImFwcHJvdmFsOnJlamVjdCIsImRvYzp2aWV3X2FsbCIsInJlcG9ydDp2aWV3Il0sImlhdCI6MTc4MDk3NjE0MSwiZXhwIjoxNzgxMDA0OTQxfQ.46RsPWD9wF1yBcAQLNWQBXrclM6ozq27s816y2TqkSY");localStorage.setItem('authToken', "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJlbXBsb3llZV9pZCI6MiwidXNlcm5hbWUiOiJ2cmYuYXBwcm92ZXIiLCJmaXJzdF9uYW1lIjoiSVRfTWFuYWdlciIsImxhc3RfbmFtZSI6Ik1hbmFnZXIiLCJlbWFpbCI6InZyZmFwcHJvdmVyQGd1YXJkZm9yY2VjYXNoLmNvLnRoIiwiZGVwYXJ0bWVudCI6IklUIiwiZGl2aXNpb25fbmFtZSI6IklUIiwiYXBwX2lkIjozLCJyb2xlcyI6WyJBcHByb3ZlciJdLCJwZXJtaXNzaW9ucyI6WyJhcHByb3ZhbDphcHByb3ZlIiwiYXBwcm92YWw6Y29tbWVudCIsImFwcHJvdmFsOnJlamVjdCIsImRvYzp2aWV3X2FsbCIsInJlcG9ydDp2aWV3Il0sImlhdCI6MTc4MDk3NjE0MSwiZXhwIjoxNzgxMDA0OTQxfQ.46RsPWD9wF1yBcAQLNWQBXrclM6ozq27s816y2TqkSY");
+          const frame = document.createElement('iframe');
+          frame.src = "/main";
+          document.getElementById('app').appendChild(frame);
+          await new Promise((resolve, reject) => {
+            frame.onload = resolve;
+            frame.onerror = reject;
+          });
+          const win = frame.contentWindow;
+          const doc = frame.contentDocument;
+          await new Promise(r => setTimeout(r, 3500));
+          win.scrollTo(0, 0);
+          {
+            const document = doc;
+            const window = win;
+            
+          }
+          await new Promise(r => setTimeout(r, 500));
+          document.title = 'READY';
+        } catch (err) {
+          console.error(err);
+          document.title = 'ERROR';
+        }
+      })();
+    </script>
+  </body>
+</html>

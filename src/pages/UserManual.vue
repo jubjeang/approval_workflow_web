@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <section class="manual-shell">
+    <section ref="manualTop" class="manual-shell">
       <div class="manual-head">
         <div>
           <div class="eyebrow">Approval Workflow System</div>
@@ -12,15 +12,13 @@
             <button :class="{ active: lang === 'th' }" @click="lang = 'th'">TH</button>
             <button :class="{ active: lang === 'en' }" @click="lang = 'en'">EN</button>
           </div>
-          <a class="download-btn" :href="downloadHref" download>
-            {{ lang === 'th' ? 'Download .docx' : 'Download .docx' }}
-          </a>
+          <a class="download-btn" :href="downloadHref" download>{{ uiText.download }}</a>
         </div>
       </div>
 
       <div class="manual-grid">
         <aside class="manual-nav">
-          <div class="nav-title">{{ lang === 'th' ? 'สารบัญ' : 'Contents' }}</div>
+          <div class="nav-title">{{ uiText.contents }}</div>
           <button
             v-for="section in currentManual.sections"
             :key="section.title"
@@ -33,12 +31,17 @@
 
         <main class="manual-content">
           <article
-            v-for="section in currentManual.sections"
+            v-for="(section, index) in currentManual.sections"
             :key="section.id"
             :id="section.id"
             class="manual-section"
           >
-            <h2>{{ section.title }}</h2>
+            <div class="section-heading">
+              <h2>{{ section.title }}</h2>
+              <button v-if="index >= 3" class="top-btn" type="button" @click="scrollToTop">
+                {{ uiText.top }}
+              </button>
+            </div>
             <p v-if="section.intro" class="section-intro">{{ section.intro }}</p>
 
             <ol v-if="section.steps?.length" class="step-list">
@@ -66,6 +69,7 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import { manualContent, manualDownloads } from '@/content/manualContent'
 
 const lang = ref('en')
+const manualTop = ref(null)
 
 const normalizeSections = (sections = []) =>
   sections.map((section, index) => ({
@@ -86,9 +90,21 @@ const manuals = {
 
 const currentManual = computed(() => manuals[lang.value])
 const downloadHref = computed(() => manualDownloads[lang.value])
+const uiText = computed(() =>
+  lang.value === 'th'
+    ? { contents: 'สารบัญ', download: 'ดาวน์โหลด .docx', top: 'Top' }
+    : { contents: 'Contents', download: 'Download .docx', top: 'Top' }
+)
 
 const scrollToSection = (id) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const target = document.getElementById(id)
+  if (!target) return
+
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+const scrollToTop = () => {
+  manualTop.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 </script>
 
@@ -234,12 +250,50 @@ const scrollToSection = (id) => {
   background: #ffffff;
   border: 1px solid #d7ece0;
   box-shadow: 0 16px 30px rgba(20, 92, 53, 0.06);
+  scroll-margin-top: 104px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .manual-section h2 {
   margin: 0 0 12px;
   font-size: 25px;
   color: #123e2c;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.top-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #b8dec8;
+  border-radius: 999px;
+  background: #edf8f1;
+  color: #14633a;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.top-btn:hover {
+  background: #dff3e7;
+  border-color: #86caa3;
+  transform: translateY(-1px);
+}
+
+.top-btn:focus-visible {
+  outline: 2px solid rgba(26, 143, 69, 0.35);
+  outline-offset: 2px;
 }
 
 .section-intro {
@@ -315,6 +369,17 @@ const scrollToSection = (id) => {
 
   .manual-section h2 {
     font-size: 22px;
+  }
+
+  .section-heading {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .top-btn {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
   }
 }
 </style>

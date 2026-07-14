@@ -2,19 +2,23 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import axios from 'axios'
+import { extractPermissionCodes, extractRoleCodes } from '@/utils/authz'
 
 export const useAuthStore = defineStore('auth', () => {
+    const normalizeCode = (value) =>
+        typeof value === 'string' ? value.trim().toLowerCase() : ''
+
     const user = ref(JSON.parse(localStorage.getItem('user') || 'null'))
     const access_token = ref(
         localStorage.getItem('access_token') || localStorage.getItem('authToken') || null
     )
 
     const isLoggedIn = computed(() => !!access_token.value)
-    const permissions = computed(() => user.value?.permissions || [])
-    const roles = computed(() => user.value?.roles || [])
+    const permissions = computed(() => extractPermissionCodes(user.value))
+    const roles = computed(() => extractRoleCodes(user.value))
 
-    const can = (perm) => permissions.value.includes(perm)
-    const hasRole = (role) => roles.value.includes(role)
+    const can = (perm) => permissions.value.includes(normalizeCode(perm))
+    const hasRole = (role) => roles.value.includes(normalizeCode(role))
 
     const setAuth = (userData, token) => {
         user.value = userData

@@ -47,7 +47,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           <w:color w:val="45685A"/>
         </w:rPr>
-        <w:t xml:space="preserve">This manual was prepared from live system screens captured on March 24, 2026. It documents the workflow for requesters, approvers, and users who act from approval links sent by email.</w:t>
+        <w:t xml:space="preserve">Updated user guide for the current Approval Workflow screens, including requester and approver flows, document-specific forms, reports, Approver2 configuration, public email approval and acknowledgement, reusable templates, user management, application logs, VAT calculation, attachments, and permission-based menus.</w:t>
       </w:r>
     </w:p>
   
@@ -64,7 +64,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">1. System Overview and User Roles</w:t>
+        <w:t xml:space="preserve">1. System Overview</w:t>
       </w:r>
     </w:p>
   
@@ -81,7 +81,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Approval Workflow System is used to create request documents, submit them into an approval workflow, monitor status, and perform approval actions either inside the application or from a public email link.</w:t>
+        <w:t xml:space="preserve">Approval Workflow System is used to create payment or request documents, submit them into the approval workflow, track progress, and keep an auditable action history.</w:t>
       </w:r>
     </w:p>
   
@@ -98,7 +98,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Requester users can create, edit, and monitor their own documents.</w:t>
+        <w:t xml:space="preserve">- Requester users create documents, save drafts, submit for approval, revise returned documents, and monitor document status.</w:t>
       </w:r>
     </w:p>
   
@@ -115,7 +115,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Approver users can review pending documents and perform Approve, Reject, or Return.</w:t>
+        <w:t xml:space="preserve">- Approver users review documents assigned to their current step and perform Approve, Reject, or Return actions.</w:t>
       </w:r>
     </w:p>
   
@@ -132,7 +132,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Users who receive the email link can open the Public Approval page directly and act on the document.</w:t>
+        <w:t xml:space="preserve">- Admin users maintain application users and role assignments from User Management.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- The system now includes reusable request templates so repeated document details and item lines can be prepared faster.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- All dates and activity times are displayed in the local Thailand timezone used by the system.</w:t>
       </w:r>
     </w:p>
   
@@ -154,7 +188,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">2. Login Screen</w:t>
+        <w:t xml:space="preserve">2. Roles, Permissions, and Visible Menus</w:t>
       </w:r>
     </w:p>
   
@@ -171,7 +205,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">The login screen contains the Username field, Password field, and Sign In button used to access the system with an authorized account.</w:t>
+        <w:t xml:space="preserve">The left menu is permission-based. Users only see the pages that match their assigned role or permission.</w:t>
       </w:r>
     </w:p>
   
@@ -188,7 +222,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Enter a valid Username and Password.</w:t>
+        <w:t xml:space="preserve">- Requester role: sees Approval Requests, Approval History, User Manual, and Template.</w:t>
       </w:r>
     </w:p>
   
@@ -205,7 +239,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Click Sign In to enter the system.</w:t>
+        <w:t xml:space="preserve">- Approver role or approval:approve permission: sees Pending Approvals, Approval History, User Manual, and Template.</w:t>
       </w:r>
     </w:p>
   
@@ -222,7 +256,272 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. If the credentials are invalid, the system shows an on-screen error message.</w:t>
+        <w:t xml:space="preserve">- Admin role or user:manage permission: sees User Management, Approver2 Config, and Application Logs, and can manage users, roles, active status, department Approver2 settings, and operational log review.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- A user can hold more than one role. For example, a user with both Requester and Approver roles can create requests and also approve assigned workflow steps.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If a user cannot see a menu, confirm the role and permission assignment in User Management.</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">3. Approval Levels and Amount-Based Routing</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">When a document is submitted, the system determines the required approval steps from the document type, requester department, configured roles, and total amount.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approval steps are processed in sequence. A later step becomes active only after the previous step is approved.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Higher total amounts can require additional approval levels such as Director, CEO, CFO, Accounting Manager, or Purchasing Manager.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approvers are mapped by workflow role and department. Returned documents are remapped when the requester submits the revised document again.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approver2 is controlled by branch and department configuration. A branch-department scope must be enabled for Approver2 and must have at least one active Approver2 user from the same branch and department assigned.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If multiple approvers are assigned to the same step level, the system records the acting approver and can skip the remaining approvers at that same level when appropriate.</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">4. Login Screen</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Use the login screen to enter the application. The system validates the username and password, then loads the role and permission set for this application.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Enter Username.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Enter Password.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Click Sign In.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. If login fails, check the username/password and confirm the user is registered for Approval Workflow.</w:t>
       </w:r>
     </w:p>
   
@@ -255,7 +554,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="4389120"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="1" name="Figure 1. Login screen"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -274,7 +573,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="4389120"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -304,7 +603,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">3. Requester Dashboard</w:t>
+        <w:t xml:space="preserve">5. Requester Dashboard</w:t>
       </w:r>
     </w:p>
   
@@ -321,7 +620,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">When signed in as a requester, the dashboard displays summary cards, department documents, and recent activity to help track work quickly.</w:t>
+        <w:t xml:space="preserve">The dashboard gives requesters a live overview of documents in their department scope and quick access to the request list.</w:t>
       </w:r>
     </w:p>
   
@@ -338,7 +637,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Review the summary cards at the top of the page.</w:t>
+        <w:t xml:space="preserve">1. Review summary cards for Approved, In Progress, Total, and Reject / Return.</w:t>
       </w:r>
     </w:p>
   
@@ -355,7 +654,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Check the Latest Department Documents panel on the right side.</w:t>
+        <w:t xml:space="preserve">2. Use Latest Department Documents to see recently created or updated requests in the same department.</w:t>
       </w:r>
     </w:p>
   
@@ -372,7 +671,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Use Open List or View All to navigate to related pages.</w:t>
+        <w:t xml:space="preserve">3. Click Open List in Latest Department Documents to go to Approval Requests.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Use Recent Activity to check the latest approval actions related to the account.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. If the account does not have approval permission, the pending approvals panel displays an informational message.</w:t>
       </w:r>
     </w:p>
   
@@ -405,7 +738,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="2" name="Figure 2. Requester dashboard"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -424,7 +757,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -454,7 +787,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">4. Approver Dashboard</w:t>
+        <w:t xml:space="preserve">6. Approver Dashboard</w:t>
       </w:r>
     </w:p>
   
@@ -471,7 +804,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">When signed in with approval permissions, the dashboard shows pending item counts, pending tasks, and recent actions related to the approver account.</w:t>
+        <w:t xml:space="preserve">The approver dashboard includes the same high-level summary and adds pending items waiting for the signed-in approver.</w:t>
       </w:r>
     </w:p>
   
@@ -488,7 +821,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Review Your Pending Items to see how many documents require action.</w:t>
+        <w:t xml:space="preserve">1. Review the summary cards for the current approval workload and results.</w:t>
       </w:r>
     </w:p>
   
@@ -505,7 +838,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Inspect the Your Pending Approvals block.</w:t>
+        <w:t xml:space="preserve">2. Check Your Pending Approvals for documents waiting at the active workflow step.</w:t>
       </w:r>
     </w:p>
   
@@ -522,7 +855,24 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Use Open List to navigate directly to the pending approvals page.</w:t>
+        <w:t xml:space="preserve">3. Click Open List to navigate to Pending Approvals.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Open a pending document from the dashboard when immediate review is required.</w:t>
       </w:r>
     </w:p>
   
@@ -555,7 +905,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5852160"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="3" name="Figure 3. Approver dashboard"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -574,7 +924,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5852160"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -604,7 +954,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">5. Approval Requests Page</w:t>
+        <w:t xml:space="preserve">7. Approval Requests</w:t>
       </w:r>
     </w:p>
   
@@ -621,7 +971,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">The Approval Requests page lists request documents from the same department as the signed-in user and provides search, filtering, edit, and delete actions based on status and permission.</w:t>
+        <w:t xml:space="preserve">Approval Requests is the requester work area for creating, searching, filtering, opening, editing, and deleting request documents.</w:t>
       </w:r>
     </w:p>
   
@@ -638,7 +988,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Use Search to find a document by document number, title, or document type.</w:t>
+        <w:t xml:space="preserve">1. Use Search to find a request by document number, title, document type, or related text.</w:t>
       </w:r>
     </w:p>
   
@@ -655,7 +1005,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Use Status to filter the list by available system statuses.</w:t>
+        <w:t xml:space="preserve">2. Use Status to filter Draft, In Progress, Approved, Returned, or Rejected records.</w:t>
       </w:r>
     </w:p>
   
@@ -672,7 +1022,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Review the table and use Edit or Delete according to permission and current document status.</w:t>
+        <w:t xml:space="preserve">3. Click a row or action button to open the document detail.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Edit and Delete are available only when the document is still Draft or when the returned document can be revised.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Status wording is normalized in English so raw database values or mixed-language statuses are not shown to users.</w:t>
       </w:r>
     </w:p>
   
@@ -705,7 +1089,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="4" name="Figure 4. Approval Requests page"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -724,7 +1108,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -754,7 +1138,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">6. Creating a New Document</w:t>
+        <w:t xml:space="preserve">8. Creating a New Document</w:t>
       </w:r>
     </w:p>
   
@@ -771,7 +1155,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Requesters can click Create Document to open the add form. The form includes document type selection, header information, item lines, and attachments.</w:t>
+        <w:t xml:space="preserve">Requesters create documents from the Approval Requests page. The form captures document header information, request items, financial calculation, attachments, and optional template data.</w:t>
       </w:r>
     </w:p>
   
@@ -805,7 +1189,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Select the appropriate Document Type.</w:t>
+        <w:t xml:space="preserve">2. Select Document Type. The selected type controls document number generation and approval routing.</w:t>
       </w:r>
     </w:p>
   
@@ -822,7 +1206,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Enter the header values such as Country, Company, Request Date, and Project Title Description.</w:t>
+        <w:t xml:space="preserve">3. Fill Country, Company, Business Unit, Department, Date request, Project Title Description, Pay-in to bank account, Notification e-mail, and Remark.</w:t>
       </w:r>
     </w:p>
   
@@ -839,7 +1223,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. Enter item details in the Items table, including Project Description, Qty, Price, and Amount.</w:t>
+        <w:t xml:space="preserve">4. Add item lines with Project Description, Qty, Price, and Unit.</w:t>
       </w:r>
     </w:p>
   
@@ -856,7 +1240,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">5. Attach supporting files in the Attach File section when required.</w:t>
+        <w:t xml:space="preserve">5. Review Subtotal, VAT, and Total Amount. VAT is read from the configurable system setting and displayed on the form.</w:t>
       </w:r>
     </w:p>
   
@@ -873,7 +1257,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">6. Click Save &amp; Submit to start the workflow or Save Draft to keep a draft copy.</w:t>
+        <w:t xml:space="preserve">6. Attach supporting files when required. The display name is cleaned for readability even when the server stores a generated filename.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. Click Save Draft to keep the request editable, or Save &amp; Submit to send it into workflow.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. After clicking Save Draft or Save &amp; Submit, the button is disabled while the request is processing to prevent duplicate submissions.</w:t>
       </w:r>
     </w:p>
   
@@ -890,7 +1308,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Figure 5. Add Form used to create a new document</w:t>
+        <w:t xml:space="preserve">Figure 5. Create document form</w:t>
       </w:r>
     </w:p>
   
@@ -906,8 +1324,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="6583680"/>
-            <wp:docPr id="5" name="Figure 5. Add Form used to create a new document"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="5" name="Figure 5. Create document form"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -915,7 +1333,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="Figure 5. Add Form used to create a new document"/>
+                    <pic:cNvPr id="0" name="Figure 5. Create document form"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -925,7 +1343,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="6583680"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -955,7 +1373,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">7. Editing a Returned Document</w:t>
+        <w:t xml:space="preserve">9. Editing a Returned Document</w:t>
       </w:r>
     </w:p>
   
@@ -972,7 +1390,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">When a document is returned, the requester can reopen the form, revise the existing data, and submit the document again.</w:t>
+        <w:t xml:space="preserve">Returned documents go back to the requester for correction. The requester can edit the document and submit it again.</w:t>
       </w:r>
     </w:p>
   
@@ -989,7 +1407,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Locate the document whose latest result is Returned.</w:t>
+        <w:t xml:space="preserve">1. Locate the returned document in Approval Requests.</w:t>
       </w:r>
     </w:p>
   
@@ -1006,7 +1424,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Click Edit to open the edit form.</w:t>
+        <w:t xml:space="preserve">2. Click Edit to reopen the form.</w:t>
       </w:r>
     </w:p>
   
@@ -1023,7 +1441,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Update the necessary fields, item lines, or attachments.</w:t>
+        <w:t xml:space="preserve">3. Review the approver remark to understand what needs to be corrected.</w:t>
       </w:r>
     </w:p>
   
@@ -1040,7 +1458,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. Click Save &amp; Submit to return the document to the workflow.</w:t>
+        <w:t xml:space="preserve">4. Update document details, item lines, and attachments as required.</w:t>
       </w:r>
     </w:p>
   
@@ -1057,7 +1475,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Document Type is locked and cannot be changed for returned documents.</w:t>
+        <w:t xml:space="preserve">5. Submit the document again. The workflow restarts from the first required approval step.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Document Type remains locked when editing a returned document to keep the document number and workflow rule consistent.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- When the returned document is submitted again, the system recalculates the workflow and remaps approvers from the current configuration.</w:t>
       </w:r>
     </w:p>
   
@@ -1074,7 +1526,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Figure 6. Edit Form for a returned document</w:t>
+        <w:t xml:space="preserve">Figure 6. Editing a returned document</w:t>
       </w:r>
     </w:p>
   
@@ -1090,8 +1542,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="6583680"/>
-            <wp:docPr id="6" name="Figure 6. Edit Form for a returned document"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="6" name="Figure 6. Editing a returned document"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1099,7 +1551,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="Figure 6. Edit Form for a returned document"/>
+                    <pic:cNvPr id="0" name="Figure 6. Editing a returned document"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1109,7 +1561,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="6583680"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1139,7 +1591,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">8. Pending Approvals Page</w:t>
+        <w:t xml:space="preserve">10. Pending Approvals</w:t>
       </w:r>
     </w:p>
   
@@ -1156,7 +1608,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Approvers use the Pending Approvals page to review the documents currently assigned to their workflow step.</w:t>
+        <w:t xml:space="preserve">Approvers use Pending Approvals to review documents currently assigned to their active approval step.</w:t>
       </w:r>
     </w:p>
   
@@ -1173,7 +1625,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Use Search to find a document by document number, title, requester, or department.</w:t>
+        <w:t xml:space="preserve">1. Search by document number, title, requester, department, or related text.</w:t>
       </w:r>
     </w:p>
   
@@ -1190,7 +1642,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Use Status to narrow the list.</w:t>
+        <w:t xml:space="preserve">2. Use Status to filter the pending list.</w:t>
       </w:r>
     </w:p>
   
@@ -1207,7 +1659,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Click Open for the document you want to review.</w:t>
+        <w:t xml:space="preserve">3. Click sortable table headers such as Requester or Department when you need to reorder the list.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Review the Step and Status columns to understand the current workflow position.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Click Open or click the row to open Approval Detail.</w:t>
       </w:r>
     </w:p>
   
@@ -1240,7 +1726,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="7" name="Figure 7. Pending Approvals page"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -1259,7 +1745,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1289,7 +1775,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">9. Acting from the Pending Detail Window</w:t>
+        <w:t xml:space="preserve">11. Approval Detail Window</w:t>
       </w:r>
     </w:p>
   
@@ -1306,7 +1792,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">The Approval Detail window presents the document header, item list, remark field, attachments, and approval navigator so the approver can make a decision with full context.</w:t>
+        <w:t xml:space="preserve">The approval detail window is where approvers review the request and perform the approval action.</w:t>
       </w:r>
     </w:p>
   
@@ -1323,7 +1809,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Review the header information and item details carefully.</w:t>
+        <w:t xml:space="preserve">1. Review Document Type and document header fields.</w:t>
       </w:r>
     </w:p>
   
@@ -1340,7 +1826,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Read the remark and approval history when available.</w:t>
+        <w:t xml:space="preserve">2. Check Project Title Description, Pay-in to bank account, Notification e-mail, and requester Remark.</w:t>
       </w:r>
     </w:p>
   
@@ -1357,7 +1843,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Inspect the Approval Steps navigator to understand the current workflow position.</w:t>
+        <w:t xml:space="preserve">3. Review item lines, Subtotal, VAT, and Total Amount.</w:t>
       </w:r>
     </w:p>
   
@@ -1374,7 +1860,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. Enter a remark when rejecting or returning the document.</w:t>
+        <w:t xml:space="preserve">4. Open attached files if available.</w:t>
       </w:r>
     </w:p>
   
@@ -1391,7 +1877,58 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">5. Click Approve, Reject, or Return as needed.</w:t>
+        <w:t xml:space="preserve">5. Review Approval Steps to understand the workflow sequence and current step.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. Review Approval History for previous actions, timestamps, actors, and remarks.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. Enter a remark when using Reject or Return. A clear remark helps the requester understand the next action.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. Click Approve, Reject, or Return. The success message matches the selected action.</w:t>
       </w:r>
     </w:p>
   
@@ -1408,7 +1945,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Figure 8. Pending approval detail window</w:t>
+        <w:t xml:space="preserve">Figure 8. Approval detail window</w:t>
       </w:r>
     </w:p>
   
@@ -1424,8 +1961,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
-            <wp:docPr id="8" name="Figure 8. Pending approval detail window"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="8" name="Figure 8. Approval detail window"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1433,7 +1970,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="Figure 8. Pending approval detail window"/>
+                    <pic:cNvPr id="0" name="Figure 8. Approval detail window"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1443,7 +1980,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1473,7 +2010,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">10. Approval History Page</w:t>
+        <w:t xml:space="preserve">12. Approval History</w:t>
       </w:r>
     </w:p>
   
@@ -1490,7 +2027,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">The Approval History page summarizes documents the user has acted on and documents owned by the user that have recent workflow activity.</w:t>
+        <w:t xml:space="preserve">Approval History is a read-only audit view for completed, rejected, returned, and in-progress documents visible to the signed-in user.</w:t>
       </w:r>
     </w:p>
   
@@ -1507,7 +2044,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Review the summary cards for Approved, Returned, Rejected, and In Progress.</w:t>
+        <w:t xml:space="preserve">1. Review the summary cards for Approved, Returned, Rejected, and In Progress counts.</w:t>
       </w:r>
     </w:p>
   
@@ -1524,7 +2061,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Use Search and Status to locate historical records.</w:t>
+        <w:t xml:space="preserve">2. Use Search and Status to filter the records.</w:t>
       </w:r>
     </w:p>
   
@@ -1541,7 +2078,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Click Open to inspect a document in detail.</w:t>
+        <w:t xml:space="preserve">3. Check Latest Result, Action Date, and Actor for the most recent action.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Times are normalized for the system timezone to avoid UTC/local browser conversion issues.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Click Open to inspect the document in read-only detail mode.</w:t>
       </w:r>
     </w:p>
   
@@ -1574,7 +2145,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5852160"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="9" name="Figure 9. Approval History page"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -1593,7 +2164,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5852160"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1623,7 +2194,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">11. Approval History Detail Window</w:t>
+        <w:t xml:space="preserve">13. History Detail Window</w:t>
       </w:r>
     </w:p>
   
@@ -1640,7 +2211,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Opening a record from Approval History shows a read-only detail window with document information, attachments, approval steps, and approval history.</w:t>
+        <w:t xml:space="preserve">The history detail window displays the same document structure in read-only mode so users can audit the request without changing it.</w:t>
       </w:r>
     </w:p>
   
@@ -1657,7 +2228,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Review the document header, item lines, and attachments.</w:t>
+        <w:t xml:space="preserve">1. Review the document header, item lines, financial totals, and attachments.</w:t>
       </w:r>
     </w:p>
   
@@ -1674,7 +2245,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Use the Approval Steps navigator to see completed, returned, and waiting stages.</w:t>
+        <w:t xml:space="preserve">2. Use Approval Steps to understand which step approved, waited, returned, rejected, skipped, or was cancelled.</w:t>
       </w:r>
     </w:p>
   
@@ -1691,7 +2262,24 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Use the Approval History section to review timestamps, actors, actions, and remarks.</w:t>
+        <w:t xml:space="preserve">3. Read Approval History for timestamps, actors, action results, and remarks.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Use Close when the review is complete.</w:t>
       </w:r>
     </w:p>
   
@@ -1724,7 +2312,7 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
+            <wp:extent cx="5852160" cy="4470400"/>
             <wp:docPr id="10" name="Figure 10. History detail window"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
@@ -1743,7 +2331,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1773,7 +2361,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">12. Approving from the Email Link</w:t>
+        <w:t xml:space="preserve">14. Approving from an Email Link</w:t>
       </w:r>
     </w:p>
   
@@ -1790,7 +2378,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">When the system sends an approval email, the approver can click the public link and open a standalone approval page without entering the main navigation.</w:t>
+        <w:t xml:space="preserve">Approval emails can include a public approval link. The receiver can review and act from the public page without opening the internal menu.</w:t>
       </w:r>
     </w:p>
   
@@ -1807,7 +2395,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Open the approval email and click the document link.</w:t>
+        <w:t xml:space="preserve">1. Open the approval email.</w:t>
       </w:r>
     </w:p>
   
@@ -1824,7 +2412,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. Review the document header, item details, and approval navigator.</w:t>
+        <w:t xml:space="preserve">2. Click the public approval link.</w:t>
       </w:r>
     </w:p>
   
@@ -1841,7 +2429,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Enter a remark if you plan to Reject or Return.</w:t>
+        <w:t xml:space="preserve">3. Review the document detail, items, totals, attachments, approval steps, and history.</w:t>
       </w:r>
     </w:p>
   
@@ -1858,7 +2446,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. Click Approve, Reject, or Return to complete the action.</w:t>
+        <w:t xml:space="preserve">4. Enter a remark when rejecting or returning.</w:t>
       </w:r>
     </w:p>
   
@@ -1875,7 +2463,58 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- If the public link is expired, already used, or revoked, the page will no longer allow action.</w:t>
+        <w:t xml:space="preserve">5. Click Approve, Reject, or Return.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. After the action is completed, the token is marked as used so the same approval link cannot be reused for another action.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- The public link is generated for the target approver and has an expiration date.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If the token is expired, revoked, or already used, the system will block the action.</w:t>
       </w:r>
     </w:p>
   
@@ -1892,7 +2531,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Figure 11. Public approval page opened from email</w:t>
+        <w:t xml:space="preserve">Figure 11. Public approval page from email link</w:t>
       </w:r>
     </w:p>
   
@@ -1908,8 +2547,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
-            <wp:docPr id="11" name="Figure 11. Public approval page opened from email"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="11" name="Figure 11. Public approval page from email link"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1917,7 +2556,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="Figure 11. Public approval page opened from email"/>
+                    <pic:cNvPr id="0" name="Figure 11. Public approval page from email link"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1927,7 +2566,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1957,7 +2596,24 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">13. Status Definitions</w:t>
+        <w:t xml:space="preserve">15. Template List</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Template helps users reuse common request details and item lines. This reduces repeated typing and keeps request content consistent across a department.</w:t>
       </w:r>
     </w:p>
   
@@ -1974,7 +2630,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Draft: The document is saved but has not been submitted into the workflow.</w:t>
+        <w:t xml:space="preserve">1. Open Template from the left menu.</w:t>
       </w:r>
     </w:p>
   
@@ -1991,7 +2647,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Inprocess: The document is already in the workflow and is waiting at the current step.</w:t>
+        <w:t xml:space="preserve">2. Use Search to find a template by name, document type, or description.</w:t>
       </w:r>
     </w:p>
   
@@ -2008,7 +2664,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Approved: The document completed all approval steps successfully.</w:t>
+        <w:t xml:space="preserve">3. Use Type to filter by document type.</w:t>
       </w:r>
     </w:p>
   
@@ -2025,7 +2681,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Returned: The document was returned to the requester for revision and resubmission.</w:t>
+        <w:t xml:space="preserve">4. Use Status to filter Active or inactive templates.</w:t>
       </w:r>
     </w:p>
   
@@ -2042,7 +2698,118 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Rejected: The document was rejected and the workflow ended.</w:t>
+        <w:t xml:space="preserve">5. Click Create Template to add a reusable template when your role permits it.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. Click View or Edit in the Actions column to inspect or update an existing template.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Requester users can create and edit templates they own or can access within their department scope.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Admin or user:manage users can include inactive templates and manage a broader template set.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 12. Template list page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="12" name="Figure 12. Template list page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 12. Template list page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId12"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
       </w:r>
     </w:p>
   
@@ -2064,7 +2831,24 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">14. Usage Recommendations</w:t>
+        <w:t xml:space="preserve">16. Creating or Editing a Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">The template form stores reusable values that can later populate a new approval document.</w:t>
       </w:r>
     </w:p>
   
@@ -2081,7 +2865,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Provide a clear project title and complete item details before submitting a document.</w:t>
+        <w:t xml:space="preserve">1. Enter Template Name.</w:t>
       </w:r>
     </w:p>
   
@@ -2098,7 +2882,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- When a document is returned, always read the approver remark before editing.</w:t>
+        <w:t xml:space="preserve">2. Select Document Type.</w:t>
       </w:r>
     </w:p>
   
@@ -2115,7 +2899,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- If acting from the email link, complete the action before the public token expires.</w:t>
+        <w:t xml:space="preserve">3. Confirm Status is Active when the template should be available for use.</w:t>
       </w:r>
     </w:p>
   
@@ -2132,7 +2916,2144 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Use Approval History to review previous actions and timestamps for every workflow step.</w:t>
+        <w:t xml:space="preserve">4. Confirm Department. Department controls the sharing scope for department templates.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Enter Notification e-mail, Description, Project Title Description, Pay-in to bank account, and Remark when applicable.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. Add item rows with Project Description, Qty, and Price.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. Review Subtotal and item amounts.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. Click Save Template.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Inactive templates are kept for history but are hidden from normal requester selection.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 13. Create Template form</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="13" name="Figure 13. Create Template form"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 13. Create Template form"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId13"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">17. User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">User Management is available to Admin users or users with user:manage permission. It controls who can use the application and which roles they hold.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open User Management from the left menu.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Review Total Users, Filtered, Roles, and Permissions summary cards.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Use Search to find a user by name, username, or department.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Use Role to filter users by assigned application role.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Click Add User to register an existing GFCS user into the application.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. Click Edit to update role assignments or active status.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Role badges show which application roles are assigned to each user.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Access Summary shows the number and grouping of effective permissions.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Deactivating a user removes access without deleting historical approval data.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 14. User Management page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="14" name="Figure 14. User Management page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 14. User Management page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId14"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">18. Approver2 Configuration</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Approver2 Configuration is available to Admin users or users with user:manage permission. It controls which departments must pass the Approver2 step and who can approve that step for each department.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open Approver2 Config from the left menu.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Use Search or Status to find the target branch and department.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Turn on Require Approver2 for branch-department scopes that must include the Approver2 step.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Select an active user with the Approver2 role from the same branch and department, then click Add.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Remove an assigned Approver2 user from the branch-department scope when the user should no longer receive that step.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Only users who currently have the Approver2 role and belong to the same branch and department can be selected.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If a branch-department scope is enabled but no Approver2 user is assigned, new submissions for that scope are blocked with a configuration error so the workflow does not start with a missing approver.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- This setting affects only the Approver2 step. Approver, Director, CEO, CFO, Accounting Manager, Purchasing Manager, and other workflow roles keep their existing routing rules.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Drafts or returned documents use the latest configuration when submitted again. Documents already in progress keep their current generated approval steps.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 16. Approver2 Configuration page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="15" name="Figure 16. Approver2 Configuration page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 16. Approver2 Configuration page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId15"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">19. Document Status Definitions</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Document status reflects the overall state of a request.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Draft: The request is saved but has not been submitted into the workflow.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- In Progress: The request is in workflow and waiting for one or more approval steps.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approved: All required approval steps are complete.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Returned: The approver returned the request to the requester for revision. The requester can edit and submit again.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Rejected: The approver rejected the request and the workflow ended.</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">20. Approval Step Status Definitions</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Each approval step has its own status in addition to the overall document status.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Pending: This step is active and waiting for the assigned approver.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Waiting: This step is not active yet because an earlier step has not been approved.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approved: The approver approved this step.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Returned: The approver returned the document at this step. Later steps are cancelled and the document goes back to the requester.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Rejected: The approver rejected this step. Later steps are cancelled.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Skipped: Another approver at the same step level already acted, so this step no longer requires action.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Cancelled: This step was cancelled because the document was returned or rejected earlier in the workflow.</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">21. Document Types and Type-Specific Forms</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">After clicking Create Document, select the document type that matches the business purpose. Each type can display different fields, calculations, validation rules, workflow routing, and downloadable report layout.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advance: records an advance payment request, including the required date and advance-specific information.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Free Form: records urgency, subject, recipients, CC users, and rich-text details for requests that do not use a fixed financial form.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- The available cards come from active document types configured by the backend. If a type is missing, contact an administrator before selecting a different type.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 15. Current document type selection page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="16" name="Figure 15. Current document type selection page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 15. Current document type selection page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId16"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">22. Reports and Excel Downloads</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">The system can produce a report from saved document data. Supported financial document types use the matching company Excel form, while Free Form uses its dedicated printable report view.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open a saved document from Approval Requests, Pending Approvals, or Approval History.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Use the Report or Excel action available for that document.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Review the generated document number, requester information, header fields, item lines, amounts, and approval information.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Save the generated file using the browser download prompt and open it in Microsoft Excel to verify page layout before printing or forwarding it.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Excel templates are available for Advance, Advanced Settlement, CAR, DAR, LAR, NONCAP, Petty Cash, and Compare Form.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- The report reflects the latest saved data. Save edits before generating it.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Do not overwrite formulas, company formatting, or approval evidence in an exported report unless the business process explicitly permits it.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 18. Generated report with Print, PDF, and Excel actions</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="17" name="Figure 18. Generated report with Print, PDF, and Excel actions"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 18. Generated report with Print, PDF, and Excel actions"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId17"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">23. Free Form Email Acknowledgement</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">A Free Form request can send an acknowledgement link to an email recipient. This confirms that the recipient has seen the document and is separate from an approval action.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open the acknowledgement email and click its link.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Review urgency, subject, To, CC, sanitized rich-text details, items, totals, and attachments.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Click Acknowledge once the document has been read.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. The page records the acknowledgement time and prevents a second acknowledgement with the same completed token.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- An invalid or expired token cannot be used.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Acknowledge does not mean Approve. Approval links continue to use the Approve, Reject, and Return actions described in section 14.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 20. Public Free Form acknowledgement page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="18" name="Figure 20. Public Free Form acknowledgement page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 20. Public Free Form acknowledgement page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId18"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">24. Application Logs (Admin)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Application Logs is available to Admin users or users with user:manage permission. It provides operational evidence for frontend events, backend requests, warnings, and errors.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open Application Logs from the left menu.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Review Total Logs, Current Page, Errors, and Warnings summary cards.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Filter by keyword, level, source, event type, From date/time, or To date/time, then click Search.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Sort by a table heading or change Rows to review a different page size.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Click a log row to inspect its correlation ID, IP address, user agent, structured details, and stack trace when present.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. Use Refresh to retrieve the latest activity and Clear to reset all filters.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Use Correlation ID to connect related frontend and backend events during troubleshooting.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Application logs can contain technical or user-related information. Share log details only with authorized support personnel.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 17. Application Logs page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="19" name="Figure 17. Application Logs page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 17. Application Logs page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId19"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">25. Attachments, Security, and Troubleshooting</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Attach only business-relevant files and verify each displayed filename before submission. The system supports up to four approval attachments where enabled.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If an attachment does not open, confirm network access and ask support to verify that the stored file still exists; do not repeatedly resubmit the document merely to recover a missing file.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If a menu is missing or the Forbidden page appears, ask an administrator to verify the application role and effective permissions.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If submission is blocked for Approver2 configuration, the administrator must enable the correct branch-department scope and assign at least one active Approver2 user in that same scope.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- If totals look incorrect, verify quantities, prices, VAT-applicable document type, VAT setting, withholding tax, and settlement lines before saving again.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Never forward a public approval or acknowledgement link. Sign out after using a shared computer and report suspicious or unexpected approval emails to support.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 21. Attachment area and document submission controls</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="20" name="Figure 21. Attachment area and document submission controls"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 21. Attachment area and document submission controls"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId20"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">26. Using the On-Screen User Manual</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Open User Manual from the left menu to read the same current guidance inside the application. Select Thai or English and use the download button to obtain the matching Word document.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 19. On-screen User Manual page</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="21" name="Figure 19. On-screen User Manual page"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 19. On-screen User Manual page"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId21"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
       </w:r>
     </w:p>
   
@@ -2154,7 +5075,7 @@
           <w:sz w:val="18"/><w:szCs w:val="18"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Generated from the current project workspace on 2026-03-24.</w:t>
+        <w:t xml:space="preserve">Updated from the current system version on 2026-07-13.</w:t>
       </w:r>
     </w:p>
   

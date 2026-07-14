@@ -128,8 +128,28 @@ BEGIN
         LEFT JOIN GFCS_USERS.dbo.division dv ON dv.id = u.division_id
         WHERE u.user_id = d.requester_id
     ) req
-    WHERE s.approver_id = @UserId
-      AND s.status = 'PENDING'
+    WHERE s.status = 'PENDING'
+      AND (
+        s.approver_id = @UserId
+        OR (
+          EXISTS (
+            SELECT 1
+            FROM GFCS_USERS.dbo.user_app_roles uar
+            JOIN GFCS_USERS.dbo.app_roles ar
+              ON ar.role_id = uar.role_id AND ar.app_id = uar.app_id
+            WHERE uar.user_id = @UserId
+              AND ar.app_id = 3
+              AND ar.role_code = s.approver_role
+              AND uar.status = 1
+              AND (uar.valid_to IS NULL OR uar.valid_to > GETDATE())
+          )
+          AND (
+            s.approver_role NOT IN ('Approver', 'Approver2')
+            OR (SELECT u2.department_id FROM GFCS_USERS.dbo.users u2 WHERE u2.user_id = @UserId)
+               = (SELECT u3.department_id FROM GFCS_USERS.dbo.users u3 WHERE u3.user_id = d.requester_id)
+          )
+        )
+      )
     ORDER BY d.CreateDate DESC, d.Id DESC;
 END
 GO
@@ -320,8 +340,29 @@ BEGIN
         FROM dbo.doc_approval_steps
         WHERE doc_id = @doc_id
           AND step_no = @current_step_no
-          AND approver_id = @actor_id
           AND status = 'PENDING'
+          AND (
+            approver_id = @actor_id
+            OR (
+              EXISTS (
+                SELECT 1
+                FROM GFCS_USERS.dbo.user_app_roles uar
+                JOIN GFCS_USERS.dbo.app_roles ar
+                  ON ar.role_id = uar.role_id AND ar.app_id = uar.app_id
+                WHERE uar.user_id = @actor_id
+                  AND ar.app_id = 3
+                  AND ar.role_code = approver_role
+                  AND uar.status = 1
+                  AND (uar.valid_to IS NULL OR uar.valid_to > GETDATE())
+              )
+              AND (
+                approver_role NOT IN ('Approver', 'Approver2')
+                OR (SELECT u2.department_id FROM GFCS_USERS.dbo.users u2 WHERE u2.user_id = @actor_id)
+                   = (SELECT u3.department_id FROM GFCS_USERS.dbo.users u3 WHERE u3.user_id =
+                        (SELECT requester_id FROM dbo.ApprovalDocuments WHERE Id = @doc_id))
+              )
+            )
+          )
         ORDER BY id;
 
         IF @current_step_id IS NULL
@@ -330,6 +371,11 @@ BEGIN
             ROLLBACK;
             RETURN;
         END
+
+        UPDATE dbo.doc_approval_steps
+        SET approver_id = @actor_id
+        WHERE id = @current_step_id
+          AND approver_id <> @actor_id;
 
         INSERT INTO dbo.doc_approval_actions
             (doc_id, step_id, actor_id, action, remark, ip_address)
@@ -418,7 +464,19 @@ BEGIN
 
             UPDATE dbo.ApprovalDocuments
             SET DocStatus = 'Inprocess',
-                ApproveStatus = CONVERT(NVARCHAR(255), N'��' + ISNULL(@next_step_name, '͹��ѵ�')),
+                ApproveStatus = 'Waiting for ' +
+                    CASE
+                        WHEN @next_step_name LIKE N'%หัวหน้างาน%' THEN N'Manager Approval'
+                        WHEN @next_step_name LIKE N'%เลขานุการ%' THEN N'Director Secretary Approval'
+                        WHEN @next_step_name LIKE N'%เลขานายใหญ่%' THEN N'Director Secretary Approval'
+                        WHEN @next_step_name LIKE N'%ผู้จัดการบัญชี%' THEN N'Accounting Manager Approval'
+                        WHEN @next_step_name LIKE N'%ผู้จัดการจัดซื้อ%' THEN N'Purchasing Manager Approval'
+                        WHEN @next_step_name LIKE N'%ผู้อำนวยการ%' THEN N'Director Approval'
+                        WHEN @next_step_name LIKE N'%Director%' THEN N'Director Approval'
+                        WHEN @next_step_name LIKE N'%CEO%' THEN N'CEO Approval'
+                        WHEN @next_step_name LIKE N'%CFO%' THEN N'CFO Approval'
+                        ELSE N'Approval'
+                    END,
                 current_step = @next_step_no,
                 updated_at = GETDATE()
             WHERE Id = @doc_id;

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Login from '../pages/Login.vue'
 import Main from '../pages/MainPage.vue'
+import { userHasPermission, userHasRole } from '@/utils/authz'
 
 const isAuthenticated = () => {
   try {
@@ -28,11 +29,22 @@ const hasPermission = (perm) => {
     const token = localStorage.getItem('access_token')
     if (!token) return false
     const payload = JSON.parse(atob(token.split('.')[1]))
-    return payload.permissions?.includes(perm) ?? false
+    return userHasPermission(payload, perm)
   } catch {
     return false
   }
 }
+
+const hasRole = (role) => {
+  try {
+    const user = JSON.parse(localStorage.getItem('user') || 'null')
+    return userHasRole(user, role)
+  } catch {
+    return false
+  }
+}
+
+const hasUserManagementAccess = () => hasRole('Admin') || hasPermission('user:manage')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -52,6 +64,18 @@ const router = createRouter({
       path: '/approvals',
       name: 'Approvals',
       component: () => import('@/pages/ApprovalList.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/approvals/new',
+      name: 'CreateApproval',
+      component: () => import('@/pages/DocTypePickerPage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/approvals/report/:id',
+      name: 'ApprovalReport',
+      component: () => import('@/pages/ReportView.vue'),
       meta: { requiresAuth: true },
     },
     {
@@ -82,6 +106,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/admin/templates',
+      name: 'Templates',
+      component: () => import('@/pages/TemplatePage.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/approvals/approve/:id',
       name: 'ApproveView',
       component: () => import('@/pages/ApproveView.vue'),
@@ -94,6 +124,29 @@ const router = createRouter({
       path: '/public/approve/:token',
       name: 'PublicApproveView',
       component: () => import('@/pages/ApproveView.vue'),
+    },
+    {
+      path: '/public/acknowledge/:token',
+      name: 'PublicAcknowledgeView',
+      component: () => import('@/pages/PublicAcknowledgeView.vue'),
+    },
+    {
+      path: '/admin/users',
+      name: 'AdminUsers',
+      component: () => import('@/pages/AdminUserPage.vue'),
+      meta: { requiresAuth: true, requiresUserManagement: true },
+    },
+    {
+      path: '/admin/approver2-config',
+      name: 'Approver2Config',
+      component: () => import('@/pages/Approver2ConfigPage.vue'),
+      meta: { requiresAuth: true, requiresUserManagement: true },
+    },
+    {
+      path: '/admin/logs',
+      name: 'ApplicationLogs',
+      component: () => import('@/pages/ApplicationLogPage.vue'),
+      meta: { requiresAuth: true, requiresUserManagement: true },
     },
     {
       path: '/forbidden',
@@ -118,6 +171,14 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.meta?.requiresPermission && !hasPermission(to.meta.requiresPermission)) {
+    return next({ path: '/forbidden' })
+  }
+
+  if (to.meta?.requiresUserManagement && !hasUserManagementAccess()) {
+    return next({ path: '/forbidden' })
+  }
+
+  if (to.meta?.requiresRole && !hasRole(to.meta.requiresRole)) {
     return next({ path: '/forbidden' })
   }
 

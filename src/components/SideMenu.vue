@@ -40,13 +40,13 @@ const baseMenus = [
     label: 'Approval Requests',
     path: '/approvals',
     icon: 'M5 5h4v4H5V5zm5 0h4v4h-4V5zm5 0h4v4h-4V5zM5 10h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4zM5 15h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4z',
-    hidden: () => authStore.can('approval:approve'),
+    hidden: () => !authStore.hasRole('Requester'),
   },
   {
     label: 'Pending Approvals',
     path: '/main/waiting',
     icon: 'M12 3.75A8.25 8.25 0 1 0 20.25 12 8.26 8.26 0 0 0 12 3.75zm0 1.5A6.75 6.75 0 1 1 5.25 12 6.76 6.76 0 0 1 12 5.25zm.75 2.5h-1.5V12a.75.75 0 0 0 .75.75H16v-1.5h-3.25V7.75z',
-    hidden: () => authStore.hasRole('Requester'),
+    hidden: () => !authStore.can('approval:approve'),
   },
   {
     label: 'Approval History',
@@ -59,6 +59,30 @@ const baseMenus = [
     path: '/main/manual',
     icon: 'M7 4.5h8.25A2.75 2.75 0 0 1 18 7.25v11a.75.75 0 0 1-1.09.67 4.42 4.42 0 0 0-2.01-.42H7A2.75 2.75 0 0 1 4.25 15.75V7.25A2.75 2.75 0 0 1 7 4.5zm0 1.5c-.69 0-1.25.56-1.25 1.25v8.5c0 .69.56 1.25 1.25 1.25h7.47c.69 0 1.35.13 2.03.4V7.25c0-.69-.56-1.25-1.25-1.25H7zm1.5 2h6v1.5h-6V8zm0 3h6v1.5h-6V11z',
     hidden: () => false,
+  },
+  {
+    label: 'Template',
+    path: '/admin/templates',
+    icon: 'M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5zm0 1.5v12h14V6H5zm2 2h10v1.5H7V8zm0 3h10v1.5H7V11zm0 3h6v1.5H7V14z',
+    hidden: () => false,
+  },
+  {
+    label: 'User Management',
+    path: '/admin/users',
+    icon: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
+  },
+  {
+    label: 'Approver2 Config',
+    path: '/admin/approver2-config',
+    icon: 'M12 3.5 19.5 7v5.2c0 4.3-3.1 7.3-7.5 8.3-4.4-1-7.5-4-7.5-8.3V7L12 3.5zm0 1.7L6 8v4.2c0 3.4 2.3 5.7 6 6.8 3.7-1.1 6-3.4 6-6.8V8l-6-2.8zm-1 4.1h2v2h2v2h-2v2h-2v-2H9v-2h2v-2z',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
+  },
+  {
+    label: 'Application Logs',
+    path: '/admin/logs',
+    icon: 'M5 4.5h14v3H5v-3zm0 5h14v10H5v-10zm2 2v1.5h10v-1.5H7zm0 3v1.5h6v-1.5H7z',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
   },
 ]
 

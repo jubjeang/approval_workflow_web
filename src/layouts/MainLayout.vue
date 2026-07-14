@@ -70,7 +70,7 @@ const logout = () => {
   padding: clamp(16px, 2vw, 24px);
   box-sizing: border-box;
   background: #fff;
-  transition: margin-left 0.25s ease;
+  transition: margin-left 0.25s ease, width 0.25s ease;
   overscroll-behavior: contain;
 }
 

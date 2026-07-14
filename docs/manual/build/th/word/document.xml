@@ -30,7 +30,7 @@
           <w:sz w:val="34"/><w:szCs w:val="34"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">คู่มือการใช้งานระบบ Approval Workflow System</w:t>
+        <w:t xml:space="preserve">คู่มือการใช้งานระบบ Approval Workflow</w:t>
       </w:r>
     </w:p>
   
@@ -47,7 +47,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           <w:color w:val="45685A"/>
         </w:rPr>
-        <w:t xml:space="preserve">เอกสารฉบับนี้จัดทำจากหน้าจอใช้งานจริงของระบบ ณ วันที่ 24 มีนาคม 2026 เพื่ออธิบายขั้นตอนการใช้งานสำหรับผู้สร้างเอกสาร ผู้อนุมัติ และผู้ใช้งานที่รับลิงก์จากอีเมล</w:t>
+        <w:t xml:space="preserve">คู่มือฉบับปรับปรุงสำหรับหน้าจอปัจจุบันของระบบ Approval Workflow ครอบคลุมการสร้างเอกสารของผู้ขอ การอนุมัติของผู้อนุมัติ การตั้งค่า Approver2 การอนุมัติผ่านลิงก์อีเมล Template, User Management, สถานะเอกสาร, VAT, ไฟล์แนบ และเมนูตามสิทธิ์ผู้ใช้</w:t>
       </w:r>
     </w:p>
   
@@ -64,7 +64,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">1. ภาพรวมระบบและบทบาทผู้ใช้งาน</w:t>
+        <w:t xml:space="preserve">1. ภาพรวมระบบ</w:t>
       </w:r>
     </w:p>
   
@@ -81,7 +81,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">ระบบ Approval Workflow System ใช้สำหรับสร้างเอกสารคำขอ ส่งเอกสารเข้ากระบวนการอนุมัติ ติดตามสถานะ และอนุมัติผ่านหน้าในระบบหรือผ่านลิงก์จากอีเมล</w:t>
+        <w:t xml:space="preserve">Approval Workflow System ใช้สำหรับสร้างเอกสารคำขอ ส่งเข้ากระบวนการอนุมัติ ติดตามสถานะ และเก็บประวัติการดำเนินการเพื่อใช้ตรวจสอบย้อนหลัง</w:t>
       </w:r>
     </w:p>
   
@@ -98,7 +98,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Requester ใช้สำหรับสร้าง แก้ไข และติดตามเอกสารของตนเอง</w:t>
+        <w:t xml:space="preserve">- ผู้ขอ (Requester) สามารถสร้างเอกสาร บันทึกฉบับร่าง ส่งอนุมัติ แก้ไขเอกสารที่ถูกส่งคืน และติดตามสถานะได้</w:t>
       </w:r>
     </w:p>
   
@@ -115,7 +115,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Approver ใช้สำหรับตรวจสอบเอกสารที่รอการดำเนินการ และสามารถ Approve, Reject หรือ Return ได้</w:t>
+        <w:t xml:space="preserve">- ผู้อนุมัติ (Approver) สามารถตรวจสอบเอกสารที่มาถึงขั้นตอนของตน และเลือก Approve, Reject หรือ Return</w:t>
       </w:r>
     </w:p>
   
@@ -132,7 +132,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- ผู้รับลิงก์จากอีเมลสามารถเปิดหน้า Public Approval เพื่ออนุมัติจากลิงก์โดยตรง</w:t>
+        <w:t xml:space="preserve">- ผู้ดูแลระบบ (Admin) จัดการผู้ใช้และสิทธิ์การใช้งานผ่านหน้า User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ระบบมี Template สำหรับบันทึกข้อมูลคำขอและรายการที่ใช้บ่อย เพื่อลดการกรอกข้อมูลซ้ำ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- วันที่และเวลาของกิจกรรมแสดงตาม timezone ประเทศไทยตามที่ระบบใช้งานจริง</w:t>
       </w:r>
     </w:p>
   
@@ -154,7 +188,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">2. หน้าเข้าสู่ระบบ (Login)</w:t>
+        <w:t xml:space="preserve">2. บทบาท สิทธิ์ และเมนูที่มองเห็น</w:t>
       </w:r>
     </w:p>
   
@@ -171,7 +205,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">หน้าจอเข้าสู่ระบบประกอบด้วยช่อง Username, Password และปุ่ม Sign In สำหรับเข้าสู่ระบบด้วยบัญชีผู้ใช้งานที่ได้รับสิทธิ์</w:t>
+        <w:t xml:space="preserve">เมนูด้านซ้ายของระบบแสดงตาม role และ permission ของผู้ใช้ ผู้ใช้จะเห็นเฉพาะหน้าที่ตนมีสิทธิ์ใช้งาน</w:t>
       </w:r>
     </w:p>
   
@@ -188,7 +222,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. กรอก Username และ Password ให้ถูกต้อง</w:t>
+        <w:t xml:space="preserve">- ผู้ขอ Requester เห็นเมนู Approval Requests, Approval History, User Manual และ Template</w:t>
       </w:r>
     </w:p>
   
@@ -205,7 +239,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. กดปุ่ม Sign In เพื่อเข้าสู่ระบบ</w:t>
+        <w:t xml:space="preserve">- ผู้อนุมัติ Approver หรือผู้ที่มี permission approval:approve: เห็นเมนู Pending Approvals, Approval History, User Manual และ Template</w:t>
       </w:r>
     </w:p>
   
@@ -222,7 +256,255 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. หากข้อมูลไม่ถูกต้อง ระบบจะแสดงข้อความผิดพลาดบนหน้าจอ</w:t>
+        <w:t xml:space="preserve">- ผู้ดูแลระบบ Admin หรือผู้ที่มี permission user:manage: เห็นเมนู User Management และ Approver2 Config สามารถจัดการผู้ใช้/บทบาท/สถานะ active และการตั้งค่า Approver2 รายแผนกได้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ผู้ใช้หนึ่งคนสามารถมีหลายบทบาทได้ เช่น เป็นทั้ง Requester และ Approver</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หากผู้ใช้ไม่เห็นเมนูที่ควรเห็น ให้ตรวจสอบ role และ permission ในหน้า User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">3. ระดับการอนุมัติและการกำหนดเส้นทางตามยอดเงิน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">เมื่อส่งเอกสารเข้าระบบ ระบบจะกำหนดขั้นตอนอนุมัติจากประเภทเอกสาร แผนกของผู้ขอ บทบาทผู้อนุมัติ และยอดเงินรวมของเอกสาร</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ขั้นตอนอนุมัติทำงานตามลำดับ ขั้นตอนถัดไปจะเริ่มทำงานเมื่อขั้นตอนก่อนหน้าอนุมัติแล้ว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ยอดเงินที่สูงขึ้นอาจต้องผ่านระดับอนุมัติเพิ่ม เช่น Director, CEO, CFO, Accounting Manager หรือ Purchasing Manager</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ระบบ map ผู้อนุมัติตาม workflow role และ department และจะ map ใหม่เมื่อเอกสารที่ถูกส่งคืนถูก submit อีกครั้ง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- กรณีมีผู้อนุมัติหลายคนในระดับเดียวกัน ระบบบันทึกผู้ที่ดำเนินการจริง และสามารถข้ามผู้อนุมัติคนอื่นในระดับเดียวกันได้ตาม workflow</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">4. หน้า Login</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">หน้า Login ใช้เข้าสู่ระบบ ระบบจะตรวจสอบ username/password และโหลด role/permission ของผู้ใช้สำหรับ application นี้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. กรอก Username</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. กรอก Password</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. กด Sign In</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. หากเข้าสู่ระบบไม่ได้ ให้ตรวจสอบ username/password และตรวจสอบว่าผู้ใช้นั้นถูก register ใน Approval Workflow แล้ว</w:t>
       </w:r>
     </w:p>
   
@@ -239,7 +521,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 1 หน้าเข้าสู่ระบบ</w:t>
+        <w:t xml:space="preserve">รูปที่ 1. หน้า Login</w:t>
       </w:r>
     </w:p>
   
@@ -255,8 +537,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="4389120"/>
-            <wp:docPr id="1" name="รูปที่ 1 หน้าเข้าสู่ระบบ"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="1" name="รูปที่ 1. หน้า Login"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -264,7 +546,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 1 หน้าเข้าสู่ระบบ"/>
+                    <pic:cNvPr id="0" name="รูปที่ 1. หน้า Login"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -274,7 +556,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="4389120"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -304,7 +586,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">3. หน้า Dashboard ของผู้สร้างเอกสาร</w:t>
+        <w:t xml:space="preserve">5. Dashboard สำหรับผู้ขอ</w:t>
       </w:r>
     </w:p>
   
@@ -321,7 +603,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">เมื่อเข้าสู่ระบบด้วยบทบาท Requester ระบบจะแสดง Dashboard ที่สรุปเอกสารของแผนก การ์ดสรุป และรายการกิจกรรมล่าสุด</w:t>
+        <w:t xml:space="preserve">Dashboard ช่วยให้ผู้ขอดูภาพรวมเอกสารในขอบเขตแผนกของตน และเข้าถึงรายการเอกสารได้รวดเร็ว</w:t>
       </w:r>
     </w:p>
   
@@ -338,7 +620,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ตรวจสอบการ์ดสรุปยอดด้านบนของหน้า</w:t>
+        <w:t xml:space="preserve">1. ดูการ์ดสรุป Approved, In Progress, Total และ Reject / Return</w:t>
       </w:r>
     </w:p>
   
@@ -355,7 +637,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ดูรายการเอกสารล่าสุดของแผนกจากบล็อก Latest Department Documents</w:t>
+        <w:t xml:space="preserve">2. ดู Latest Department Documents เพื่อเห็นเอกสารล่าสุดในแผนก</w:t>
       </w:r>
     </w:p>
   
@@ -372,7 +654,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. ใช้ปุ่ม Open List หรือ View All เพื่อนำทางไปยังหน้ารายการที่เกี่ยวข้อง</w:t>
+        <w:t xml:space="preserve">3. กด Open List ใน Latest Department Documents เพื่อไปหน้า Approval Requests</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ดู Recent Activity เพื่อตรวจสอบกิจกรรมล่าสุดที่เกี่ยวข้องกับบัญชีนี้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. ถ้าบัญชีไม่มีสิทธิ์อนุมัติ ระบบจะแสดงข้อความแจ้งในส่วน Your Pending Approvals</w:t>
       </w:r>
     </w:p>
   
@@ -389,7 +705,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 2 Dashboard สำหรับ Requester</w:t>
+        <w:t xml:space="preserve">รูปที่ 2. Dashboard สำหรับผู้ขอ</w:t>
       </w:r>
     </w:p>
   
@@ -405,8 +721,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
-            <wp:docPr id="2" name="รูปที่ 2 Dashboard สำหรับ Requester"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="2" name="รูปที่ 2. Dashboard สำหรับผู้ขอ"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -414,7 +730,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 2 Dashboard สำหรับ Requester"/>
+                    <pic:cNvPr id="0" name="รูปที่ 2. Dashboard สำหรับผู้ขอ"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -424,7 +740,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -454,7 +770,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">4. หน้า Dashboard ของผู้อนุมัติ</w:t>
+        <w:t xml:space="preserve">6. Dashboard สำหรับผู้อนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -471,7 +787,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">เมื่อเข้าสู่ระบบด้วยสิทธิ์ผู้อนุมัติ ระบบจะแสดงจำนวนงานที่รอการดำเนินการ เอกสารล่าสุด และ recent activity ที่เกี่ยวข้องกับบัญชีดังกล่าว</w:t>
+        <w:t xml:space="preserve">Dashboard ของผู้อนุมัติแสดงภาพรวมเช่นเดียวกับผู้ขอ และเพิ่มรายการที่รออนุมัติในขั้นตอนปัจจุบันของผู้ใช้</w:t>
       </w:r>
     </w:p>
   
@@ -488,7 +804,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ดูจำนวน Your Pending Items เพื่อประเมินจำนวนงานที่รออนุมัติ</w:t>
+        <w:t xml:space="preserve">1. ดูการ์ดสรุปภาระงานและผลการอนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -505,7 +821,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ตรวจสอบรายการในบล็อก Your Pending Approvals</w:t>
+        <w:t xml:space="preserve">2. ตรวจสอบ Your Pending Approvals เพื่อดูเอกสารที่รอการดำเนินการ</w:t>
       </w:r>
     </w:p>
   
@@ -522,7 +838,24 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กด Open List เพื่อเปิดหน้า Pending Approvals โดยตรง</w:t>
+        <w:t xml:space="preserve">3. กด Open List เพื่อไปหน้า Pending Approvals</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. เปิดเอกสารจาก Dashboard เมื่อต้องตรวจสอบทันที</w:t>
       </w:r>
     </w:p>
   
@@ -539,7 +872,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 3 Dashboard สำหรับ Approver</w:t>
+        <w:t xml:space="preserve">รูปที่ 3. Dashboard สำหรับผู้อนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -555,8 +888,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5852160"/>
-            <wp:docPr id="3" name="รูปที่ 3 Dashboard สำหรับ Approver"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="3" name="รูปที่ 3. Dashboard สำหรับผู้อนุมัติ"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -564,7 +897,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 3 Dashboard สำหรับ Approver"/>
+                    <pic:cNvPr id="0" name="รูปที่ 3. Dashboard สำหรับผู้อนุมัติ"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -574,7 +907,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5852160"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -604,7 +937,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">5. หน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">7. หน้า Approval Requests</w:t>
       </w:r>
     </w:p>
   
@@ -621,7 +954,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">หน้า Approval Requests ใช้แสดงเอกสารของแผนกเดียวกับผู้ใช้งาน พร้อมช่องค้นหา การกรองสถานะ และรายการเอกสารในตาราง</w:t>
+        <w:t xml:space="preserve">Approval Requests เป็นพื้นที่ทำงานของผู้ขอสำหรับสร้าง ค้นหา กรอง เปิดดู แก้ไข และลบเอกสารคำขอ</w:t>
       </w:r>
     </w:p>
   
@@ -638,7 +971,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ใช้ Search เพื่อค้นหาจากเลขเอกสาร ชื่อรายการ หรือประเภทเอกสาร</w:t>
+        <w:t xml:space="preserve">1. ใช้ Search เพื่อค้นหาจากเลขเอกสาร ชื่อเรื่อง ประเภทเอกสาร หรือข้อความที่เกี่ยวข้อง</w:t>
       </w:r>
     </w:p>
   
@@ -655,7 +988,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ใช้ Status เพื่อกรองเอกสารตามสถานะจริงของระบบ</w:t>
+        <w:t xml:space="preserve">2. ใช้ Status เพื่อกรอง Draft, In Progress, Approved, Returned หรือ Rejected</w:t>
       </w:r>
     </w:p>
   
@@ -672,7 +1005,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. ตรวจสอบตารางเอกสารและใช้ปุ่ม Edit หรือ Delete ตามสิทธิ์และสถานะ</w:t>
+        <w:t xml:space="preserve">3. คลิกแถวหรือปุ่ม action เพื่อเปิดรายละเอียดเอกสาร</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Edit และ Delete ใช้ได้เฉพาะเอกสาร Draft หรือเอกสาร Returned ที่สามารถแก้ไขได้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. ระบบปรับคำสถานะให้เป็นมาตรฐานภาษาอังกฤษ ไม่แสดงค่า raw หรือสถานะปนภาษา</w:t>
       </w:r>
     </w:p>
   
@@ -689,7 +1056,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 4 หน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">รูปที่ 4. หน้า Approval Requests</w:t>
       </w:r>
     </w:p>
   
@@ -705,8 +1072,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
-            <wp:docPr id="4" name="รูปที่ 4 หน้า Approval Requests"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="4" name="รูปที่ 4. หน้า Approval Requests"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -714,7 +1081,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 4 หน้า Approval Requests"/>
+                    <pic:cNvPr id="0" name="รูปที่ 4. หน้า Approval Requests"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -724,7 +1091,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -754,7 +1121,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">6. การสร้างเอกสารใหม่</w:t>
+        <w:t xml:space="preserve">8. การสร้างเอกสารใหม่</w:t>
       </w:r>
     </w:p>
   
@@ -771,7 +1138,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Requester สามารถกด Create Document เพื่อเปิดแบบฟอร์มเพิ่มเอกสาร ซึ่งประกอบด้วย Document Type, ข้อมูลหัวเอกสาร, รายการสินค้า และไฟล์แนบ</w:t>
+        <w:t xml:space="preserve">ผู้ขอสร้างเอกสารจากหน้า Approval Requests โดยกรอกข้อมูลส่วนหัว รายการ ยอดเงิน ไฟล์แนบ และอาจใช้ข้อมูลจาก Template ได้</w:t>
       </w:r>
     </w:p>
   
@@ -788,7 +1155,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. กดปุ่ม Create Document</w:t>
+        <w:t xml:space="preserve">1. กด Create Document</w:t>
       </w:r>
     </w:p>
   
@@ -805,7 +1172,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. เลือก Document Type ให้ตรงกับประเภทเอกสาร</w:t>
+        <w:t xml:space="preserve">2. เลือก Document Type ซึ่งมีผลต่อเลขเอกสารและ workflow</w:t>
       </w:r>
     </w:p>
   
@@ -822,7 +1189,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กรอกข้อมูลหัวเอกสาร เช่น Country, Company, Request Date และ Project Title Description</w:t>
+        <w:t xml:space="preserve">3. กรอก Country, Company, Business Unit, Department, Date request, Project Title Description, Pay-in to bank account, Notification e-mail และ Remark</w:t>
       </w:r>
     </w:p>
   
@@ -839,7 +1206,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. กรอกข้อมูลในตาราง Items ได้แก่ Project Description, Qty, Price และ Amount</w:t>
+        <w:t xml:space="preserve">4. เพิ่มรายการในตาราง Items โดยกรอก Project Description, Qty, Price และ Unit</w:t>
       </w:r>
     </w:p>
   
@@ -856,7 +1223,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">5. แนบไฟล์ในส่วน Attach File ตามความจำเป็น</w:t>
+        <w:t xml:space="preserve">5. ตรวจสอบ Subtotal, VAT และ Total Amount โดย VAT อ่านจากค่าตั้งค่าของระบบ</w:t>
       </w:r>
     </w:p>
   
@@ -873,7 +1240,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">6. กด Save &amp; Submit เพื่อส่งเข้า workflow หรือ Save Draft เพื่อบันทึกฉบับร่าง</w:t>
+        <w:t xml:space="preserve">6. แนบไฟล์ประกอบตามความจำเป็น ระบบจะแสดงชื่อไฟล์ให้อ่านง่าย แม้ชื่อไฟล์ที่เก็บจริงใน server จะถูกเติม prefix</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. กด Save Draft เพื่อเก็บเป็นฉบับร่าง หรือ Save &amp; Submit เพื่อส่งเข้า workflow</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. เมื่อกด Save Draft หรือ Save &amp; Submit แล้ว ปุ่มจะถูก disable ระหว่างประมวลผลเพื่อป้องกันการกดซ้ำจนเกิดข้อมูลซ้ำ</w:t>
       </w:r>
     </w:p>
   
@@ -890,7 +1291,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 5 หน้าต่าง Add Form</w:t>
+        <w:t xml:space="preserve">รูปที่ 5. ฟอร์มสร้างเอกสาร</w:t>
       </w:r>
     </w:p>
   
@@ -906,8 +1307,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="6583680"/>
-            <wp:docPr id="5" name="รูปที่ 5 หน้าต่าง Add Form"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="5" name="รูปที่ 5. ฟอร์มสร้างเอกสาร"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -915,7 +1316,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 5 หน้าต่าง Add Form"/>
+                    <pic:cNvPr id="0" name="รูปที่ 5. ฟอร์มสร้างเอกสาร"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -925,7 +1326,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="6583680"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -955,7 +1356,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">7. การแก้ไขเอกสารที่ถูกส่งกลับ</w:t>
+        <w:t xml:space="preserve">9. การแก้ไขเอกสารที่ถูกส่งคืน</w:t>
       </w:r>
     </w:p>
   
@@ -972,7 +1373,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">เมื่อเอกสารถูก Return ผู้สร้างเอกสารสามารถเปิดแบบฟอร์ม Edit เพื่อแก้ไขข้อมูลเดิมและส่งใหม่ได้</w:t>
+        <w:t xml:space="preserve">เอกสาร Returned จะกลับมาที่ผู้ขอเพื่อแก้ไข ผู้ขอสามารถปรับข้อมูลและส่งเข้ากระบวนการอีกครั้ง</w:t>
       </w:r>
     </w:p>
   
@@ -989,7 +1390,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ค้นหาเอกสารที่มีผลลัพธ์เป็น Returned</w:t>
+        <w:t xml:space="preserve">1. ค้นหาเอกสารที่มีสถานะ Returned ในหน้า Approval Requests</w:t>
       </w:r>
     </w:p>
   
@@ -1006,7 +1407,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. กดปุ่ม Edit เพื่อเปิดหน้าต่างแก้ไข</w:t>
+        <w:t xml:space="preserve">2. กด Edit เพื่อเปิดฟอร์ม</w:t>
       </w:r>
     </w:p>
   
@@ -1023,7 +1424,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. แก้ไขข้อมูลที่จำเป็น เช่น รายละเอียดโครงการ รายการสินค้า หรือไฟล์แนบ</w:t>
+        <w:t xml:space="preserve">3. อ่าน remark จากผู้อนุมัติเพื่อเข้าใจสิ่งที่ต้องแก้ไข</w:t>
       </w:r>
     </w:p>
   
@@ -1040,7 +1441,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. กด Save &amp; Submit เพื่อส่งเอกสารกลับเข้าสู่ workflow</w:t>
+        <w:t xml:space="preserve">4. แก้ไขข้อมูล รายการ และไฟล์แนบตามที่ต้องการ</w:t>
       </w:r>
     </w:p>
   
@@ -1057,7 +1458,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Document Type ถูกล็อกไม่ให้เปลี่ยนสำหรับเอกสารที่ถูก Return</w:t>
+        <w:t xml:space="preserve">5. Submit อีกครั้ง ระบบจะเริ่ม workflow ใหม่ตั้งแต่ขั้นตอนแรก</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Document Type จะถูก lock เมื่อแก้ไขเอกสาร Returned เพื่อให้เลขเอกสารและ workflow rule สอดคล้องเดิม</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- เมื่อ submit ใหม่ ระบบจะคำนวณ workflow และ map approver ตาม configuration ปัจจุบันอีกครั้ง</w:t>
       </w:r>
     </w:p>
   
@@ -1074,7 +1509,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 6 หน้าต่าง Edit Form สำหรับเอกสารที่ถูก Return</w:t>
+        <w:t xml:space="preserve">รูปที่ 6. การแก้ไขเอกสาร Returned</w:t>
       </w:r>
     </w:p>
   
@@ -1090,8 +1525,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="6583680"/>
-            <wp:docPr id="6" name="รูปที่ 6 หน้าต่าง Edit Form สำหรับเอกสารที่ถูก Return"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="6" name="รูปที่ 6. การแก้ไขเอกสาร Returned"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1099,7 +1534,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 6 หน้าต่าง Edit Form สำหรับเอกสารที่ถูก Return"/>
+                    <pic:cNvPr id="0" name="รูปที่ 6. การแก้ไขเอกสาร Returned"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1109,7 +1544,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="6583680"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1139,7 +1574,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">8. หน้า Pending Approvals</w:t>
+        <w:t xml:space="preserve">10. หน้า Pending Approvals</w:t>
       </w:r>
     </w:p>
   
@@ -1156,7 +1591,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">ผู้อนุมัติใช้หน้า Pending Approvals เพื่อดูรายการเอกสารที่อยู่ในขั้นตอนที่ต้องดำเนินการในลำดับของตน</w:t>
+        <w:t xml:space="preserve">ผู้อนุมัติใช้หน้า Pending Approvals เพื่อตรวจสอบเอกสารที่มาถึงขั้นตอนอนุมัติของตน</w:t>
       </w:r>
     </w:p>
   
@@ -1173,7 +1608,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ใช้ Search เพื่อค้นหาเลขเอกสาร ชื่อรายการ ผู้ขอ หรือแผนก</w:t>
+        <w:t xml:space="preserve">1. ค้นหาจากเลขเอกสาร ชื่อเรื่อง ผู้ขอ แผนก หรือข้อความที่เกี่ยวข้อง</w:t>
       </w:r>
     </w:p>
   
@@ -1190,7 +1625,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ใช้ Status เพื่อกรองผลลัพธ์</w:t>
+        <w:t xml:space="preserve">2. ใช้ Status เพื่อกรองรายการ</w:t>
       </w:r>
     </w:p>
   
@@ -1207,7 +1642,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กดปุ่ม Open เพื่อเปิดรายละเอียดเอกสารสำหรับอนุมัติ</w:t>
+        <w:t xml:space="preserve">3. คลิกหัวตาราง เช่น Requester หรือ Department เพื่อเรียงลำดับข้อมูล</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ดูคอลัมน์ Step และ Status เพื่อเข้าใจตำแหน่งปัจจุบันของ workflow</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กด Open หรือคลิกแถวเพื่อเปิด Approval Detail</w:t>
       </w:r>
     </w:p>
   
@@ -1224,7 +1693,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 7 หน้า Pending Approvals</w:t>
+        <w:t xml:space="preserve">รูปที่ 7. หน้า Pending Approvals</w:t>
       </w:r>
     </w:p>
   
@@ -1240,8 +1709,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5120640"/>
-            <wp:docPr id="7" name="รูปที่ 7 หน้า Pending Approvals"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="7" name="รูปที่ 7. หน้า Pending Approvals"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1249,7 +1718,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 7 หน้า Pending Approvals"/>
+                    <pic:cNvPr id="0" name="รูปที่ 7. หน้า Pending Approvals"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1259,7 +1728,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5120640"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1289,7 +1758,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">9. การอนุมัติจากหน้า Pending Detail</w:t>
+        <w:t xml:space="preserve">11. หน้าต่าง Approval Detail</w:t>
       </w:r>
     </w:p>
   
@@ -1306,7 +1775,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">หน้าต่าง Approval Detail จะแสดงข้อมูลหัวเอกสาร รายการสินค้า Remark ไฟล์แนบ และ Approval Steps แบบ navigator เพื่อช่วยให้ผู้อนุมัติพิจารณาเอกสารได้ครบถ้วน</w:t>
+        <w:t xml:space="preserve">Approval Detail เป็นหน้าต่างที่ผู้อนุมัติใช้ตรวจสอบเอกสารและดำเนินการอนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -1323,7 +1792,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ตรวจสอบข้อมูลเอกสารและรายการสินค้า</w:t>
+        <w:t xml:space="preserve">1. ตรวจสอบ Document Type และข้อมูลส่วนหัวเอกสาร</w:t>
       </w:r>
     </w:p>
   
@@ -1340,7 +1809,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. อ่าน Remark และ Approval History ที่เกี่ยวข้อง</w:t>
+        <w:t xml:space="preserve">2. ตรวจสอบ Project Title Description, Pay-in to bank account, Notification e-mail และ Remark จากผู้ขอ</w:t>
       </w:r>
     </w:p>
   
@@ -1357,7 +1826,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. ดู Approval Steps เพื่อทราบว่าขณะนี้เอกสารอยู่ในลำดับใด</w:t>
+        <w:t xml:space="preserve">3. ตรวจสอบรายการสินค้า/บริการ Subtotal, VAT และ Total Amount</w:t>
       </w:r>
     </w:p>
   
@@ -1374,7 +1843,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. กรอก Remark หากจะ Reject หรือ Return</w:t>
+        <w:t xml:space="preserve">4. เปิดไฟล์แนบถ้ามี</w:t>
       </w:r>
     </w:p>
   
@@ -1391,7 +1860,58 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">5. กด Approve, Reject หรือ Return ตามผลการพิจารณา</w:t>
+        <w:t xml:space="preserve">5. ตรวจสอบ Approval Steps เพื่อดู workflow และขั้นตอนปัจจุบัน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. ตรวจสอบ Approval History เพื่อดูการดำเนินการก่อนหน้า เวลา ผู้ดำเนินการ และ remark</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. กรอก remark เมื่อต้อง Reject หรือ Return เพื่อให้ผู้ขอเข้าใจเหตุผล</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. กด Approve, Reject หรือ Return โดยข้อความสำเร็จจะแสดงตรงกับ action ที่เลือก</w:t>
       </w:r>
     </w:p>
   
@@ -1408,7 +1928,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 8 หน้าต่าง Approval Detail สำหรับผู้อนุมัติ</w:t>
+        <w:t xml:space="preserve">รูปที่ 8. หน้าต่าง Approval Detail</w:t>
       </w:r>
     </w:p>
   
@@ -1424,8 +1944,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
-            <wp:docPr id="8" name="รูปที่ 8 หน้าต่าง Approval Detail สำหรับผู้อนุมัติ"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="8" name="รูปที่ 8. หน้าต่าง Approval Detail"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1433,7 +1953,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 8 หน้าต่าง Approval Detail สำหรับผู้อนุมัติ"/>
+                    <pic:cNvPr id="0" name="รูปที่ 8. หน้าต่าง Approval Detail"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1443,7 +1963,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1473,7 +1993,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">10. หน้า Approval History</w:t>
+        <w:t xml:space="preserve">12. หน้า Approval History</w:t>
       </w:r>
     </w:p>
   
@@ -1490,7 +2010,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">หน้า Approval History ใช้ติดตามเอกสารที่ผู้ใช้งานเคยดำเนินการ หรือเอกสารของตนที่มีความเคลื่อนไหวล่าสุด พร้อม summary card และตัวกรองด้านบน</w:t>
+        <w:t xml:space="preserve">Approval History เป็นหน้าดูย้อนหลังแบบ read-only สำหรับเอกสารที่ผู้ใช้มีสิทธิ์เห็น ทั้ง Approved, Returned, Rejected และ In Progress</w:t>
       </w:r>
     </w:p>
   
@@ -1507,7 +2027,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ตรวจสอบการ์ดสรุป Approved, Returned, Rejected และ In Progress</w:t>
+        <w:t xml:space="preserve">1. ดูการ์ดสรุป Approved, Returned, Rejected และ In Progress</w:t>
       </w:r>
     </w:p>
   
@@ -1524,7 +2044,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ใช้ Search และ Status เพื่อค้นหารายการย้อนหลัง</w:t>
+        <w:t xml:space="preserve">2. ใช้ Search และ Status เพื่อกรองข้อมูล</w:t>
       </w:r>
     </w:p>
   
@@ -1541,7 +2061,41 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กด Open เพื่อดูรายละเอียดเอกสารแต่ละรายการ</w:t>
+        <w:t xml:space="preserve">3. ดู Latest Result, Action Date และ Actor เพื่อทราบ action ล่าสุด</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. เวลาที่แสดงถูกปรับตาม timezone ระบบเพื่อลดปัญหา UTC/local browser conversion</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กด Open เพื่อดูรายละเอียดเอกสารแบบ read-only</w:t>
       </w:r>
     </w:p>
   
@@ -1558,7 +2112,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 9 หน้า Approval History</w:t>
+        <w:t xml:space="preserve">รูปที่ 9. หน้า Approval History</w:t>
       </w:r>
     </w:p>
   
@@ -1574,8 +2128,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="5852160"/>
-            <wp:docPr id="9" name="รูปที่ 9 หน้า Approval History"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="9" name="รูปที่ 9. หน้า Approval History"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1583,7 +2137,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 9 หน้า Approval History"/>
+                    <pic:cNvPr id="0" name="รูปที่ 9. หน้า Approval History"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1593,7 +2147,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="5852160"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1623,7 +2177,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">11. รายละเอียดเอกสารจากหน้า Approval History</w:t>
+        <w:t xml:space="preserve">13. หน้าต่าง History Detail</w:t>
       </w:r>
     </w:p>
   
@@ -1640,7 +2194,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">เมื่อเปิดเอกสารจากหน้า Approval History ระบบจะแสดงหน้าต่างแบบอ่านอย่างเดียว พร้อม Approval Steps และ Approval History สำหรับตรวจสอบย้อนหลัง</w:t>
+        <w:t xml:space="preserve">History Detail แสดงเอกสารในโหมดอ่านอย่างเดียว เพื่อใช้ตรวจสอบย้อนหลังโดยไม่แก้ไขข้อมูล</w:t>
       </w:r>
     </w:p>
   
@@ -1657,7 +2211,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ตรวจสอบข้อมูลหัวเอกสาร รายการสินค้า และไฟล์แนบ</w:t>
+        <w:t xml:space="preserve">1. ตรวจสอบข้อมูลส่วนหัว รายการ ยอดเงิน และไฟล์แนบ</w:t>
       </w:r>
     </w:p>
   
@@ -1674,7 +2228,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ดู Approval Steps เพื่อทราบว่าแต่ละลำดับอยู่ในสถานะใด</w:t>
+        <w:t xml:space="preserve">2. ดู Approval Steps เพื่อเข้าใจขั้นตอนที่ Approved, Waiting, Returned, Rejected, Skipped หรือ Cancelled</w:t>
       </w:r>
     </w:p>
   
@@ -1691,7 +2245,24 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. ตรวจสอบ Approval History เพื่อดูเวลา ผู้ดำเนินการ และหมายเหตุย้อนหลัง</w:t>
+        <w:t xml:space="preserve">3. อ่าน Approval History เพื่อดูเวลา ผู้ดำเนินการ ผลลัพธ์ และ remark</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. กด Close เมื่อดูข้อมูลเสร็จ</w:t>
       </w:r>
     </w:p>
   
@@ -1708,7 +2279,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 10 หน้าต่าง Approval Detail จากหน้า History</w:t>
+        <w:t xml:space="preserve">รูปที่ 10. หน้าต่าง History Detail</w:t>
       </w:r>
     </w:p>
   
@@ -1724,8 +2295,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
-            <wp:docPr id="10" name="รูปที่ 10 หน้าต่าง Approval Detail จากหน้า History"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="10" name="รูปที่ 10. หน้าต่าง History Detail"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1733,7 +2304,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 10 หน้าต่าง Approval Detail จากหน้า History"/>
+                    <pic:cNvPr id="0" name="รูปที่ 10. หน้าต่าง History Detail"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1743,7 +2314,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1773,7 +2344,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">12. การอนุมัติผ่านลิงก์จากอีเมล</w:t>
+        <w:t xml:space="preserve">14. การอนุมัติจากลิงก์ในอีเมล</w:t>
       </w:r>
     </w:p>
   
@@ -1790,7 +2361,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">เมื่อระบบส่งอีเมลแจ้งอนุมัติ ผู้รับสามารถคลิกลิงก์เพื่อเปิดหน้า Public Approval ได้โดยตรง โดยไม่ต้องเข้าผ่านเมนูหลักของระบบ</w:t>
+        <w:t xml:space="preserve">อีเมลแจ้งอนุมัติสามารถมี public approval link ผู้รับสามารถเปิดหน้ารายละเอียดและดำเนินการได้โดยไม่ต้องเปิดเมนูภายในระบบ</w:t>
       </w:r>
     </w:p>
   
@@ -1807,7 +2378,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. เปิดอีเมลแจ้งอนุมัติและคลิกลิงก์เอกสาร</w:t>
+        <w:t xml:space="preserve">1. เปิดอีเมลแจ้งอนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -1824,7 +2395,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">2. ตรวจสอบข้อมูลหัวเอกสาร รายการสินค้า และ Approval Steps</w:t>
+        <w:t xml:space="preserve">2. คลิกลิงก์อนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -1841,7 +2412,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กรอก Remark หากต้องการ Reject หรือ Return</w:t>
+        <w:t xml:space="preserve">3. ตรวจสอบรายละเอียดเอกสาร รายการ ยอดเงิน ไฟล์แนบ Approval Steps และ Approval History</w:t>
       </w:r>
     </w:p>
   
@@ -1858,7 +2429,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">4. กด Approve, Reject หรือ Return ตามผลการพิจารณา</w:t>
+        <w:t xml:space="preserve">4. กรอก remark เมื่อต้อง Reject หรือ Return</w:t>
       </w:r>
     </w:p>
   
@@ -1875,7 +2446,58 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- หากลิงก์หมดอายุ ถูกใช้ไปแล้ว หรือถูก revoke ระบบจะไม่อนุญาตให้ดำเนินการต่อ</w:t>
+        <w:t xml:space="preserve">5. กด Approve, Reject หรือ Return</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. หลังดำเนินการ token จะถูก mark ว่าใช้แล้ว เพื่อป้องกันการใช้ลิงก์เดิมซ้ำ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- public link ถูกสร้างสำหรับผู้อนุมัติเป้าหมายและมีวันหมดอายุ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หาก token หมดอายุ ถูก revoke หรือถูกใช้ไปแล้ว ระบบจะไม่อนุญาตให้ดำเนินการ</w:t>
       </w:r>
     </w:p>
   
@@ -1892,7 +2514,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 11 หน้า Public Approval จากลิงก์อีเมล</w:t>
+        <w:t xml:space="preserve">รูปที่ 11. หน้าอนุมัติผ่าน public email link</w:t>
       </w:r>
     </w:p>
   
@@ -1908,8 +2530,8 @@
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-            <wp:extent cx="5852160" cy="8046720"/>
-            <wp:docPr id="11" name="รูปที่ 11 หน้า Public Approval จากลิงก์อีเมล"/>
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="11" name="รูปที่ 11. หน้าอนุมัติผ่าน public email link"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1917,7 +2539,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 11 หน้า Public Approval จากลิงก์อีเมล"/>
+                    <pic:cNvPr id="0" name="รูปที่ 11. หน้าอนุมัติผ่าน public email link"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1927,7 +2549,7 @@
                   <pic:spPr>
                     <a:xfrm>
                       <a:off x="0" y="0"/>
-                      <a:ext cx="5852160" cy="8046720"/>
+                      <a:ext cx="5852160" cy="4470400"/>
                     </a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
@@ -1957,7 +2579,24 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">13. ความหมายของสถานะในระบบ</w:t>
+        <w:t xml:space="preserve">15. หน้า Template List</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Template ช่วยบันทึกข้อมูลคำขอและรายการที่ใช้บ่อย ทำให้สร้างเอกสารซ้ำ ๆ ได้เร็วขึ้นและมีรูปแบบสม่ำเสมอภายในแผนก</w:t>
       </w:r>
     </w:p>
   
@@ -1974,7 +2613,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Draft: เอกสารถูกบันทึกไว้แต่ยังไม่ถูกส่งเข้า workflow</w:t>
+        <w:t xml:space="preserve">1. เปิดเมนู Template</w:t>
       </w:r>
     </w:p>
   
@@ -1991,7 +2630,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Inprocess: เอกสารถูกส่งเข้า workflow แล้ว และกำลังรอการดำเนินการในขั้นตอนปัจจุบัน</w:t>
+        <w:t xml:space="preserve">2. ใช้ Search เพื่อค้นหาจากชื่อ template, document type หรือ description</w:t>
       </w:r>
     </w:p>
   
@@ -2008,7 +2647,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Approved: เอกสารถูกอนุมัติครบทุกขั้นตอนแล้ว</w:t>
+        <w:t xml:space="preserve">3. ใช้ Type เพื่อกรองประเภทเอกสาร</w:t>
       </w:r>
     </w:p>
   
@@ -2025,7 +2664,998 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Returned: เอกสารถูกส่งกลับให้ผู้สร้างแก้ไขและส่งใหม่</w:t>
+        <w:t xml:space="preserve">4. ใช้ Status เพื่อกรอง Active หรือ inactive template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กด Create Template เพื่อสร้าง template ใหม่ เมื่อ role ของผู้ใช้อนุญาต</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. กด View หรือ Edit ในคอลัมน์ Actions เพื่อดูหรือแก้ไข template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Requester สามารถสร้างและแก้ไข template ที่ตนมีสิทธิ์ในขอบเขตแผนก</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Admin หรือ user:manage สามารถดู inactive template และจัดการ template ได้กว้างกว่า</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 12. หน้า Template List</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="12" name="รูปที่ 12. หน้า Template List"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 12. หน้า Template List"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId12"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">16. การสร้างหรือแก้ไข Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">ฟอร์ม Template ใช้เก็บค่าที่ต้องการนำกลับมาใช้เมื่อต้องสร้างเอกสารใหม่</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. กรอก Template Name</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. เลือก Document Type</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. ตรวจสอบ Status ให้เป็น Active หากต้องการเปิดให้ใช้งาน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ตรวจสอบ Department ซึ่งใช้กำหนด scope การแชร์ template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กรอก Notification e-mail, Description, Project Title Description, Pay-in to bank account และ Remark ตามต้องการ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. เพิ่มรายการ item โดยกรอก Project Description, Qty และ Price</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">7. ตรวจสอบ Subtotal และ amount ของรายการ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">8. กด Save Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Inactive template จะยังถูกเก็บไว้ แต่จะถูกซ่อนจากการเลือกใช้งานปกติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 13. ฟอร์ม Create Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="13" name="รูปที่ 13. ฟอร์ม Create Template"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 13. ฟอร์ม Create Template"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId13"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">17. หน้า User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">User Management ใช้ได้เฉพาะ Admin หรือผู้ที่มี permission user:manage เพื่อควบคุมผู้ใช้ บทบาท และสิทธิ์เข้าใช้งาน application</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิดเมนู User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. ดูการ์ดสรุป Total Users, Filtered, Roles และ Permissions</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. ใช้ Search เพื่อค้นหาจากชื่อ username หรือ department</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ใช้ Role เพื่อกรองตาม application role</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กด Add User เพื่อเพิ่มผู้ใช้ GFCS เข้าสู่ application</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. กด Edit เพื่อปรับ role หรือสถานะ active</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Role badges แสดงบทบาทที่ผู้ใช้ได้รับ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Access Summary แสดงจำนวนและกลุ่ม permission ที่ผู้ใช้มีผลจริง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- การ deactivate ผู้ใช้จะปิดสิทธิ์เข้าใช้งาน โดยไม่ลบข้อมูล approval history เดิม</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 14. หน้า User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="14" name="รูปที่ 14. หน้า User Management"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 14. หน้า User Management"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId14"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">18. การตั้งค่า Approver2</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">หน้า Approver2 Config ใช้สำหรับ Admin หรือผู้ที่มี permission user:manage เพื่อกำหนดว่าสาขาและแผนกใดต้องผ่านขั้นตอน Approver2 และกำหนดผู้อนุมัติ Approver2 ของสาขาและแผนกนั้น</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิดเมนู Approver2 Config จากเมนูด้านซ้าย</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. ใช้ Search หรือ Status เพื่อค้นหาสาขาและแผนกที่ต้องการตั้งค่า</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. เปิด Require Approver2 สำหรับสาขาและแผนกที่ต้องมีขั้นตอน Approver2</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. เลือกผู้ใช้ที่มี role Approver2 และอยู่ในสาขาและแผนกเดียวกัน จากนั้นกด Add</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. ลบผู้ใช้ Approver2 ออกจากสาขาและแผนกเมื่อไม่ต้องการให้รับขั้นตอนนี้แล้ว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ระบบจะแสดงให้เลือกเฉพาะผู้ใช้ที่ยัง active มี role Approver2 และอยู่สาขา/แผนกเดียวกับ scope ที่กำลังตั้งค่า</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ถ้าเปิดใช้ Approver2 ให้สาขาและแผนกแล้ว แต่ยังไม่กำหนดผู้อนุมัติ Approver2 ระบบจะไม่ให้เริ่ม workflow ใหม่ของ scope นั้น เพื่อป้องกันขั้นตอนอนุมัติที่ไม่มีผู้รับผิดชอบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- การตั้งค่านี้มีผลเฉพาะขั้นตอน Approver2 เท่านั้น ไม่กระทบ role Approver, Director, CEO, CFO, Accounting Manager, Purchasing Manager หรือ role อื่น ๆ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- เอกสาร Draft หรือ Returned จะใช้ค่าตั้งค่าล่าสุดเมื่อ submit ใหม่ ส่วนเอกสารที่อยู่ระหว่างดำเนินการแล้วจะยังใช้ approval steps ที่สร้างไว้เดิม</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 16 หน้า Approver2 Configuration</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="15" name="รูปที่ 16 หน้า Approver2 Configuration"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 16 หน้า Approver2 Configuration"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId15"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">19. คำอธิบายสถานะเอกสาร</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Document Status แสดงสถานะโดยรวมของคำขอ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Draft: เอกสารถูกบันทึกไว้ แต่ยังไม่ได้ส่งเข้า workflow</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- In Progress: เอกสารอยู่ใน workflow และรอขั้นตอนอนุมัติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Approved: เอกสารผ่านทุกขั้นตอนอนุมัติแล้ว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Returned: ผู้อนุมัติส่งเอกสารกลับให้ผู้ขอแก้ไข ผู้ขอสามารถแก้ไขและ submit ใหม่ได้</w:t>
       </w:r>
     </w:p>
   
@@ -2064,7 +3694,24 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">14. ข้อแนะนำในการใช้งาน</w:t>
+        <w:t xml:space="preserve">20. คำอธิบายสถานะขั้นตอนอนุมัติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">แต่ละ approval step มีสถานะของตนเอง แยกจากสถานะรวมของเอกสาร</w:t>
       </w:r>
     </w:p>
   
@@ -2081,7 +3728,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- ควรระบุรายละเอียดโครงการและข้อมูลรายการสินค้าให้ครบก่อนส่งอนุมัติ</w:t>
+        <w:t xml:space="preserve">- Pending: ขั้นตอนนี้ active และรอผู้อนุมัติที่ได้รับมอบหมายดำเนินการ</w:t>
       </w:r>
     </w:p>
   
@@ -2098,7 +3745,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- เมื่อเอกสารถูก Return ควรอ่าน Remark ของผู้อนุมัติทุกครั้งก่อนแก้ไข</w:t>
+        <w:t xml:space="preserve">- Waiting: ขั้นตอนนี้ยังไม่ active เพราะขั้นตอนก่อนหน้ายังไม่อนุมัติ</w:t>
       </w:r>
     </w:p>
   
@@ -2115,7 +3762,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- หากอนุมัติผ่านลิงก์อีเมล ควรดำเนินการภายในเวลาที่ลิงก์ยังไม่หมดอายุ</w:t>
+        <w:t xml:space="preserve">- Approved: ผู้อนุมัติอนุมัติขั้นตอนนี้แล้ว</w:t>
       </w:r>
     </w:p>
   
@@ -2132,7 +3779,1264 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- ควรใช้หน้า Approval History เพื่อตรวจสอบผลย้อนหลังและติดตามเวลาการดำเนินการของแต่ละขั้นตอน</w:t>
+        <w:t xml:space="preserve">- Returned: ผู้อนุมัติส่งคืนเอกสารในขั้นตอนนี้ ขั้นตอนถัดไปถูกยกเลิกและเอกสารกลับไปที่ผู้ขอ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Rejected: ผู้อนุมัติปฏิเสธในขั้นตอนนี้ ขั้นตอนถัดไปถูกยกเลิก</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Skipped: ผู้อนุมัติคนอื่นในระดับเดียวกันดำเนินการแล้ว ขั้นตอนนี้จึงไม่ต้องดำเนินการต่อ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Cancelled: ขั้นตอนนี้ถูกยกเลิกเพราะเอกสารถูกส่งคืนหรือปฏิเสธก่อนหน้า</w:t>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">21. ประเภทเอกสารและแบบฟอร์มเฉพาะแต่ละประเภท</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">หลังจากกด Create Document ให้เลือกประเภทเอกสารให้ตรงกับวัตถุประสงค์ทางธุรกิจ เนื่องจากแต่ละประเภทอาจมีช่องข้อมูล การคำนวณ การตรวจสอบ เส้นทางอนุมัติ และรูปแบบรายงานที่แตกต่างกัน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Free Form: บันทึกความเร่งด่วน เรื่อง ผู้รับ ผู้รับสำเนา และรายละเอียดแบบ Rich Text สำหรับคำขอที่ไม่ใช้แบบฟอร์มการเงินตายตัว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- รายการประเภทเอกสารมาจากประเภทที่เปิดใช้งานในระบบ หากไม่พบประเภทที่ต้องการให้ติดต่อผู้ดูแลระบบ ไม่ควรเลือกประเภทอื่นทดแทน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 15 หน้าเลือกประเภทเอกสารปัจจุบัน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="16" name="รูปที่ 15 หน้าเลือกประเภทเอกสารปัจจุบัน"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 15 หน้าเลือกประเภทเอกสารปัจจุบัน"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId16"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">22. รายงานและการดาวน์โหลด Excel</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">ระบบสามารถสร้างรายงานจากข้อมูลเอกสารที่บันทึกแล้ว โดยเอกสารการเงินที่รองรับจะใช้แบบฟอร์ม Excel ของบริษัท ส่วน Free Form จะใช้หน้ารายงานสำหรับพิมพ์โดยเฉพาะ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิดเอกสารที่บันทึกแล้วจาก Approval Requests, Pending Approvals หรือ Approval History</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. เลือกคำสั่ง Report หรือ Excel ที่มีในเอกสารนั้น</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. ตรวจสอบเลขที่เอกสาร ข้อมูลผู้ขอ ข้อมูลส่วนหัว รายการ ยอดเงิน และข้อมูลการอนุมัติในรายงานที่สร้าง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. บันทึกไฟล์จากหน้าต่างดาวน์โหลดของเบราว์เซอร์ และเปิดด้วย Microsoft Excel เพื่อตรวจรูปแบบหน้ากระดาษก่อนพิมพ์หรือส่งต่อ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- มีแบบฟอร์ม Excel สำหรับ Advance, Advanced Settlement, CAR, DAR, LAR, NONCAP, Petty Cash และ Compare Form</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- รายงานใช้ข้อมูลล่าสุดที่บันทึกไว้ จึงต้องบันทึกการแก้ไขก่อนสร้างรายงาน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ไม่ควรแก้สูตร รูปแบบบริษัท หรือหลักฐานการอนุมัติในไฟล์ที่ส่งออก เว้นแต่กระบวนการทางธุรกิจอนุญาตอย่างชัดเจน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 18 รายงานที่สร้างพร้อมคำสั่ง Print, PDF และ Excel</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="17" name="รูปที่ 18 รายงานที่สร้างพร้อมคำสั่ง Print, PDF และ Excel"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 18 รายงานที่สร้างพร้อมคำสั่ง Print, PDF และ Excel"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId17"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">23. การรับทราบ Free Form ผ่านอีเมล</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">เอกสาร Free Form สามารถส่งลิงก์รับทราบให้ผู้รับทางอีเมล เพื่อยืนยันว่าได้อ่านเอกสารแล้ว การรับทราบนี้แยกจากการอนุมัติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิดอีเมลแจ้งรับทราบและกดลิงก์ในอีเมล</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. ตรวจสอบความเร่งด่วน เรื่อง To, CC, รายละเอียด Rich Text ที่ผ่านการกรอง รายการ ยอดเงิน และไฟล์แนบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. กด Acknowledge เมื่ออ่านเอกสารครบถ้วนแล้ว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ระบบบันทึกเวลารับทราบและไม่อนุญาตให้ใช้ token ที่ดำเนินการแล้วรับทราบซ้ำ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ไม่สามารถใช้ token ที่ไม่ถูกต้องหรือหมดอายุได้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Acknowledge ไม่ใช่ Approve ส่วนลิงก์อนุมัติยังใช้ Approve, Reject และ Return ตามหัวข้อ 14</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 20 หน้ารับทราบ Free Form ผ่านลิงก์สาธารณะ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="18" name="รูปที่ 20 หน้ารับทราบ Free Form ผ่านลิงก์สาธารณะ"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 20 หน้ารับทราบ Free Form ผ่านลิงก์สาธารณะ"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId18"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">24. Application Logs สำหรับผู้ดูแลระบบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Application Logs เปิดให้ Admin หรือผู้มีสิทธิ์ user:manage ใช้ตรวจสอบเหตุการณ์จากหน้าเว็บ คำขอฝั่ง Backend คำเตือน และข้อผิดพลาดของระบบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิด Application Logs จากเมนูด้านซ้าย</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. ตรวจสอบการ์ด Total Logs, Current Page, Errors และ Warnings</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. กรองด้วยคำค้น Level, Source, Event Type, วันเวลา From หรือ To แล้วกด Search</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. กดหัวตารางเพื่อเรียงลำดับ หรือเปลี่ยน Rows เพื่อกำหนดจำนวนรายการต่อหน้า</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. กดแถว Log เพื่อดู Correlation ID, IP Address, User Agent, รายละเอียดแบบโครงสร้าง และ Stack Trace (ถ้ามี)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. กด Refresh เพื่อโหลดเหตุการณ์ล่าสุด หรือ Clear เพื่อล้างตัวกรอง</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ใช้ Correlation ID เชื่อมโยงเหตุการณ์ Frontend และ Backend ที่เกี่ยวข้องกันระหว่างวิเคราะห์ปัญหา</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Log อาจมีข้อมูลเชิงเทคนิคหรือข้อมูลที่เกี่ยวข้องกับผู้ใช้ ควรส่งรายละเอียดให้เฉพาะเจ้าหน้าที่สนับสนุนที่ได้รับอนุญาต</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 17 หน้า Application Logs</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="19" name="รูปที่ 17 หน้า Application Logs"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 17 หน้า Application Logs"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId19"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">25. ไฟล์แนบ ความปลอดภัย และการแก้ปัญหาเบื้องต้น</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- แนบเฉพาะไฟล์ที่เกี่ยวข้องกับงานและตรวจชื่อไฟล์ที่แสดงก่อน Submit ระบบรองรับไฟล์แนบของเอกสารอนุมัติได้สูงสุด 4 ไฟล์ในหน้าที่เปิดใช้ความสามารถนี้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หากเปิดไฟล์แนบไม่ได้ ให้ตรวจการเชื่อมต่อและแจ้ง Support ตรวจว่าไฟล์บนระบบยังอยู่ ไม่ควร Submit เอกสารซ้ำหลายครั้งเพียงเพื่อกู้ไฟล์ที่หาย</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หากเมนูไม่แสดงหรือพบหน้า Forbidden ให้ผู้ดูแลระบบตรวจ Role และ Effective Permissions ของผู้ใช้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หาก Submit ไม่ได้เพราะ Approver2 ผู้ดูแลต้องเปิด scope สาขา-แผนกที่ถูกต้องและกำหนดผู้ใช้ Approver2 ที่ Active อย่างน้อยหนึ่งคนใน scope เดียวกัน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- หากยอดรวมไม่ถูกต้อง ให้ตรวจ Qty, Price, ประเภทเอกสารที่คิด VAT, ค่า VAT ของระบบ, ภาษีหัก ณ ที่จ่าย และรายการ Settlement ก่อนบันทึกใหม่</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ห้ามส่งต่อลิงก์อนุมัติหรือลิงก์รับทราบแบบ Public ควร Sign out หลังใช้เครื่องร่วมกัน และแจ้ง Support เมื่อได้รับอีเมลอนุมัติที่ผิดปกติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 21 ส่วนไฟล์แนบและปุ่มดำเนินการกับเอกสาร</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="20" name="รูปที่ 21 ส่วนไฟล์แนบและปุ่มดำเนินการกับเอกสาร"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 21 ส่วนไฟล์แนบและปุ่มดำเนินการกับเอกสาร"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId20"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">26. การใช้คู่มือบนหน้าจอระบบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">เปิด User Manual จากเมนูด้านซ้ายเพื่ออ่านคู่มือฉบับปัจจุบันภายในระบบ เลือกภาษาไทยหรืออังกฤษ และกดดาวน์โหลดเพื่อรับไฟล์ Word ของภาษาที่เลือก</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 19 หน้า User Manual ภายในระบบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="21" name="รูปที่ 19 หน้า User Manual ภายในระบบ"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 19 หน้า User Manual ภายในระบบ"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId21"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
       </w:r>
     </w:p>
   
@@ -2154,7 +5058,7 @@
           <w:sz w:val="18"/><w:szCs w:val="18"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Generated from the current project workspace on 2026-03-24.</w:t>
+        <w:t xml:space="preserve">ปรับปรุงจากระบบเวอร์ชันปัจจุบันเมื่อ 2026-07-13</w:t>
       </w:r>
     </w:p>
   

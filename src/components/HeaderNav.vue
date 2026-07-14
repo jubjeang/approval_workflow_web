@@ -3,16 +3,15 @@
     <div class="left">
       <button
         class="toggle-btn"
-        :class="{ rotated: !sidebarOpen }"
+        :class="{ 'is-active': !sidebarOpen }"
         @click="$emit('toggle-sidebar')"
         aria-label="Toggle menu"
+        :aria-expanded="String(sidebarOpen)"
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <span aria-hidden="true">toggle menu</span>
       </button>
 
-      <img :src="logo" class="logo clickable" alt="GFCS" @click="goMain" />
+      <img :src="logo" class="logo" alt="GFCS" @click="goMain" />
     </div>
 
     <div class="right">
@@ -54,84 +53,125 @@ const logout = () => {
   left: 0;
   right: 0;
   z-index: 60;
-  min-height: 64px;
-  background: linear-gradient(90deg, #178f43 60%, #9be8b0);
+  height: 64px;
+  background: linear-gradient(90deg, #135f37 0%, #178f43 100%);
   display: flex;
-  justify-content: space-between;
   align-items: center;
   padding: 0 20px;
   gap: 12px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .left {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
+  min-width: 0;
 }
 
 .toggle-btn {
-  background: none;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  background: transparent;
   border: none;
-  padding: 6px;
+  border-radius: 10px;
+  padding: 0;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  transition: transform 0.25s ease;
+  font-size: 0;
+  text-indent: -9999px;
+  appearance: none;
+  transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .toggle-btn span {
-  width: 22px;
+  position: absolute;
+  display: block;
+  top: 19px;
+  left: 10px;
+  right: 10px;
   height: 2px;
   background: #ffffff;
-  display: block;
-  box-sizing: border-box;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
 }
 
-.toggle-btn.rotated {
-  transform: rotate(90deg);
+.toggle-btn span::before,
+.toggle-btn span::after {
+  position: absolute;
+  display: block;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  content: '';
+}
+
+.toggle-btn span::before {
+  top: -8px;
+}
+
+.toggle-btn span::after {
+  bottom: -8px;
 }
 
 .toggle-btn:hover {
-  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.toggle-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.toggle-btn.is-active span {
+  transform: rotate(90deg);
 }
 
 .logo {
-  height: 38px;
-}
-
-.logo.clickable {
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
-.logo.clickable:hover {
-  opacity: 0.9;
-  transform: scale(1.03);
+.logo:hover {
+  opacity: 0.85;
 }
 
 .right {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .username {
-  color: #f1f5f2;
+  color: #d4f0e0;
+  font-size: 14px;
   font-weight: 500;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .logout-btn {
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #f9fbfa;
-  padding: 6px 14px;
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
 }
 
 .logout-btn:hover {
@@ -143,31 +183,23 @@ const logout = () => {
     padding: 0 14px;
   }
 
-  .left,
-  .right {
-    gap: 10px;
-  }
-
   .logo {
     height: 30px;
   }
 
   .username {
-    max-width: 120px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 130px;
     font-size: 13px;
-  }
-
-  .logout-btn {
-    padding: 6px 10px;
   }
 }
 
 @media (max-width: 560px) {
   .username {
     display: none;
+  }
+
+  .logout-btn {
+    padding: 6px 12px;
   }
 }
 </style>
