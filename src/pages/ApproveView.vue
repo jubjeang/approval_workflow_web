@@ -463,9 +463,12 @@ const requirePoNumber = computed(() => {
 })
 
 const resolveDocTypeId = (record) => {
+  // The public (unauthenticated) approve page can't call /api/doc-types, so
+  // don't require confirmation against that list — trust the document's own
+  // numeric DocTypeId when present.
   const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
   const numeric = Number(value)
-  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) return numeric
+  if (!Number.isNaN(numeric) && Number.isInteger(numeric)) return numeric
 
   const label = String(record?.DocTypeName ?? record?.DocumentType ?? record?.DocType ?? '').trim()
   return docTypes.value.find((item) => String(item.DocType).trim() === label)?.Id ?? null
