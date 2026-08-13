@@ -239,6 +239,10 @@
                 <label>Remark</label>
                 <input :value="detail.Remark || '-'" readonly />
               </div>
+              <div v-if="isPoNumberDocType" class="form-row spacing-top">
+                <label>PO Number</label>
+                <input :value="detail.PONumber || '-'" readonly />
+              </div>
             </template>
 
             <template v-if="isFreeForm">
@@ -249,10 +253,6 @@
               <div class="form-row">
                 <label>Subject</label>
                 <input :value="detail.ProjectTitle || detailFreeFormMeta.subject || '-'" readonly />
-              </div>
-              <div class="form-row">
-                <label>To</label>
-                <input :value="detailFreeFormMeta.to || '-'" readonly />
               </div>
               <div class="form-row">
                 <label>CC.</label>
@@ -513,21 +513,6 @@
             </div>
           </div>
 
-          <div class="flow-section" v-if="flowSteps.length">
-            <div class="flow-inner">
-              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
-              <div class="flow-grid">
-              <div v-for="step in flowSteps" :key="step.id || `${step.step_no}-${step.approver_id}`" class="flow-node-wrap">
-                <div class="flow-node" :class="flowNodeClass(step)">
-                  <span>{{ workflowSymbol(step) }}</span>
-                </div>
-                <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                <div class="flow-subtext">{{ flowApprover(step) }}</div>
-              </div>
-            </div>
-            </div>
-          </div>
-
           <div class="history-section" v-if="detail.Actions?.length">
             <div class="block-head">Approval History</div>
             <div class="table-shell">
@@ -549,6 +534,21 @@
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <div class="flow-section" v-if="flowSteps.length">
+            <div class="flow-inner">
+              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
+              <div class="flow-grid">
+              <div v-for="step in flowSteps" :key="step.id || `${step.step_no}-${step.approver_id}`" class="flow-node-wrap">
+                <div class="flow-node" :class="flowNodeClass(step)">
+                  <span>{{ workflowSymbol(step) }}</span>
+                </div>
+                <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
+                <div class="flow-subtext">{{ flowApprover(step) }}</div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -720,6 +720,9 @@ const attachmentRows = computed(() => {
 const detailVatSummary = computed(() => getDetailVatSummary(detail.value, detail.value?.Items || []))
 const isAdvanceSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'advancesettlement')
 const isDar = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'dar')
+// LAR/CAR/PAR only — see sql/2026-07-27_lar_car_par_workflow_redesign.sql. detail.DocType here is the
+// numeric ApprovalDocTypes.Id (this page's detail fetch uses sp_GetApprovalWorkflowDetail's d.*).
+const isPoNumberDocType = computed(() => [1, 2, 3].includes(Number(detail.value?.DocType)))
 const isCompareForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'compareform')
 const isFreeForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'freeform')
 const detailAdvMeta = computed(() => { try { return JSON.parse(detail.value?.AdvanceMeta || '{}') } catch { return {} } })

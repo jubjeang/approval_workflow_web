@@ -238,6 +238,8 @@
               v-for="docType in docTypes"
               :key="`picker-${docType.Id}`"
               class="picker-card"
+              :class="{ 'picker-card-disabled': !isDocTypeEnabled(docType.DocType) }"
+              :disabled="!isDocTypeEnabled(docType.DocType)"
               @click="selectDocType(docType)"
             >
               <span class="picker-icon" aria-hidden="true">
@@ -310,16 +312,20 @@
                 <div class="form-grid">
                   <template v-if="!isCompareForm">
                     <div class="form-row">
-                      <label>Country <span class="req">*</span></label><input v-model="form.country" readonly />
+                      <label>Country <span class="req">*</span></label
+                      ><input v-model="form.country" readonly />
                     </div>
                     <div class="form-row">
-                      <label>Company <span class="req">*</span></label><input v-model="form.company" readonly />
+                      <label>Company <span class="req">*</span></label
+                      ><input v-model="form.company" readonly />
                     </div>
                     <div class="form-row">
-                      <label>Business Unit <span class="req">*</span></label><input v-model="form.businessUnit" readonly />
+                      <label>Business Unit <span class="req">*</span></label
+                      ><input v-model="form.businessUnit" readonly />
                     </div>
                     <div class="form-row">
-                      <label>Date request <span class="req">*</span></label><input v-model="form.dateRequest" readonly />
+                      <label>Date request <span class="req">*</span></label
+                      ><input v-model="form.dateRequest" readonly />
                     </div>
                     <div v-if="isAdvance" class="form-row">
                       <label>Need Date <span class="req">*</span></label>
@@ -327,7 +333,48 @@
                       <input v-else type="date" v-model="form.advanceNeedDate" />
                     </div>
                     <div class="form-row">
-                      <label>Department <span class="req">*</span></label><input v-model="form.department" readonly />
+                      <label>Department <span class="req">*</span></label
+                      ><input v-model="form.department" readonly />
+                    </div>
+                    <div v-if="isCompareRefApplicable" class="form-row compare-ref-row">
+                      <label
+                        >Compare Form No.
+                        <span v-if="isCompareRefRequired" class="req">*</span></label
+                      >
+                      <div class="compare-ref-block">
+                        <span v-if="isDetailMode" class="settl-ref-text">{{
+                          form.compareFormRefNo || '-'
+                        }}</span>
+                        <template v-else>
+                          <input
+                            v-model.trim="form.compareFormRefNo"
+                            placeholder="e.g. CP-202607-01"
+                            @input="onCompareFormRefInput"
+                            @blur="verifyCompareFormRef"
+                          />
+                          <span v-if="compareRefStatus === 'checking'" class="compare-ref-hint"
+                            >Checking...</span
+                          >
+                          <span
+                            v-else-if="compareRefStatus === 'valid'"
+                            class="compare-ref-hint valid"
+                          >
+                            ✓
+                            {{
+                              compareRefInfo?.projectTitle || compareRefInfo?.category || 'Approved'
+                            }}
+                            <template v-if="compareRefInfo?.department"
+                              >({{ compareRefInfo.department }})</template
+                            >
+                          </span>
+                          <span
+                            v-else-if="compareRefStatus === 'invalid'"
+                            class="compare-ref-hint invalid"
+                          >
+                            ✗ {{ compareRefError }}
+                          </span>
+                        </template>
+                      </div>
                     </div>
                   </template>
                   <div class="form-row">
@@ -414,7 +461,9 @@
                     />
                   </div>
                   <div class="settl-summary-row">
-                    <label class="settl-lbl-ret">Return/Add To Guardforce <span class="req">*</span></label>
+                    <label class="settl-lbl-ret"
+                      >Return/Add To Guardforce <span class="req">*</span></label
+                    >
                     <input
                       :value="
                         formatNumber(Math.abs(settlReturn)) + (settlReturn < 0 ? ' (Add)' : '')
@@ -428,28 +477,105 @@
                 <div v-if="isFreeForm" class="freeform-header-section">
                   <h4 class="freeform-section-title">Approval Information</h4>
                   <div class="form-row">
+                    <label>Requester <span class="req">*</span></label>
+                    <input :value="requesterDisplay" readonly />
+                  </div>
+                  <div class="form-row">
                     <label>Urgency <span class="req">*</span></label>
                     <div class="freeform-urgency-options">
                       <label class="freeform-radio">
-                        <input type="radio" value="normal" v-model="form.freeFormUrgency" :disabled="isDetailMode" />
+                        <input
+                          type="radio"
+                          value="normal"
+                          v-model="form.freeFormUrgency"
+                          :disabled="isDetailMode"
+                        />
                         Normal
                       </label>
                       <label class="freeform-radio">
-                        <input type="radio" value="urgent" v-model="form.freeFormUrgency" :disabled="isDetailMode" />
+                        <input
+                          type="radio"
+                          value="urgent"
+                          v-model="form.freeFormUrgency"
+                          :disabled="isDetailMode"
+                        />
                         Urgent
                       </label>
                     </div>
                   </div>
                   <div class="form-row">
                     <label>Subject <span class="req">*</span></label>
-                    <input v-model="form.freeFormSubject" :readonly="isDetailMode" placeholder="Subject" />
-                  </div>
-                  <div class="form-row">
-                    <label>To <span class="req">*</span></label>
-                    <input v-model="form.freeFormTo" :readonly="isDetailMode" placeholder="To" />
+                    <input
+                      v-model="form.freeFormSubject"
+                      :readonly="isDetailMode"
+                      placeholder="Subject"
+                    />
                   </div>
                   <div class="form-row freeform-cc-row">
-                    <label>CC. <span class="req">*</span></label>
+                    <label>Approver <span class="req">*</span></label>
+                    <div class="freeform-search-block">
+                      <div
+                        v-if="!isDetailMode && manualApprovers.length < 4"
+                        class="freeform-combobox"
+                      >
+                        <input
+                          v-model="approverSearchText"
+                          type="text"
+                          placeholder="Search name..."
+                          autocomplete="off"
+                          @focus="approverDropdownOpen = true"
+                          @click="approverDropdownOpen = true"
+                          @input="approverDropdownOpen = true"
+                          @blur="onApproverBlur"
+                        />
+                        <ul
+                          v-if="approverDropdownOpen && approverFilteredUsers.length"
+                          class="freeform-search-results"
+                        >
+                          <li
+                            v-for="u in approverFilteredUsers"
+                            :key="u.user_id"
+                            @mousedown.prevent="addManualApprover(u)"
+                          >
+                            {{ userDisplayName(u) }}
+                            <span class="freeform-search-email">{{ u.email }}</span>
+                          </li>
+                        </ul>
+                        <p
+                          v-else-if="approverDropdownOpen && !approverFilteredUsers.length"
+                          class="freeform-empty-hint freeform-search-results-empty"
+                        >
+                          No matches
+                        </p>
+                      </div>
+                      <p v-if="!manualApprovers.length" class="freeform-empty-hint">
+                        No approvers added yet
+                      </p>
+                      <div v-else class="freeform-picked-list">
+                        <div
+                          v-for="(a, idx) in manualApprovers"
+                          :key="a.userId"
+                          class="freeform-picked-chip"
+                        >
+                          <span class="freeform-picked-num">{{ idx + 1 }}.</span>
+                          <span class="freeform-picked-info"
+                            >{{ a.name }}
+                            <span class="freeform-search-email">{{ a.email }}</span></span
+                          >
+                          <button
+                            v-if="!isDetailMode"
+                            type="button"
+                            class="icon-btn delete-btn"
+                            @click="removeManualApprover(idx)"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-row freeform-cc-row">
+                    <label>CC.</label>
                     <div class="freeform-search-block">
                       <div v-if="!isDetailMode" class="freeform-combobox">
                         <input
@@ -462,20 +588,48 @@
                           @input="ccDropdownOpen = true"
                           @blur="onCcBlur"
                         />
-                        <ul v-if="ccDropdownOpen && ccFilteredUsers.length" class="freeform-search-results">
-                          <li v-for="u in ccFilteredUsers" :key="u.user_id" @mousedown.prevent="addCcUser(u)">
-                            {{ userDisplayName(u) }} <span class="freeform-search-email">{{ u.email }}</span>
+                        <ul
+                          v-if="ccDropdownOpen && ccFilteredUsers.length"
+                          class="freeform-search-results"
+                        >
+                          <li
+                            v-for="u in ccFilteredUsers"
+                            :key="u.user_id"
+                            @mousedown.prevent="addCcUser(u)"
+                          >
+                            {{ userDisplayName(u) }}
+                            <span class="freeform-search-email">{{ u.email }}</span>
                           </li>
                         </ul>
-                        <p v-else-if="ccDropdownOpen && !ccFilteredUsers.length" class="freeform-empty-hint freeform-search-results-empty">
+                        <p
+                          v-else-if="ccDropdownOpen && !ccFilteredUsers.length"
+                          class="freeform-empty-hint freeform-search-results-empty"
+                        >
                           No matches
                         </p>
                       </div>
-                      <p v-if="!ccList.length" class="freeform-empty-hint">No recipients added yet</p>
+                      <p v-if="!ccList.length" class="freeform-empty-hint">
+                        No recipients added yet
+                      </p>
                       <div v-else class="freeform-picked-list">
-                        <div v-for="(c, idx) in ccList" :key="c.userId" class="freeform-picked-chip">
-                          <span class="freeform-picked-info">{{ c.name }} <span class="freeform-search-email">{{ c.email }}</span></span>
-                          <button v-if="!isDetailMode" type="button" class="icon-btn delete-btn" @click="removeCcUser(idx)">Remove</button>
+                        <div
+                          v-for="(c, idx) in ccList"
+                          :key="c.userId"
+                          class="freeform-picked-chip"
+                        >
+                          <span class="freeform-picked-num">{{ idx + 1 }}.</span>
+                          <span class="freeform-picked-info"
+                            >{{ c.name }}
+                            <span class="freeform-search-email">{{ c.email }}</span></span
+                          >
+                          <button
+                            v-if="!isDetailMode"
+                            type="button"
+                            class="icon-btn delete-btn"
+                            @click="removeCcUser(idx)"
+                          >
+                            Remove
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -490,12 +644,40 @@
                 <div v-if="isFreeForm" class="textarea-block">
                   <label>Details <span class="req">*</span></label>
                   <div class="freeform-editor-toolbar" v-if="!isDetailMode">
-                    <button type="button" @click="freeFormDetailsEditor?.chain().focus().toggleBold().run()" :class="{ active: freeFormDetailsEditor?.isActive('bold') }"><strong>B</strong></button>
-                    <button type="button" @click="freeFormDetailsEditor?.chain().focus().toggleItalic().run()" :class="{ active: freeFormDetailsEditor?.isActive('italic') }"><em>I</em></button>
-                    <button type="button" @click="freeFormDetailsEditor?.chain().focus().toggleUnderline().run()" :class="{ active: freeFormDetailsEditor?.isActive('underline') }"><u>U</u></button>
-                    <button type="button" @click="freeFormDetailsEditor?.chain().focus().unsetAllMarks().clearNodes().run()">Clear</button>
+                    <button
+                      type="button"
+                      @click="freeFormDetailsEditor?.chain().focus().toggleBold().run()"
+                      :class="{ active: freeFormDetailsEditor?.isActive('bold') }"
+                    >
+                      <strong>B</strong>
+                    </button>
+                    <button
+                      type="button"
+                      @click="freeFormDetailsEditor?.chain().focus().toggleItalic().run()"
+                      :class="{ active: freeFormDetailsEditor?.isActive('italic') }"
+                    >
+                      <em>I</em>
+                    </button>
+                    <button
+                      type="button"
+                      @click="freeFormDetailsEditor?.chain().focus().toggleUnderline().run()"
+                      :class="{ active: freeFormDetailsEditor?.isActive('underline') }"
+                    >
+                      <u>U</u>
+                    </button>
+                    <button
+                      type="button"
+                      @click="
+                        freeFormDetailsEditor?.chain().focus().unsetAllMarks().clearNodes().run()
+                      "
+                    >
+                      Clear
+                    </button>
                   </div>
-                  <EditorContent :editor="freeFormDetailsEditor" class="freeform-rich-editor-wrap" />
+                  <EditorContent
+                    :editor="freeFormDetailsEditor"
+                    class="freeform-rich-editor-wrap"
+                  />
                 </div>
 
                 <div v-if="isNoncap" class="noncap-section">
@@ -608,10 +790,15 @@
                     ><input v-model="form.bankAccountNo" placeholder="Account No. / หมายเลขบัญชี" />
                   </div>
                   <div class="form-row spacing-top">
-                    <label>Notification e-mail <span class="req">*</span></label><input v-model="form.email" />
+                    <label>Notification e-mail <span class="req">*</span></label
+                    ><input v-model="form.email" />
                   </div>
                   <div class="form-row spacing-top">
                     <label>Remark</label><input v-model="form.remark" />
+                  </div>
+                  <div v-if="isPoNumberDocType" class="form-row spacing-top">
+                    <label>PO Number</label>
+                    <input :value="form.poNumber || '-'" readonly />
                   </div>
                 </template>
               </div>
@@ -899,12 +1086,12 @@
 
                   <div class="form-grid">
                     <div class="form-row">
-                      <label>Category <span class="req">*</span></label>
+                      <label>Category</label>
                       <input v-if="isDetailMode" :value="form.compareCategory" readonly />
                       <input v-else v-model="form.compareCategory" />
                     </div>
                     <div class="form-row">
-                      <label>Currency <span class="req">*</span></label>
+                      <label>Currency</label>
                       <input v-if="isDetailMode" :value="form.compareCurrency" readonly />
                       <input v-else v-model="form.compareCurrency" />
                     </div>
@@ -915,9 +1102,9 @@
                       <tr>
                         <th rowspan="2" style="width: 3%">No</th>
                         <th rowspan="2" style="width: 6%">Item Code</th>
-                        <th rowspan="2" style="width: 22%">Description</th>
+                        <th rowspan="2" style="width: 21%">Description</th>
                         <th rowspan="2" style="width: 6%">Unit</th>
-                        <th rowspan="2" style="width: 6%">Qty</th>
+                        <th rowspan="2" style="width: 5%">Qty</th>
                         <th rowspan="2" style="width: 6%">Current Price</th>
                         <th
                           v-for="(vendor, vIndex) in compareVendors"
@@ -962,7 +1149,7 @@
                           v-for="(vendor, vIndex) in compareVendors"
                           :key="`vsub-${vIndex}`"
                         >
-                          <th class="text-center">Price</th>
+                          <th class="text-center">Price/Unit</th>
                           <th class="text-center">Total</th>
                         </template>
                       </tr>
@@ -988,7 +1175,7 @@
                             type="number"
                             step="0.01"
                             v-model.number="item.quantity"
-                            class="text-right-input small-input"
+                            class="text-right-input small-input qty-input no-spinner"
                             @input="compareVendors.forEach((v, vi) => syncCompareTotal(item, vi))"
                           />
                           <span v-else class="text-right-amount">{{
@@ -1104,7 +1291,9 @@
                   </table>
 
                   <div class="textarea-block">
-                    <label>Procurement Comment ความเห็นของแผนกจัดซื้อ <span class="req">*</span></label>
+                    <label
+                      >Procurement Comment ความเห็นของแผนกจัดซื้อ <span class="req">*</span></label
+                    >
                     <textarea
                       v-if="!isDetailMode"
                       v-model="form.compareProcurementComment"
@@ -1190,10 +1379,15 @@
                   <thead>
                     <tr>
                       <th style="width: 5%">No</th>
-                      <th :style="{ width: isFreeForm ? '28%' : '50%' }">{{ isFreeForm ? 'Description' : 'Project Description' }} <span class="req">*</span></th>
-                      <th style="width: 8%">Qty <span class="req">*</span></th>
-                      <th style="width: 12%">Price <span class="req">*</span></th>
-                      <th v-if="isFreeForm" style="width: 10%">Unit <span class="req">*</span></th>
+                      <th :style="{ width: isFreeForm ? '28%' : '50%' }">
+                        {{ isFreeForm ? 'Description' : 'Project Description' }}
+                        <span v-if="!isFreeForm" class="req">*</span>
+                      </th>
+                      <th style="width: 8%">Qty <span v-if="!isFreeForm" class="req">*</span></th>
+                      <th style="width: 12%">
+                        Price <span v-if="!isFreeForm" class="req">*</span>
+                      </th>
+                      <th v-if="isFreeForm" style="width: 10%">Unit</th>
                       <th v-if="isFreeForm" style="width: 15%">Remark</th>
                       <th style="width: 15%">Amount</th>
                       <th style="width: 5%" class="text-center">
@@ -1264,101 +1458,7 @@
                 </table>
               </div>
 
-                <template v-if="!isFreeForm">
-                  <div v-if="isDetailMode && attachmentRows.length" class="attach-section">
-                    <div class="attach-label">Attach File</div>
-                    <div class="attach-card readonly" v-for="file in attachmentRows" :key="file.name">
-                      <div class="file-display">
-                        <a
-                          :href="`${API_BASE}/uploads/${file.name}`"
-                          target="_blank"
-                          class="file-name"
-                          :title="file.name"
-                          >{{ file.displayName }}</a
-                        >
-                      </div>
-                    </div>
-                  </div>
-
-                  <div v-else class="attach-section">
-                    <div class="attach-label">
-                      Attach File
-                    </div>
-                    <div class="attach-card" v-for="(attachment, index) in attachments" :key="index">
-                      <input
-                        type="file"
-                        :ref="(el) => (fileInputs[index] = el)"
-                        class="hidden-input"
-                        @change="handleFileChange($event, index)"
-                      />
-                      <button class="btn-upload" @click="triggerFile(index)" type="button">
-                        Choose File
-                      </button>
-                      <div class="file-display">
-                        <span v-if="index === 0" class="req">*</span>
-                        <a
-                          v-if="attachment.name"
-                          :href="`${API_BASE}/uploads/${attachment.name}`"
-                          target="_blank"
-                          class="file-name"
-                          :title="attachment.name"
-                          >{{ displayAttachmentName(attachment.name) }}</a
-                        >
-                        <span v-else class="file-placeholder">No file selected</span>
-                      </div>
-                      <button
-                        v-if="attachment.name"
-                        class="btn-clear"
-                        @click="clearFile(index)"
-                        type="button"
-                      >
-                        x
-                      </button>
-                    </div>
-                  </div>
-                </template>
-
-              <div v-if="isFreeForm" class="freeform-approver-section">
-                <h4 class="freeform-section-title">Select Approver</h4>
-                <div class="form-row">
-                  <label>Requester <span class="req">*</span></label>
-                  <input :value="requesterDisplay" readonly />
-                </div>
-                <div class="form-row freeform-cc-row">
-                  <label>Approver <span class="req">*</span></label>
-                  <div class="freeform-search-block">
-                    <div v-if="!isDetailMode && manualApprovers.length < 4" class="freeform-combobox">
-                      <input
-                        v-model="approverSearchText"
-                        type="text"
-                        placeholder="Search name..."
-                        autocomplete="off"
-                        @focus="approverDropdownOpen = true"
-                        @click="approverDropdownOpen = true"
-                        @input="approverDropdownOpen = true"
-                        @blur="onApproverBlur"
-                      />
-                      <ul v-if="approverDropdownOpen && approverFilteredUsers.length" class="freeform-search-results">
-                        <li v-for="u in approverFilteredUsers" :key="u.user_id" @mousedown.prevent="addManualApprover(u)">
-                          {{ userDisplayName(u) }} <span class="freeform-search-email">{{ u.email }}</span>
-                        </li>
-                      </ul>
-                      <p v-else-if="approverDropdownOpen && !approverFilteredUsers.length" class="freeform-empty-hint freeform-search-results-empty">
-                        No matches
-                      </p>
-                    </div>
-                    <p v-if="!manualApprovers.length" class="freeform-empty-hint">No approvers added yet</p>
-                    <div v-else class="freeform-picked-list">
-                      <div v-for="(a, idx) in manualApprovers" :key="a.userId" class="freeform-picked-chip">
-                        <span class="freeform-picked-info">{{ a.name }} <span class="freeform-search-email">{{ a.email }}</span></span>
-                        <button v-if="!isDetailMode" type="button" class="icon-btn delete-btn" @click="removeManualApprover(idx)">Remove</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <template v-if="isFreeForm">
+              <template v-if="!isFreeForm">
                 <div v-if="isDetailMode && attachmentRows.length" class="attach-section">
                   <div class="attach-label">Attach File</div>
                   <div class="attach-card readonly" v-for="file in attachmentRows" :key="file.name">
@@ -1375,10 +1475,7 @@
                 </div>
 
                 <div v-else class="attach-section">
-                  <div class="attach-label">
-                    Attach File
-                    <span class="attach-hint">(max 10 MB per file)</span>
-                  </div>
+                  <div class="attach-label">Attach File</div>
                   <div class="attach-card" v-for="(attachment, index) in attachments" :key="index">
                     <input
                       type="file"
@@ -1413,24 +1510,60 @@
                 </div>
               </template>
 
-              <div v-if="isDetailMode && detailFlowSteps.length" class="flow-section">
-                <div class="flow-inner">
-                  <div class="flow-track" :style="flowTrackStyle(detailFlowSteps)"></div>
-                  <div class="flow-grid">
-                    <div
-                      v-for="step in detailFlowSteps"
-                      :key="step.id || `${step.step_no}-${step.approver_id}`"
-                      class="flow-node-wrap"
-                    >
-                      <div class="flow-node" :class="flowNodeClass(step)">
-                        <span>{{ flowSymbol(step) }}</span>
-                      </div>
-                      <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
-                      <div class="flow-subtext">{{ flowApprover(step) }}</div>
+              <template v-if="isFreeForm">
+                <div v-if="isDetailMode && attachmentRows.length" class="attach-section">
+                  <div class="attach-label">Attach File</div>
+                  <div class="attach-card readonly" v-for="file in attachmentRows" :key="file.name">
+                    <div class="file-display">
+                      <a
+                        :href="`${API_BASE}/uploads/${file.name}`"
+                        target="_blank"
+                        class="file-name"
+                        :title="file.name"
+                        >{{ file.displayName }}</a
+                      >
                     </div>
                   </div>
                 </div>
-              </div>
+
+                <div v-else class="attach-section">
+                  <div class="attach-label">
+                    Attach File
+                    <span class="attach-hint">(max 10 MB per file)</span>
+                  </div>
+                  <div class="attach-card" v-for="(attachment, index) in attachments" :key="index">
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx,.doc,.docx,.ppt,.pptx"
+                      :ref="(el) => (fileInputs[index] = el)"
+                      class="hidden-input"
+                      @change="handleFileChange($event, index)"
+                    />
+                    <button class="btn-upload" @click="triggerFile(index)" type="button">
+                      Choose File
+                    </button>
+                    <div class="file-display">
+                      <a
+                        v-if="attachment.name"
+                        :href="`${API_BASE}/uploads/${attachment.name}`"
+                        target="_blank"
+                        class="file-name"
+                        :title="attachment.name"
+                        >{{ displayAttachmentName(attachment.name) }}</a
+                      >
+                      <span v-else class="file-placeholder">No file selected</span>
+                    </div>
+                    <button
+                      v-if="attachment.name"
+                      class="btn-clear"
+                      @click="clearFile(index)"
+                      type="button"
+                    >
+                      x
+                    </button>
+                  </div>
+                </div>
+              </template>
 
               <div v-if="isDetailMode && detailData?.Actions?.length" class="history-section">
                 <div class="block-head">Approval History</div>
@@ -1453,11 +1586,33 @@
                   </tbody>
                 </table>
               </div>
+
+              <div v-if="isDetailMode && detailFlowSteps.length" class="flow-section">
+                <div class="flow-inner">
+                  <div class="flow-track" :style="flowTrackStyle(detailFlowSteps)"></div>
+                  <div class="flow-grid">
+                    <div
+                      v-for="step in detailFlowSteps"
+                      :key="step.id || `${step.step_no}-${step.approver_id}`"
+                      class="flow-node-wrap"
+                    >
+                      <div class="flow-node" :class="flowNodeClass(step)">
+                        <span>{{ flowSymbol(step) }}</span>
+                      </div>
+                      <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
+                      <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <!-- /form tab -->
 
             <!-- ── Cost Sheet Tab ───────────────────────────────── -->
-            <div v-show="activeTab === 'costSheet' && !isDar && !isFreeForm" class="cost-sheet-section">
+            <div
+              v-show="activeTab === 'costSheet' && !isDar && !isFreeForm"
+              class="cost-sheet-section"
+            >
               <div class="cs-table-wrap">
                 <div class="cs-company">
                   Guardforce Cash Solutions Security (Thailand) Company Limited
@@ -1593,6 +1748,15 @@ import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import DOMPurify from 'dompurify'
 
+// Which document types can be picked in "Select Document Type", configured via
+// VITE_ENABLED_DOC_TYPES (comma-separated doc-type keys, see .env).
+const enabledDocTypeKeys = new Set(
+  String(import.meta.env.VITE_ENABLED_DOC_TYPES || 'freeform,lar')
+    .split(',')
+    .map((key) => key.trim().toLowerCase())
+    .filter(Boolean)
+)
+
 const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
@@ -1630,7 +1794,8 @@ const manualApprovers = ref([])
 const approverSearchText = ref('')
 const approverDropdownOpen = ref(false)
 
-const userDisplayName = (u) => `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || u.email
+const userDisplayName = (u) =>
+  `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || u.email
 
 const loadAllUsers = async () => {
   if (allUsers.value.length) return
@@ -1646,7 +1811,9 @@ const ccFilteredUsers = computed(() => {
   const q = ccSearchText.value.trim().toLowerCase()
   const available = allUsers.value.filter((u) => !ccList.value.some((c) => c.userId === u.user_id))
   if (!q) return available
-  return available.filter((u) => userDisplayName(u).toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))
+  return available.filter(
+    (u) => userDisplayName(u).toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)
+  )
 })
 
 const addCcUser = (u) => {
@@ -1658,14 +1825,20 @@ const addCcUser = (u) => {
 const removeCcUser = (index) => ccList.value.splice(index, 1)
 
 const onCcBlur = () => {
-  setTimeout(() => { ccDropdownOpen.value = false }, 150)
+  setTimeout(() => {
+    ccDropdownOpen.value = false
+  }, 150)
 }
 
 const approverFilteredUsers = computed(() => {
   const q = approverSearchText.value.trim().toLowerCase()
-  const available = allUsers.value.filter((u) => !manualApprovers.value.some((a) => a.userId === u.user_id))
+  const available = allUsers.value.filter(
+    (u) => !manualApprovers.value.some((a) => a.userId === u.user_id)
+  )
   if (!q) return available
-  return available.filter((u) => userDisplayName(u).toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))
+  return available.filter(
+    (u) => userDisplayName(u).toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)
+  )
 })
 
 const addManualApprover = (u) => {
@@ -1681,7 +1854,9 @@ const addManualApprover = (u) => {
 const removeManualApprover = (index) => manualApprovers.value.splice(index, 1)
 
 const onApproverBlur = () => {
-  setTimeout(() => { approverDropdownOpen.value = false }, 150)
+  setTimeout(() => {
+    approverDropdownOpen.value = false
+  }, 150)
 }
 
 const freeFormDetailsEditor = useEditor({
@@ -1693,6 +1868,14 @@ const freeFormDetailsEditor = useEditor({
 })
 
 const requesterDisplay = computed(() => {
+  if (detailData.value) {
+    const d = detailData.value
+    const name = d.RequesterName || d.RequesterUsername || ''
+    const parts = [name, d.RequesterEmail, d.RequesterDepartment, d.RequesterDivision].filter(
+      Boolean
+    )
+    return [...new Set(parts)].join(' / ')
+  }
   const user = authStore.user
   if (!user) return ''
   const name = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username
@@ -1713,8 +1896,16 @@ const resetFreeFormState = () => {
 const loadFreeFormData = async (approvalId) => {
   try {
     const data = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/free-form-data`)
-    ccList.value = (data.ccList || []).map((c) => ({ userId: c.UserId, name: c.Name, email: c.Email }))
-    manualApprovers.value = (data.approvers || []).map((a) => ({ userId: a.UserId, name: a.Name, email: a.Email }))
+    ccList.value = (data.ccList || []).map((c) => ({
+      userId: c.UserId,
+      name: c.Name,
+      email: c.Email,
+    }))
+    manualApprovers.value = (data.approvers || []).map((a) => ({
+      userId: a.UserId,
+      name: a.Name,
+      email: a.Email,
+    }))
   } catch {
     ccList.value = []
     manualApprovers.value = []
@@ -1765,15 +1956,15 @@ const pickerIconPaths = {
 }
 
 const pickerDescriptions = {
-  advance: 'Advance payment request',
-  pettycash: 'Petty cash reimbursement',
-  noncap: 'Non-capital purchase / PR / PO',
-  car: 'Capital asset appropriation',
+  advance: 'Advanced Requisition Form',
+  pettycash: 'Petty Cash Requistion Form',
+  noncap: 'Request for Expenditure and/or Purchase  Authorization',
+  car: 'Capital and Lease Appropriation Request and Authority',
   dar: 'Disposal of asset request',
-  lar: 'Lease asset request',
+  lar: 'Lease Appropriation Request and Authority',
   compareform: 'Price comparison form',
   freeform: 'General-purpose approval request',
-  default: 'Approval document',
+  default: 'Advanced Settlement Form',
 }
 
 const getDocTypeIcon = (docTypeName) => {
@@ -1786,8 +1977,12 @@ const getDocTypeDescription = (docTypeName) => {
   return pickerDescriptions[key] || pickerDescriptions.default
 }
 
+const isDocTypeEnabled = (docTypeName) => enabledDocTypeKeys.has(resolveTemplateKey(docTypeName))
+
 const selectDocType = (docType) => {
+  if (!isDocTypeEnabled(docType.DocType)) return
   form.value.docType = docType.Id
+  items.value = [createItem()]
   modalStep.value = 'form'
 }
 
@@ -1903,6 +2098,11 @@ const pageNumbers = computed(() => {
 
 const activeDocTypeId = computed(() => Number(form.value.docType) || null)
 
+// LAR/CAR/PAR only (Ids 1/2/3) — see sql/2026-07-27_lar_car_par_workflow_redesign.sql. Not resolved
+// via resolveTemplateKey() since PAR and NONCAP share the 'noncap' key there but PAR alone gets a
+// PO Number, entered by the Admin approver, not the requester — this field is always read-only here.
+const isPoNumberDocType = computed(() => [1, 2, 3].includes(activeDocTypeId.value))
+
 const isNoncap = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
   return resolveTemplateKey(name) === 'noncap'
@@ -1920,6 +2120,21 @@ const isDar = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
   return resolveTemplateKey(name) === 'dar'
 })
+const isCar = computed(() => {
+  const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
+  return resolveTemplateKey(name) === 'car'
+})
+const isLar = computed(() => {
+  const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
+  return resolveTemplateKey(name) === 'lar'
+})
+// CAR/DAR must reference an Approved Compare Form before creation; LAR and
+// NONCAP (which also covers PAR — see resolveTemplateKey, both map to the
+// 'noncap' key) may optionally reference one.
+const isCompareRefRequired = computed(() => isCar.value || isDar.value)
+const isCompareRefApplicable = computed(
+  () => isCompareRefRequired.value || isLar.value || isNoncap.value
+)
 const isCompareForm = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
   return resolveTemplateKey(name) === 'compareform'
@@ -2116,6 +2331,7 @@ const getDefaultForm = () => {
     bankAccountNo: '',
     email: user?.email || '',
     remark: '',
+    poNumber: '',
     noncapSupportJCS: false,
     noncapSupportOther: false,
     noncapSupportOtherText: '',
@@ -2144,6 +2360,7 @@ const getDefaultForm = () => {
     freeFormUrgency: 'normal',
     freeFormSubject: '',
     freeFormTo: 'Chief Executive Officer',
+    compareFormRefNo: '',
   }
 }
 
@@ -2181,7 +2398,7 @@ const createItem = (item = {}) => {
   const price = Number(item.price ?? item.Price ?? 0)
   return {
     desc: item.desc ?? item.ItemDescription ?? '',
-    qty: Number(item.qty ?? item.Qty ?? 1),
+    qty: Number(item.qty ?? item.Qty ?? (isFreeForm.value ? 0 : 1)),
     price,
     priceText: price ? formatPriceInput(price) : '',
     unit: item.unit ?? item.Unit ?? '',
@@ -2475,6 +2692,44 @@ const onAdvSettRefChange = () => {
   form.value.advSettExpenses = ''
 }
 
+// CAR/DAR (required) and LAR/NONCAP/PAR (optional) reference an existing,
+// Approved Compare Form by DocNo. Purchasing/IT create the Compare Form
+// (creation stays IT/Admin-only) and hand the requester its DocNo to type
+// in here — there is no picker, since most requesters can't see other
+// departments' Compare Forms.
+const compareRefStatus = ref('idle') // idle | checking | valid | invalid
+const compareRefInfo = ref(null)
+const compareRefError = ref('')
+
+const verifyCompareFormRef = async () => {
+  const docNo = form.value.compareFormRefNo.trim()
+  if (!docNo) {
+    compareRefStatus.value = 'idle'
+    compareRefInfo.value = null
+    compareRefError.value = ''
+    return
+  }
+  compareRefStatus.value = 'checking'
+  compareRefError.value = ''
+  try {
+    const info = await fetchJson(
+      `${API_BASE}/api/approvals/compare-form-lookup?docNo=${encodeURIComponent(docNo)}`
+    )
+    compareRefInfo.value = info
+    compareRefStatus.value = 'valid'
+  } catch (err) {
+    compareRefInfo.value = null
+    compareRefStatus.value = 'invalid'
+    compareRefError.value = err.message || 'Compare Form not found.'
+  }
+}
+
+const onCompareFormRefInput = () => {
+  compareRefStatus.value = 'idle'
+  compareRefInfo.value = null
+  compareRefError.value = ''
+}
+
 const resetForm = () => {
   form.value = getDefaultForm()
   items.value = [createItem()]
@@ -2482,6 +2737,9 @@ const resetForm = () => {
   resetCompareForm()
   resetFreeFormState()
   freeFormDetailsEditor.value?.setEditable(true)
+  compareRefStatus.value = 'idle'
+  compareRefInfo.value = null
+  compareRefError.value = ''
 }
 
 const mapDataToForm = (data) => {
@@ -2526,6 +2784,7 @@ const mapDataToForm = (data) => {
     bankAccountNo: (data.BankInfo || '').split('\n')[1] || '',
     email: data.NotifyEmail,
     remark: data.Remark,
+    poNumber: data.PONumber,
     noncapSupportJCS: meta.supportJCS || false,
     noncapSupportOther: meta.supportOther || false,
     noncapSupportOtherText: meta.supportOtherText || '',
@@ -2555,6 +2814,7 @@ const mapDataToForm = (data) => {
     freeFormSubject: freeFormMeta.subject || '',
     freeFormTo: freeFormMeta.to || 'Chief Executive Officer',
     freeFormDetails: freeFormMeta.details || '',
+    compareFormRefNo: advMeta.compareFormRefNo || meta.compareFormRefNo || '',
   }
 }
 
@@ -2574,6 +2834,7 @@ const openModal = (presetDocTypeId = null) => {
   lockedDocType.value = null
   if (presetDocTypeId !== null) {
     form.value.docType = getDocTypeId(presetDocTypeId)
+    items.value = [createItem()]
     modalStep.value = 'form'
   } else {
     modalStep.value = 'picker'
@@ -2709,8 +2970,16 @@ const applyTemplateDetail = (template) => {
     form.value.freeFormTo = meta.to || 'Chief Executive Officer'
     form.value.freeFormDetails = meta.details || ''
     freeFormDetailsEditor.value?.commands.setContent(meta.details || '')
-    ccList.value = (meta.ccList || []).map((c) => ({ userId: c.userId, name: c.name, email: c.email || '' }))
-    manualApprovers.value = (meta.approvers || []).map((a) => ({ userId: a.userId, name: a.name, email: a.email || '' }))
+    ccList.value = (meta.ccList || []).map((c) => ({
+      userId: c.userId,
+      name: c.name,
+      email: c.email || '',
+    }))
+    manualApprovers.value = (meta.approvers || []).map((a) => ({
+      userId: a.userId,
+      name: a.name,
+      email: a.email || '',
+    }))
   }
 }
 
@@ -2760,16 +3029,29 @@ const validateForm = () => {
       notifyWarning('Subject required')
       return false
     }
-    if (!form.value.freeFormTo) {
-      notifyWarning('To required')
-      return false
-    }
     if (freeFormDetailsEditor.value?.isEmpty) {
       notifyWarning('Details required')
       return false
     }
     if (!manualApprovers.value.length) {
       notifyWarning('Please select at least one Approver')
+      return false
+    }
+  }
+
+  if (isCompareRefApplicable.value) {
+    const refNo = form.value.compareFormRefNo.trim()
+    if (!refNo) {
+      if (isCompareRefRequired.value) {
+        notifyWarning('Compare Form No. required')
+        return false
+      }
+    } else if (compareRefStatus.value !== 'valid') {
+      notifyWarning(
+        compareRefStatus.value === 'checking'
+          ? 'Please wait, still checking the Compare Form No.'
+          : 'Compare Form No. is invalid. Please enter an approved Compare Form document number.'
+      )
       return false
     }
   }
@@ -2815,25 +3097,29 @@ const validateForm = () => {
       notifyWarning('Price Comparison: Please enter at least one vendor name.')
       return false
     }
-    if (!compareItems.value.some((item) => item.description)) {
-      notifyWarning('Price Comparison: Please enter at least one item description.')
+    const compareRowHasInput = (item) =>
+      Boolean(item.itemCode || item.description || item.quantity || item.currentPrice)
+    if (!compareItems.value.some(compareRowHasInput)) {
+      notifyWarning('Price Comparison: Please enter at least one item.')
       return false
     }
     for (const [index, item] of compareItems.value.entries()) {
-      if (!item.quantity) continue
+      if (!compareRowHasInput(item)) continue
       const rowNo = index + 1
       if (!item.description) {
-        notifyWarning(`Price Comparison row ${rowNo}: Description is required when Qty is filled.`)
+        notifyWarning(`Price Comparison row ${rowNo}: Description is required.`)
         return false
       }
       if (!item.unit) {
-        notifyWarning(`Price Comparison row ${rowNo}: Unit is required when Qty is filled.`)
+        notifyWarning(`Price Comparison row ${rowNo}: Unit is required.`)
+        return false
+      }
+      if (!item.quantity || Number(item.quantity) <= 0) {
+        notifyWarning(`Price Comparison row ${rowNo}: Qty must be greater than 0.`)
         return false
       }
       if (!item.currentPrice || Number(item.currentPrice) <= 0) {
-        notifyWarning(
-          `Price Comparison row ${rowNo}: Current Price is required when Qty is filled.`
-        )
+        notifyWarning(`Price Comparison row ${rowNo}: Current Price is required.`)
         return false
       }
       const filledVendorPrices = item.prices.filter((p) => Number(p.price) > 0).length
@@ -2843,24 +3129,7 @@ const validateForm = () => {
       }
     }
   } else if (isFreeForm.value) {
-    for (const item of items.value) {
-      if (!item.desc) {
-        notifyWarning('Please enter an item description.')
-        return false
-      }
-      if (!item.qty || item.qty <= 0) {
-        notifyWarning('Qty must be greater than 0.')
-        return false
-      }
-      if (!item.price || item.price <= 0) {
-        notifyWarning('Price must be greater than 0.')
-        return false
-      }
-      if (!item.unit) {
-        notifyWarning('Unit required')
-        return false
-      }
-    }
+    // Items are optional for Free Form.
   } else {
     for (const item of items.value) {
       if (!item.desc) {
@@ -2884,9 +3153,20 @@ const validateForm = () => {
       notifyWarning('Cost Sheet: Please select at least one Service Type.')
       return false
     }
+    const costSheetFormTotal = isAdvanceSettlement.value
+      ? Number(form.value.advSettExpenses || 0)
+      : vatSummary.value.totalAmount
+    if (Math.abs(costSheetTotal.value - costSheetFormTotal) > 0.01) {
+      notifyWarning(
+        `Cost Sheet total (${formatNumber(
+          costSheetTotal.value
+        )}) must match the Form total (${formatNumber(costSheetFormTotal)}).`
+      )
+      return false
+    }
   }
 
-  if (!isAdvance.value) {
+  if (!isAdvance.value && !isFreeForm.value) {
     const hasAttachment = attachments.value.some((a) => a.name || a.file)
     if (!hasAttachment) {
       notifyWarning('Please attach at least one file.')
@@ -2937,6 +3217,7 @@ const editDoc = async (row) => {
       freeFormDetailsEditor.value?.commands.setContent(form.value.freeFormDetails || '')
       loadFreeFormData(row.Id)
     }
+    if (form.value.compareFormRefNo) verifyCompareFormRef()
   } catch (err) {
     console.error(err)
     if (handleAuthError(err)) return
@@ -2985,7 +3266,7 @@ const submitForm = async (action) => {
         formData.append(
           'ProjectTitle',
           isCompareForm.value
-            ? (compareItems.value.find((item) => item.description)?.description || '')
+            ? compareItems.value.find((item) => item.description)?.description || ''
             : isFreeForm.value
             ? form.value.freeFormSubject
             : form.value.projectTitle
@@ -3011,6 +3292,15 @@ const submitForm = async (action) => {
               docSpecSheet: form.value.noncapDocSpecSheet,
               docOther: form.value.noncapDocOther,
               docOtherText: form.value.noncapDocOtherText || '',
+              compareFormRefNo: form.value.compareFormRefNo || '',
+            })
+          )
+        }
+        if (isCar.value || isLar.value) {
+          formData.append(
+            'AdvanceMeta',
+            JSON.stringify({
+              compareFormRefNo: form.value.compareFormRefNo || '',
             })
           )
         }
@@ -3036,6 +3326,7 @@ const submitForm = async (action) => {
               darEstimatedLife: form.value.darEstimatedLife || '',
               darCapital: Number(form.value.darCapital) || 0,
               darLease: Number(form.value.darLease) || 0,
+              compareFormRefNo: form.value.compareFormRefNo || '',
             })
           )
         }
@@ -3631,6 +3922,16 @@ onMounted(async () => {
   box-shadow: 0 4px 16px rgba(26, 143, 69, 0.12);
   transform: translateY(-2px);
 }
+.picker-card-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(0.6);
+}
+.picker-card-disabled:hover {
+  border-color: #e0e8e3;
+  box-shadow: none;
+  transform: none;
+}
 .picker-icon {
   display: flex;
   align-items: center;
@@ -3821,6 +4122,14 @@ onMounted(async () => {
 .freeform-approver-section .form-row:last-child {
   margin-bottom: 0;
 }
+.freeform-header-section .form-row > label,
+.freeform-approver-section .form-row > label {
+  flex-shrink: 0;
+}
+.freeform-header-section .form-row > input,
+.freeform-header-section .freeform-search-block {
+  max-width: 760px;
+}
 .freeform-section-title {
   margin: 0 0 16px;
   font-size: 14px;
@@ -3950,9 +4259,15 @@ onMounted(async () => {
   min-height: 32px;
   box-sizing: border-box;
 }
+.freeform-picked-num {
+  color: #1f5130;
+  font-weight: 700;
+  flex-shrink: 0;
+}
 .freeform-picked-info {
   color: #1f5130;
   font-weight: 600;
+  flex: 1;
 }
 .freeform-auto-field {
   background: #f0f2f1;
@@ -4064,6 +4379,26 @@ onMounted(async () => {
   font-weight: 600;
   font-size: 13px;
   padding: 4px 0;
+}
+.compare-ref-row {
+  align-items: flex-start;
+}
+.compare-ref-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.compare-ref-hint {
+  font-size: 12px;
+  color: #5d6f64;
+}
+.compare-ref-hint.valid {
+  color: #1a8f45;
+  font-weight: 600;
+}
+.compare-ref-hint.invalid {
+  color: #dc2626;
 }
 .settl-table th {
   font-size: 11px !important;
@@ -4741,6 +5076,18 @@ onMounted(async () => {
 }
 .compare-table {
   margin-top: 10px;
+}
+.qty-input {
+  min-width: 40px;
+}
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 .compare-vendor-head {
   position: relative;

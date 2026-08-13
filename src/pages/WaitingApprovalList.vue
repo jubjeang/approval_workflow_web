@@ -230,6 +230,10 @@
                 <label>Remark</label>
                 <input :value="detail.Remark || '-'" readonly />
               </div>
+              <div v-if="isPoNumberDocType" class="form-row spacing-top">
+                <label>PO Number</label>
+                <input :value="detail.PONumber || '-'" readonly />
+              </div>
             </template>
 
             <template v-if="isFreeForm">
@@ -240,10 +244,6 @@
               <div class="form-row">
                 <label>Subject</label>
                 <input :value="detail.ProjectTitle || detailFreeFormMeta.subject || '-'" readonly />
-              </div>
-              <div class="form-row">
-                <label>To</label>
-                <input :value="detailFreeFormMeta.to || '-'" readonly />
               </div>
               <div class="form-row">
                 <label>CC.</label>
@@ -486,15 +486,6 @@
             </table>
           </div>
 
-          <div class="remark-section">
-            <label for="approval-remark">Remark</label>
-            <textarea
-              id="approval-remark"
-              v-model="remark"
-              placeholder="Enter a remark when rejecting or returning"
-            ></textarea>
-          </div>
-
           <div class="attach-section" v-if="attachmentRows.length">
             <div class="attach-label">Attach File</div>
             <div class="attach-card" v-for="file in attachmentRows" :key="file.name">
@@ -503,25 +494,6 @@
                   file.displayName
                 }}</a>
               </div>
-            </div>
-          </div>
-
-          <div class="flow-section" v-if="flowSteps.length">
-            <div class="flow-inner">
-              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
-              <div class="flow-grid">
-              <div
-                v-for="step in flowSteps"
-                :key="step.id || `${step.step_no}-${step.approver_id}`"
-                class="flow-node-wrap"
-              >
-                <div class="flow-node" :class="flowNodeClass(step)">
-                  <span>{{ flowSymbol(step) }}</span>
-                </div>
-                <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
-                <div class="flow-subtext">{{ flowApprover(step) }}</div>
-              </div>
-            </div>
             </div>
           </div>
 
@@ -545,6 +517,25 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="flow-section" v-if="flowSteps.length">
+            <div class="flow-inner">
+              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
+              <div class="flow-grid">
+              <div
+                v-for="step in flowSteps"
+                :key="step.id || `${step.step_no}-${step.approver_id}`"
+                class="flow-node-wrap"
+              >
+                <div class="flow-node" :class="flowNodeClass(step)">
+                  <span>{{ flowSymbol(step) }}</span>
+                </div>
+                <div class="flow-text">{{ flowStepLabel(step.step_name) }}</div>
+                <div class="flow-subtext">{{ flowApprover(step) }}</div>
+              </div>
+            </div>
+            </div>
           </div>
         </div>
 
@@ -570,7 +561,8 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import { fetchJson } from '@/services/api'
-import { notifyError, notifySuccess, notifyWarning, runConfirmedAction } from '@/services/notify'
+import { closeLoadingNotification, notifyError, notifySuccess, showLoadingNotification } from '@/services/notify'
+import { promptApprovalRemark } from '@/services/approvalActionDialog'
 import {
   normalizeApprovalStatus,
   normalizeOptionalApprovalStatus,
@@ -606,7 +598,6 @@ const detail = ref(null)
 const detailLoading = ref(false)
 const detailError = ref('')
 const actionLoading = ref(false)
-const remark = ref('')
 
 const sortBy = (key) => {
   if (sortKey.value === key) {
@@ -719,6 +710,15 @@ const pageNumbers = computed(() => {
 const activeDocTypeId = computed(() => {
   if (!detail.value) return null
   return resolveDocTypeId(detail.value)
+})
+
+// LAR/CAR/PAR's final workflow step (approver_role='Purchasing_Manager', shown as "Admin Approval")
+// requires a PO Number to approve — see sql/2026-07-27_lar_car_par_workflow_redesign.sql.
+const PO_NUMBER_DOC_TYPE_IDS = [1, 2, 3]
+const isPoNumberDocType = computed(() => PO_NUMBER_DOC_TYPE_IDS.includes(Number(activeDocTypeId.value)))
+const requirePoNumber = computed(() => {
+  const pendingStep = (detail.value?.Steps || []).find((step) => step.status === 'PENDING')
+  return Boolean(pendingStep) && pendingStep.approver_role === 'Purchasing_Manager' && isPoNumberDocType.value
 })
 
 const resolveDocTypeId = (record) => {
@@ -885,7 +885,6 @@ const loadDetail = async (id) => {
 const openApproval = async (row) => {
   selectedRow.value = row
   showModal.value = true
-  remark.value = ''
   await loadDetail(row.Id)
 }
 
@@ -894,50 +893,36 @@ const closeModal = () => {
   selectedRow.value = null
   detail.value = null
   detailError.value = ''
-  remark.value = ''
 }
 
 const submitAction = async (action) => {
   if (!detail.value || actionLoading.value) return
-  if ((action === 'REJECT' || action === 'RETURN') && !remark.value.trim()) {
-    notifyWarning('Please enter a remark before proceeding.')
-    return
-  }
+
+  const prompt = await promptApprovalRemark(action, { requirePoNumber: requirePoNumber.value })
+  if (!prompt.confirmed) return
 
   actionLoading.value = true
+  showLoadingNotification(
+    action === 'APPROVE'
+      ? 'Approving document...'
+      : action === 'REJECT'
+        ? 'Rejecting document...'
+        : 'Returning document...'
+  )
   try {
-    const confirmed = await runConfirmedAction(
-      {
-        confirmMessage:
-          action === 'APPROVE'
-            ? 'Approve this document?'
-            : action === 'REJECT'
-              ? 'Reject this document?'
-              : 'Return this document to the requester?',
-        confirmOptions: {
-          confirmLabel: action === 'APPROVE' ? 'Approve' : action === 'REJECT' ? 'Reject' : 'Return',
-        },
-        loadingMessage:
-          action === 'APPROVE'
-            ? 'Approving document...'
-            : action === 'REJECT'
-              ? 'Rejecting document...'
-              : 'Returning document...',
+    await fetchJson(`${API_BASE}/api/approvals/${detail.value.Id}/action`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-      () =>
-        fetchJson(`${API_BASE}/api/approvals/${detail.value.Id}/action`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            action,
-            remark: remark.value,
-            stepId: selectedRow.value?.StepId || null,
-          }),
-        })
-    )
-    if (!confirmed.confirmed) return
+      body: JSON.stringify({
+        action,
+        remark: prompt.remark,
+        poNumber: prompt.poNumber,
+        stepId: selectedRow.value?.StepId || null,
+      }),
+    })
+    closeLoadingNotification()
 
     const successMessage =
       action === 'RETURN'
@@ -949,6 +934,7 @@ const submitAction = async (action) => {
     closeModal()
     await loadData()
   } catch (err) {
+    closeLoadingNotification()
     console.error('Approval action failed:', err)
     if (!handleAuthError(err)) {
       notifyError(err.message || 'Action failed.')
@@ -1441,8 +1427,7 @@ onMounted(async () => {
   margin: 0 0 8px;
 }
 
-.textarea-block textarea,
-.remark-section textarea {
+.textarea-block textarea {
   width: 100%;
   min-height: 84px;
   padding: 8px 10px;
@@ -1460,8 +1445,7 @@ onMounted(async () => {
 .item-section,
 .history-section,
 .attach-section,
-.flow-section,
-.remark-section {
+.flow-section {
   margin-top: 22px;
 }
 
@@ -1614,8 +1598,7 @@ onMounted(async () => {
 }
 
 .attach-label,
-.block-head,
-.remark-section label {
+.block-head {
   font-weight: 600;
   font-size: 14px;
   margin-bottom: 12px;

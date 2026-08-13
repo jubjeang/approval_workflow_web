@@ -80,6 +80,10 @@
                 <label>Remark</label>
                 <input :value="detail.Remark || '-'" readonly />
               </div>
+              <div v-if="isPoNumberDocType" class="form-row spacing-top">
+                <label>PO Number</label>
+                <input :value="detail.PONumber || '-'" readonly />
+              </div>
             </template>
 
             <template v-if="isFreeForm">
@@ -90,10 +94,6 @@
               <div class="form-row">
                 <label>Subject</label>
                 <input :value="detail.ProjectTitle || detailFreeFormMeta.subject || '-'" readonly />
-              </div>
-              <div class="form-row">
-                <label>To</label>
-                <input :value="detailFreeFormMeta.to || '-'" readonly />
               </div>
               <div class="form-row">
                 <label>CC.</label>
@@ -352,28 +352,6 @@
             </div>
           </div>
 
-          <div v-if="flowSteps.length" class="flow-section">
-            <div class="block-head">Approval Steps</div>
-            <div class="flow-panel">
-              <div class="flow-inner">
-                <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
-                <div class="flow-grid">
-                  <div
-                    v-for="step in flowSteps"
-                    :key="step.id || `${step.step_no}-${step.approver_id}`"
-                    class="flow-node-wrap"
-                  >
-                    <div class="flow-node" :class="flowNodeClass(step)">
-                      <span>{{ workflowSymbol(step) }}</span>
-                    </div>
-                    <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                    <div class="flow-subtext">{{ flowApprover(step) }}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div v-if="detail.Actions?.length" class="history-section">
             <div class="block-head">Approval History</div>
             <table class="item-table">
@@ -396,15 +374,28 @@
             </table>
           </div>
 
-          <div class="remark-section">
-            <label for="remark">Remark</label>
-            <textarea
-              id="remark"
-              v-model="remark"
-              placeholder="Enter a remark when rejecting or returning"
-              :disabled="!canAct || submitting"
-            ></textarea>
+          <div v-if="flowSteps.length" class="flow-section">
+            <div class="block-head">Approval Steps</div>
+            <div class="flow-panel">
+              <div class="flow-inner">
+                <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
+                <div class="flow-grid">
+                  <div
+                    v-for="step in flowSteps"
+                    :key="step.id || `${step.step_no}-${step.approver_id}`"
+                    class="flow-node-wrap"
+                  >
+                    <div class="flow-node" :class="flowNodeClass(step)">
+                      <span>{{ workflowSymbol(step) }}</span>
+                    </div>
+                    <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
+                    <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
         </div>
 
         <div v-if="detail" class="modal-footer">
@@ -423,7 +414,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import { fetchJson } from '@/services/api'
-import { notifyError, notifySuccess, notifyWarning, runConfirmedAction } from '@/services/notify'
+import { closeLoadingNotification, notifyError, notifySuccess, showLoadingNotification } from '@/services/notify'
+import { promptApprovalRemark } from '@/services/approvalActionDialog'
 import { useAuthStore } from '@/stores/auth'
 import { groupWorkflowSteps, normalizeApprovalStatus, normalizeWorkflowStepName, workflowStatusSymbol } from '@/utils/workflowText'
 import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
@@ -441,19 +433,33 @@ const loading = ref(false)
 const submitting = ref(false)
 const errorMessage = ref('')
 const detail = ref(null)
-const remark = ref('')
 const docTypes = ref([])
 
 const isPublic = computed(() => Boolean(route.params.token))
 const layoutComponent = computed(() => (isPublic.value ? 'div' : MainLayout))
 const canAct = computed(() => {
   if (isPublic.value) return Boolean(detail.value?.PublicContext)
-  return authStore.can('approval:approve')
+  if (authStore.can('approval:approve')) return true
+  // Ad-hoc Free Form approvers have no Approver role, but are still the
+  // directly assigned approver for the current pending step — let them act.
+  const userId = Number(authStore.user?.user_id)
+  return (detail.value?.Steps || []).some(
+    (step) => step.status === 'PENDING' && Number(step.approver_id) === userId
+  )
 })
 
 const activeDocTypeId = computed(() => {
   if (!detail.value) return null
   return resolveDocTypeId(detail.value)
+})
+
+// LAR/CAR/PAR's final workflow step (approver_role='Purchasing_Manager', shown as "Admin Approval")
+// requires a PO Number to approve — see sql/2026-07-27_lar_car_par_workflow_redesign.sql.
+const PO_NUMBER_DOC_TYPE_IDS = [1, 2, 3]
+const isPoNumberDocType = computed(() => PO_NUMBER_DOC_TYPE_IDS.includes(Number(activeDocTypeId.value)))
+const requirePoNumber = computed(() => {
+  const pendingStep = (detail.value?.Steps || []).find((step) => step.status === 'PENDING')
+  return Boolean(pendingStep) && pendingStep.approver_role === 'Purchasing_Manager' && isPoNumberDocType.value
 })
 
 const resolveDocTypeId = (record) => {
@@ -640,48 +646,35 @@ const loadDetail = async () => {
 
 const submitAction = async (action) => {
   if (!canAct.value) return
-  if ((action === 'REJECT' || action === 'RETURN') && !remark.value.trim()) {
-    notifyWarning('Please enter a remark before proceeding.')
-    return
-  }
+
+  const prompt = await promptApprovalRemark(action, { requirePoNumber: requirePoNumber.value })
+  if (!prompt.confirmed) return
 
   submitting.value = true
+  showLoadingNotification(
+    action === 'APPROVE'
+      ? 'Approving document...'
+      : action === 'REJECT'
+        ? 'Rejecting document...'
+        : 'Returning document...'
+  )
   try {
     const url = isPublic.value
       ? `${API_BASE}/public/approvals/${route.params.token}/action`
       : `${API_BASE}/api/approvals/${route.params.id}/action`
 
-    const confirmed = await runConfirmedAction(
-      {
-        confirmMessage:
-          action === 'APPROVE'
-            ? 'Approve this document?'
-            : action === 'REJECT'
-              ? 'Reject this document?'
-              : 'Return this document to the requester?',
-        confirmOptions: {
-          confirmLabel: action === 'APPROVE' ? 'Approve' : action === 'REJECT' ? 'Reject' : 'Return',
-        },
-        loadingMessage:
-          action === 'APPROVE'
-            ? 'Approving document...'
-            : action === 'REJECT'
-              ? 'Rejecting document...'
-              : 'Returning document...',
+    await fetchJson(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-      () =>
-        fetchJson(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            action,
-            remark: remark.value,
-          }),
-        })
-    )
-    if (!confirmed.confirmed) return
+      body: JSON.stringify({
+        action,
+        remark: prompt.remark,
+        poNumber: prompt.poNumber,
+      }),
+    })
+    closeLoadingNotification()
 
     const successMessage =
       action === 'RETURN'
@@ -690,7 +683,6 @@ const submitAction = async (action) => {
           ? 'Rejected successfully'
           : 'Approved successfully'
     notifySuccess(successMessage)
-    remark.value = ''
 
     if (isPublic.value) {
       errorMessage.value = 'This link has already been used or the document has already been approved.'
@@ -699,6 +691,7 @@ const submitAction = async (action) => {
       await loadDetail()
     }
   } catch (err) {
+    closeLoadingNotification()
     console.error('Approval action failed:', err)
     if (!handleAuthError(err)) {
       notifyError(err.message || 'Action failed.')
@@ -904,7 +897,6 @@ onMounted(async () => {
 }
 
 .textarea-block label,
-.remark-section label,
 .attach-label,
 .block-head {
   display: block;
@@ -914,8 +906,7 @@ onMounted(async () => {
   color: #214332;
 }
 
-.textarea-block textarea,
-.remark-section textarea {
+.textarea-block textarea {
   width: 100%;
   min-height: 84px;
   padding: 10px 12px;
@@ -933,8 +924,7 @@ onMounted(async () => {
 .item-section,
 .history-section,
 .attach-section,
-.flow-section,
-.remark-section {
+.flow-section {
   margin-top: 22px;
 }
 
@@ -1117,11 +1107,6 @@ onMounted(async () => {
 .flow-subtext {
   color: #5f7067;
   font-size: 12px;
-}
-
-.remark-section textarea:disabled {
-  background: #f3f6f4;
-  cursor: not-allowed;
 }
 
 .modal-footer {
