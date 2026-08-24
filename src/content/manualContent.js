@@ -22,6 +22,10 @@ const shots = {
   userManual: `${base}/19-user-manual.png`,
   publicAcknowledge: `${base}/20-public-acknowledge.png`,
   attachmentsSecurity: `${base}/21-attachments-security.png`,
+  userOrganizationSignature: `${base}/22-user-organization-signature.png`,
+  adUserSync: `${base}/23-ad-user-sync.png`,
+  templateDocumentTypePicker: `${base}/24-template-document-type-picker.png`,
+  templateFreeForm: `${base}/25-template-free-form.png`,
 }
 
 export const manualDownloads = {
@@ -51,7 +55,7 @@ const englishManual = {
       intro:
         'The left menu is permission-based. Users only see the pages that match their assigned role or permission.',
       bullets: [
-        'Requester role: sees Approval Requests, Approval History, User Manual, and Template.',
+        'Requester role: sees My List, Approval History, User Manual, and Template.',
         'Approver role or approval:approve permission: sees Pending Approvals, Approval History, User Manual, and Template.',
         'Admin role or user:manage permission: sees User Management, Approver2 Config, and Application Logs, and can manage users, roles, active status, department Approver2 settings, and operational log review.',
         'A user can hold more than one role. For example, a user with both Requester and Approver roles can create requests and also approve assigned workflow steps.',
@@ -90,7 +94,7 @@ const englishManual = {
       steps: [
         'Review summary cards for Approved, In Progress, Total, and Reject / Return.',
         'Use Latest Department Documents to see recently created or updated requests in the same department.',
-        'Click Open List in Latest Department Documents to go to Approval Requests.',
+        'Click Open List in Latest Department Documents to go to My List.',
         'Use Recent Activity to check the latest approval actions related to the account.',
         'If the account does not have approval permission, the pending approvals panel displays an informational message.',
       ],
@@ -111,9 +115,9 @@ const englishManual = {
       caption: 'Figure 3. Approver dashboard',
     },
     {
-      title: '7. Approval Requests',
+      title: '7. My List',
       intro:
-        'Approval Requests is the requester work area for creating, searching, filtering, opening, editing, and deleting request documents.',
+        'My List is the requester work area for creating, searching, filtering, opening, editing, and deleting request documents.',
       steps: [
         'Use Search to find a request by document number, title, document type, or related text.',
         'Use Status to filter Draft, In Progress, Approved, Returned, or Rejected records.',
@@ -122,12 +126,12 @@ const englishManual = {
         'Status wording is normalized in English so raw database values or mixed-language statuses are not shown to users.',
       ],
       image: shots.approvalRequests,
-      caption: 'Figure 4. Approval Requests page',
+      caption: 'Figure 4. My List page',
     },
     {
       title: '8. Creating a New Document',
       intro:
-        'Requesters create documents from the Approval Requests page. The form captures document header information, request items, financial calculation, attachments, and optional template data.',
+        'Requesters create documents from the My List page. The form captures document header information, request items, financial calculation, attachments, and optional template data.',
       steps: [
         'Click Create Document.',
         'Select Document Type. The selected type controls document number generation and approval routing.',
@@ -146,7 +150,7 @@ const englishManual = {
       intro:
         'Returned documents go back to the requester for correction. The requester can edit the document and submit it again.',
       steps: [
-        'Locate the returned document in Approval Requests.',
+        'Locate the returned document in My List.',
         'Click Edit to reopen the form.',
         'Review the approver remark to understand what needs to be corrected.',
         'Update document details, item lines, and attachments as required.',
@@ -362,7 +366,7 @@ const thaiManual = {
       intro:
         'เมนูด้านซ้ายของระบบแสดงตาม role และ permission ของผู้ใช้ ผู้ใช้จะเห็นเฉพาะหน้าที่ตนมีสิทธิ์ใช้งาน',
       bullets: [
-        'ผู้ขอ Requester เห็นเมนู Approval Requests, Approval History, User Manual และ Template',
+        'ผู้ขอ Requester เห็นเมนู My List, Approval History, User Manual และ Template',
         'ผู้อนุมัติ Approver หรือผู้ที่มี permission approval:approve: เห็นเมนู Pending Approvals, Approval History, User Manual และ Template',
         'ผู้ดูแลระบบ Admin หรือผู้ที่มี permission user:manage: เห็นเมนู User Management และ Approver2 Config สามารถจัดการผู้ใช้/บทบาท/สถานะ active และการตั้งค่า Approver2 รายแผนกได้',
         'ผู้ใช้หนึ่งคนสามารถมีหลายบทบาทได้ เช่น เป็นทั้ง Requester และ Approver',
@@ -400,7 +404,7 @@ const thaiManual = {
       steps: [
         'ดูการ์ดสรุป Approved, In Progress, Total และ Reject / Return',
         'ดู Latest Department Documents เพื่อเห็นเอกสารล่าสุดในแผนก',
-        'กด Open List ใน Latest Department Documents เพื่อไปหน้า Approval Requests',
+        'กด Open List ใน Latest Department Documents เพื่อไปหน้า My List',
         'ดู Recent Activity เพื่อตรวจสอบกิจกรรมล่าสุดที่เกี่ยวข้องกับบัญชีนี้',
         'ถ้าบัญชีไม่มีสิทธิ์อนุมัติ ระบบจะแสดงข้อความแจ้งในส่วน Your Pending Approvals',
       ],
@@ -421,9 +425,9 @@ const thaiManual = {
       caption: 'รูปที่ 3. Dashboard สำหรับผู้อนุมัติ',
     },
     {
-      title: '7. หน้า Approval Requests',
+      title: '7. หน้า My List',
       intro:
-        'Approval Requests เป็นพื้นที่ทำงานของผู้ขอสำหรับสร้าง ค้นหา กรอง เปิดดู แก้ไข และลบเอกสารคำขอ',
+        'My List เป็นพื้นที่ทำงานของผู้ขอสำหรับสร้าง ค้นหา กรอง เปิดดู แก้ไข และลบเอกสารคำขอ',
       steps: [
         'ใช้ Search เพื่อค้นหาจากเลขเอกสาร ชื่อเรื่อง ประเภทเอกสาร หรือข้อความที่เกี่ยวข้อง',
         'ใช้ Status เพื่อกรอง Draft, In Progress, Approved, Returned หรือ Rejected',
@@ -432,12 +436,12 @@ const thaiManual = {
         'ระบบปรับคำสถานะให้เป็นมาตรฐานภาษาอังกฤษ ไม่แสดงค่า raw หรือสถานะปนภาษา',
       ],
       image: shots.approvalRequests,
-      caption: 'รูปที่ 4. หน้า Approval Requests',
+      caption: 'รูปที่ 4. หน้า My List',
     },
     {
       title: '8. การสร้างเอกสารใหม่',
       intro:
-        'ผู้ขอสร้างเอกสารจากหน้า Approval Requests โดยกรอกข้อมูลส่วนหัว รายการ ยอดเงิน ไฟล์แนบ และอาจใช้ข้อมูลจาก Template ได้',
+        'ผู้ขอสร้างเอกสารจากหน้า My List โดยกรอกข้อมูลส่วนหัว รายการ ยอดเงิน ไฟล์แนบ และอาจใช้ข้อมูลจาก Template ได้',
       steps: [
         'กด Create Document',
         'เลือก Document Type ซึ่งมีผลต่อเลขเอกสารและ workflow',
@@ -456,7 +460,7 @@ const thaiManual = {
       intro:
         'เอกสาร Returned จะกลับมาที่ผู้ขอเพื่อแก้ไข ผู้ขอสามารถปรับข้อมูลและส่งเข้ากระบวนการอีกครั้ง',
       steps: [
-        'ค้นหาเอกสารที่มีสถานะ Returned ในหน้า Approval Requests',
+        'ค้นหาเอกสารที่มีสถานะ Returned ในหน้า My List',
         'กด Edit เพื่อเปิดฟอร์ม',
         'อ่าน remark จากผู้อนุมัติเพื่อเข้าใจสิ่งที่ต้องแก้ไข',
         'แก้ไขข้อมูล รายการ และไฟล์แนบตามที่ต้องการ',
@@ -656,16 +660,18 @@ englishManual.sections.push(
     intro:
       'After clicking Create Document, select the document type that matches the business purpose. Each type can display different fields, calculations, validation rules, workflow routing, and downloadable report layout.',
     bullets: [
-      'Advance: records an advance payment request, including the required date and advance-specific information.',
-      'Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return.',
-      'Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation.',
-      'CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable.',
-      'DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information.',
-      'LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.',
-      'NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation.',
-      'Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments.',
+      'Only Free Form and LAR are currently enabled for selection. The other document type cards below are shown for reference but appear greyed out and cannot be clicked; contact an administrator if a disabled type must be re-enabled.',
       'Free Form: records urgency, subject, recipients, CC users, and rich-text details for requests that do not use a fixed financial form.',
-      'The available cards come from active document types configured by the backend. If a type is missing, contact an administrator before selecting a different type.',
+      'LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.',
+      'Advance: records an advance payment request, including the required date and advance-specific information. (Currently disabled in the picker.)',
+      'Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return. (Currently disabled in the picker.)',
+      'Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation. (Currently disabled in the picker.)',
+      'Petty Cash Settlement: records the fixed list of expense categories with A/C codes; each row\'s amount before VAT, VAT 7%, and withholding tax (3%/5%) are entered manually, and the net paid amount is calculated automatically. Has no Account Number field.',
+      'CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable. (Currently disabled in the picker.)',
+      'DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information. (Currently disabled in the picker.)',
+      'NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation. (Currently disabled in the picker.)',
+      'Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments. (Currently disabled in the picker.)',
+      'Which document types are enabled is a system configuration setting and can change; the on-screen picker always reflects the current setting.',
     ],
     image: shots.documentTypePicker,
     caption: 'Figure 15. Current document type selection page',
@@ -675,7 +681,7 @@ englishManual.sections.push(
     intro:
       'The system can produce a report from saved document data. Supported financial document types use the matching company Excel form, while Free Form uses its dedicated printable report view.',
     steps: [
-      'Open a saved document from Approval Requests, Pending Approvals, or Approval History.',
+      'Open a saved document from My List, Pending Approvals, or Approval History.',
       'Use the Report or Excel action available for that document.',
       'Review the generated document number, requester information, header fields, item lines, amounts, and approval information.',
       'Save the generated file using the browser download prompt and open it in Microsoft Excel to verify page layout before printing or forwarding it.',
@@ -756,16 +762,18 @@ thaiManual.sections.push(
     intro:
       'หลังจากกด Create Document ให้เลือกประเภทเอกสารให้ตรงกับวัตถุประสงค์ทางธุรกิจ เนื่องจากแต่ละประเภทอาจมีช่องข้อมูล การคำนวณ การตรวจสอบ เส้นทางอนุมัติ และรูปแบบรายงานที่แตกต่างกัน',
     bullets: [
-      'Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง',
-      'Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน',
-      'Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม',
-      'CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง',
-      'DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ',
-      'LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR',
-      'NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง',
-      'Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ',
+      'ปัจจุบันเปิดให้เลือกได้เฉพาะ Free Form และ LAR เท่านั้น ส่วนประเภทเอกสารอื่นด้านล่างจะแสดงไว้เพื่อดูข้อมูลแต่การ์ดจะถูกทำให้จางลงและกดเลือกไม่ได้ หากต้องการเปิดใช้งานประเภทที่ถูกปิดไว้ ให้ติดต่อผู้ดูแลระบบ',
       'Free Form: บันทึกความเร่งด่วน เรื่อง ผู้รับ ผู้รับสำเนา และรายละเอียดแบบ Rich Text สำหรับคำขอที่ไม่ใช้แบบฟอร์มการเงินตายตัว',
-      'รายการประเภทเอกสารมาจากประเภทที่เปิดใช้งานในระบบ หากไม่พบประเภทที่ต้องการให้ติดต่อผู้ดูแลระบบ ไม่ควรเลือกประเภทอื่นทดแทน',
+      'LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR',
+      'Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'Petty Cash Settlement: บันทึกรายการค่าใช้จ่ายตามหมวดหมู่ที่กำหนดไว้ล่วงหน้าพร้อมรหัสบัญชี (A/C Code) โดยกรอกยอดก่อน VAT, VAT 7% และภาษีหัก ณ ที่จ่าย (3%/5%) เองในแต่ละแถว ระบบจะคำนวณยอดจ่ายสุทธิให้อัตโนมัติ และไม่มีช่องเลขที่บัญชี',
+      'CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'ประเภทเอกสารที่เปิดใช้งานเป็นค่าที่ตั้งค่าได้ในระบบและอาจเปลี่ยนแปลงได้ หน้าเลือกประเภทเอกสารจะแสดงตามค่าที่ตั้งไว้ล่าสุดเสมอ',
     ],
     image: shots.documentTypePicker,
     caption: 'รูปที่ 15 หน้าเลือกประเภทเอกสารปัจจุบัน',
@@ -775,7 +783,7 @@ thaiManual.sections.push(
     intro:
       'ระบบสามารถสร้างรายงานจากข้อมูลเอกสารที่บันทึกแล้ว โดยเอกสารการเงินที่รองรับจะใช้แบบฟอร์ม Excel ของบริษัท ส่วน Free Form จะใช้หน้ารายงานสำหรับพิมพ์โดยเฉพาะ',
     steps: [
-      'เปิดเอกสารที่บันทึกแล้วจาก Approval Requests, Pending Approvals หรือ Approval History',
+      'เปิดเอกสารที่บันทึกแล้วจาก My List, Pending Approvals หรือ Approval History',
       'เลือกคำสั่ง Report หรือ Excel ที่มีในเอกสารนั้น',
       'ตรวจสอบเลขที่เอกสาร ข้อมูลผู้ขอ ข้อมูลส่วนหัว รายการ ยอดเงิน และข้อมูลการอนุมัติในรายงานที่สร้าง',
       'บันทึกไฟล์จากหน้าต่างดาวน์โหลดของเบราว์เซอร์ และเปิดด้วย Microsoft Excel เพื่อตรวจรูปแบบหน้ากระดาษก่อนพิมพ์หรือส่งต่อ',
@@ -849,6 +857,104 @@ thaiManual.sections.push({
   image: shots.userManual,
   caption: 'รูปที่ 19 หน้า User Manual ภายในระบบ',
 })
+
+englishManual.sections.push(
+  {
+    title: '27. User Organization Data, AD Sync, and eSignatures',
+    intro: 'User Management now combines application access, organization mapping, and report-signature maintenance. These functions require Admin or user:manage permission.',
+    steps: [
+      'Click Sync from AD to preview directory users who are not yet registered. Search, sort, select the required accounts, and click Import Selected.',
+      'After import, edit each account and verify Active status and application roles.',
+      'For an existing user, click Edit and set Department, Branch, Position, and Division under Organization Info. These values affect scope, routing, and workflow identification.',
+      'Upload a PNG or JPEG eSignature in the same window. Use Replace to update it or Remove to delete it.',
+      'After the user approves, the stored signature can appear in supported report signature cells. A missing signature leaves the cell blank and does not block approval.',
+    ],
+    image: shots.userOrganizationSignature,
+    caption: 'Figure 22. Organization Info and eSignature controls in User Management',
+  },
+  {
+    title: '28. Importing Users from Active Directory',
+    intro: 'The AD preview lists directory accounts that are not already registered in the application.',
+    steps: [
+      'Click Sync from AD and wait for the preview to load.',
+      'Search by name, username, email, employee ID, department, position, or proposed role.',
+      'Sort with a column heading and use Rows or the page controls for a long result.',
+      'Select individual accounts or Select all for the filtered result, then click Import Selected.',
+      'Review every imported account afterward to confirm role and organization mapping.',
+    ],
+    image: shots.adUserSync,
+    caption: 'Figure 23. Active Directory user preview and selection window',
+  },
+  {
+    title: '29. Updated Template Creation and Free Form Routing',
+    intro: 'Template creation starts with a document-type picker and then opens the matching full form. View-only users cannot create or change templates.',
+    steps: [
+      'Open Template, click Create Template, and select an enabled document type.',
+      'Enter Template Name, select Active when the template should be reusable, and complete the type-specific fields.',
+      'For Free Form, set Urgency, Subject, one to four ordered Approvers, optional CC recipients, and formatted Details.',
+      'Ad-hoc Free Form approvers can see Pending Approvals and open assigned work even without the general Approver role.',
+      'Save the template. When reusing it, review current dates, amounts, recipients, attachments, and business details before Submit.',
+      'For LAR/CAR/PAR, final Admin Approval requires PO Number. The final approver enters it in the approval dialog; the requester field is read-only.',
+    ],
+    image: shots.templateDocumentTypePicker,
+    caption: 'Figure 24. Document-type selection before creating a template',
+  },
+  {
+    title: '30. Free Form Template Fields',
+    intro: 'A Free Form template stores reusable routing and message structure while preserving the approver order shown on screen.',
+    image: shots.templateFreeForm,
+    caption: 'Figure 25. Free Form template with ordered approvers, CC, and rich-text details',
+  }
+)
+
+thaiManual.sections.push(
+  {
+    title: '27. ข้อมูลองค์กร การ Sync จาก AD และ eSignature',
+    intro: 'หน้า User Management รวมการจัดการสิทธิ์ ข้อมูลองค์กร และลายเซ็นสำหรับรายงาน ฟังก์ชันเหล่านี้ต้องใช้สิทธิ์ Admin หรือ user:manage',
+    steps: [
+      'กด Sync from AD เพื่อดูผู้ใช้ Directory ที่ยังไม่ลงทะเบียน ค้นหา เรียง เลือกบัญชี แล้วกด Import Selected',
+      'หลังนำเข้า ให้ Edit แต่ละบัญชีเพื่อตรวจ Active status และ Role ของระบบ',
+      'สำหรับผู้ใช้เดิม ให้กด Edit แล้วกำหนด Department, Branch, Position และ Division ใน Organization Info ซึ่งมีผลต่อขอบเขตข้อมูลและเส้นทาง Workflow',
+      'อัปโหลด eSignature ชนิด PNG หรือ JPEG ในหน้าต่างเดียวกัน ใช้ Replace เพื่อเปลี่ยน หรือ Remove เพื่อลบ',
+      'หลังผู้ใช้อนุมัติ ลายเซ็นที่เก็บไว้จะแสดงในช่องลายเซ็นของรายงานที่รองรับ หากไม่มีลายเซ็นช่องจะว่าง แต่ไม่ขัดขวางการอนุมัติ',
+    ],
+    image: shots.userOrganizationSignature,
+    caption: 'รูปที่ 22 ส่วน Organization Info และ eSignature ใน User Management',
+  },
+  {
+    title: '28. การนำเข้าผู้ใช้จาก Active Directory',
+    intro: 'หน้าต่าง AD preview แสดงบัญชี Directory ที่ยังไม่มีในระบบเพื่อลดการนำเข้าซ้ำ',
+    steps: [
+      'กด Sync from AD และรอให้รายการโหลดเสร็จ',
+      'ค้นหาจากชื่อ Username, Email, Employee ID, Department, Position หรือ Role ที่ระบบเสนอ',
+      'กดหัวคอลัมน์เพื่อเรียง และใช้ Rows หรือปุ่มเปลี่ยนหน้าเมื่อรายการยาว',
+      'เลือกทีละบัญชีหรือ Select all สำหรับผลลัพธ์ที่กรอง แล้วกด Import Selected',
+      'ตรวจ Role และข้อมูลองค์กรของทุกบัญชีอีกครั้งหลังนำเข้า',
+    ],
+    image: shots.adUserSync,
+    caption: 'รูปที่ 23 หน้าต่างตรวจสอบและเลือกผู้ใช้จาก Active Directory',
+  },
+  {
+    title: '29. การสร้าง Template แบบใหม่และเส้นทาง Free Form',
+    intro: 'การสร้าง Template เริ่มจากหน้าเลือกประเภทเอกสาร แล้วเปิดฟอร์มเต็มตามประเภท ผู้ใช้แบบดูอย่างเดียวไม่สามารถสร้างหรือแก้ไขได้',
+    steps: [
+      'เปิด Template กด Create Template แล้วเลือกประเภทเอกสารที่เปิดใช้งาน',
+      'กรอก Template Name เลือก Active หากต้องการนำกลับมาใช้ และกรอกช่องเฉพาะของประเภทเอกสาร',
+      'สำหรับ Free Form ให้กำหนด Urgency, Subject, ผู้อนุมัติเรียงลำดับ 1-4 คน, CC (ถ้ามี) และ Details แบบ Rich Text',
+      'ผู้อนุมัติ Free Form แบบเฉพาะกิจเห็น Pending Approvals และเปิดงานที่ได้รับได้ แม้ไม่มี Role Approver ทั่วไป',
+      'บันทึก Template และเมื่อนำมาใช้ต้องตรวจวันที่ ยอดเงิน ผู้รับ ไฟล์แนบ และข้อมูลธุรกิจปัจจุบันก่อน Submit',
+      'สำหรับ LAR/CAR/PAR ขั้น Admin Approval สุดท้ายบังคับ PO Number โดยผู้อนุมัติสุดท้ายเป็นผู้กรอก ส่วนช่องของผู้ขออ่านอย่างเดียว',
+    ],
+    image: shots.templateDocumentTypePicker,
+    caption: 'รูปที่ 24 หน้าเลือกประเภทเอกสารก่อนสร้าง Template',
+  },
+  {
+    title: '30. ช่องข้อมูล Free Form Template',
+    intro: 'Free Form Template จัดเก็บโครงสร้างข้อความและเส้นทางที่ใช้ซ้ำ โดยรักษาลำดับผู้อนุมัติตามหน้าจอ',
+    image: shots.templateFreeForm,
+    caption: 'รูปที่ 25 Free Form Template พร้อมผู้อนุมัติตามลำดับ CC และ Rich Text',
+  }
+)
 
 export const manualContent = {
   th: thaiManual,

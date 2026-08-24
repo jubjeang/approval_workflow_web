@@ -30,6 +30,10 @@ const figureFiles = {
   '/manual/screenshots/19-user-manual.png': '19-user-manual.png',
   '/manual/screenshots/20-public-acknowledge.png': '20-public-acknowledge.png',
   '/manual/screenshots/21-attachments-security.png': '21-attachments-security.png',
+  '/manual/screenshots/22-user-organization-signature.png': '22-user-organization-signature.png',
+  '/manual/screenshots/23-ad-user-sync.png': '23-ad-user-sync.png',
+  '/manual/screenshots/24-template-document-type-picker.png': '24-template-document-type-picker.png',
+  '/manual/screenshots/25-template-free-form.png': '25-template-free-form.png',
 }
 
 const manuals = {

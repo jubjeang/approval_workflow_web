@@ -222,7 +222,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Requester role: sees Approval Requests, Approval History, User Manual, and Template.</w:t>
+        <w:t xml:space="preserve">- Requester role: sees My List, Approval History, User Manual, and Template.</w:t>
       </w:r>
     </w:p>
   
@@ -671,7 +671,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. Click Open List in Latest Department Documents to go to Approval Requests.</w:t>
+        <w:t xml:space="preserve">3. Click Open List in Latest Department Documents to go to My List.</w:t>
       </w:r>
     </w:p>
   
@@ -954,7 +954,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">7. Approval Requests</w:t>
+        <w:t xml:space="preserve">7. My List</w:t>
       </w:r>
     </w:p>
   
@@ -971,7 +971,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Approval Requests is the requester work area for creating, searching, filtering, opening, editing, and deleting request documents.</w:t>
+        <w:t xml:space="preserve">My List is the requester work area for creating, searching, filtering, opening, editing, and deleting request documents.</w:t>
       </w:r>
     </w:p>
   
@@ -1073,7 +1073,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Figure 4. Approval Requests page</w:t>
+        <w:t xml:space="preserve">Figure 4. My List page</w:t>
       </w:r>
     </w:p>
   
@@ -1090,7 +1090,7 @@
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
             <wp:extent cx="5852160" cy="4470400"/>
-            <wp:docPr id="4" name="Figure 4. Approval Requests page"/>
+            <wp:docPr id="4" name="Figure 4. My List page"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1098,7 +1098,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="Figure 4. Approval Requests page"/>
+                    <pic:cNvPr id="0" name="Figure 4. My List page"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1155,7 +1155,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Requesters create documents from the Approval Requests page. The form captures document header information, request items, financial calculation, attachments, and optional template data.</w:t>
+        <w:t xml:space="preserve">Requesters create documents from the My List page. The form captures document header information, request items, financial calculation, attachments, and optional template data.</w:t>
       </w:r>
     </w:p>
   
@@ -1407,7 +1407,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Locate the returned document in Approval Requests.</w:t>
+        <w:t xml:space="preserve">1. Locate the returned document in My List.</w:t>
       </w:r>
     </w:p>
   
@@ -3903,126 +3903,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Advance: records an advance payment request, including the required date and advance-specific information.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation.</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments.</w:t>
+        <w:t xml:space="preserve">- Only Free Form and LAR are currently enabled for selection. The other document type cards below are shown for reference but appear greyed out and cannot be clicked; contact an administrator if a disabled type must be re-enabled.</w:t>
       </w:r>
     </w:p>
   
@@ -4056,7 +3937,160 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- The available cards come from active document types configured by the backend. If a type is missing, contact an administrator before selecting a different type.</w:t>
+        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advance: records an advance payment request, including the required date and advance-specific information. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash Settlement: records the fixed list of expense categories with A/C codes; each row&apos;s amount before VAT, VAT 7%, and withholding tax (3%/5%) are entered manually, and the net paid amount is calculated automatically. Has no Account Number field.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments. (Currently disabled in the picker.)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Which document types are enabled is a system configuration setting and can change; the on-screen picker always reflects the current setting.</w:t>
       </w:r>
     </w:p>
   
@@ -4172,7 +4206,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. Open a saved document from Approval Requests, Pending Approvals, or Approval History.</w:t>
+        <w:t xml:space="preserve">1. Open a saved document from My List, Pending Approvals, or Approval History.</w:t>
       </w:r>
     </w:p>
   
@@ -5065,6 +5099,674 @@
 
     <w:p>
       <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">27. User Organization Data, AD Sync, and eSignatures</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">User Management now combines application access, organization mapping, and report-signature maintenance. These functions require Admin or user:manage permission.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Click Sync from AD to preview directory users who are not yet registered. Search, sort, select the required accounts, and click Import Selected.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. After import, edit each account and verify Active status and application roles.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. For an existing user, click Edit and set Department, Branch, Position, and Division under Organization Info. These values affect scope, routing, and workflow identification.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Upload a PNG or JPEG eSignature in the same window. Use Replace to update it or Remove to delete it.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. After the user approves, the stored signature can appear in supported report signature cells. A missing signature leaves the cell blank and does not block approval.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 22. Organization Info and eSignature controls in User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="22" name="Figure 22. Organization Info and eSignature controls in User Management"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 22. Organization Info and eSignature controls in User Management"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId22"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">28. Importing Users from Active Directory</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">The AD preview lists directory accounts that are not already registered in the application.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Click Sync from AD and wait for the preview to load.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Search by name, username, email, employee ID, department, position, or proposed role.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. Sort with a column heading and use Rows or the page controls for a long result.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Select individual accounts or Select all for the filtered result, then click Import Selected.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Review every imported account afterward to confirm role and organization mapping.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 23. Active Directory user preview and selection window</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="23" name="Figure 23. Active Directory user preview and selection window"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 23. Active Directory user preview and selection window"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId23"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">29. Updated Template Creation and Free Form Routing</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Template creation starts with a document-type picker and then opens the matching full form. View-only users cannot create or change templates.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. Open Template, click Create Template, and select an enabled document type.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. Enter Template Name, select Active when the template should be reusable, and complete the type-specific fields.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. For Free Form, set Urgency, Subject, one to four ordered Approvers, optional CC recipients, and formatted Details.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. Ad-hoc Free Form approvers can see Pending Approvals and open assigned work even without the general Approver role.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. Save the template. When reusing it, review current dates, amounts, recipients, attachments, and business details before Submit.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. For LAR/CAR/PAR, final Admin Approval requires PO Number. The final approver enters it in the approval dialog; the requester field is read-only.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 24. Document-type selection before creating a template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="24" name="Figure 24. Document-type selection before creating a template"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 24. Document-type selection before creating a template"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId24"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">30. Free Form Template Fields</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">A Free Form template stores reusable routing and message structure while preserving the approver order shown on screen.</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Figure 25. Free Form template with ordered approvers, CC, and rich-text details</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="25" name="Figure 25. Free Form template with ordered approvers, CC, and rich-text details"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="Figure 25. Free Form template with ordered approvers, CC, and rich-text details"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId25"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
         
         <w:spacing w:before="180" w:after="60"/>
         
@@ -5075,7 +5777,7 @@
           <w:sz w:val="18"/><w:szCs w:val="18"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">Updated from the current system version on 2026-07-13.</w:t>
+        <w:t xml:space="preserve">Updated from the current system version on 2026-08-24.</w:t>
       </w:r>
     </w:p>
   

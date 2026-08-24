@@ -251,6 +251,35 @@ const scenarios = [
     script: `${clickTextScript('Create Template')}${sleepScript(1800)}`,
   },
   { file: '14-user-management.png', path: '/admin/users', wait: 3600, user: 'admin' },
+  {
+    file: '22-user-organization-signature.png', path: '/admin/users', wait: 3600, user: 'admin',
+    script: `${clickTextScript('Edit')}${sleepScript(1200)}
+      {
+        const body = document.querySelector('.modal-body');
+        if (body) body.scrollTop = body.scrollHeight;
+        const signature = document.querySelector('.signature-manage-row');
+        if (signature) signature.scrollIntoView({ block: 'center' });
+      }
+      ${sleepScript(900)}`,
+  },
+  {
+    file: '23-ad-user-sync.png', path: '/admin/users', wait: 3600, user: 'admin',
+    script: `${clickTextScript('Sync from AD')}${sleepScript(3200)}`,
+  },
+  {
+    file: '24-template-document-type-picker.png', path: '/admin/templates', wait: 2800, user: 'requester',
+    script: `${clickTextScript('Create Template')}${sleepScript(1800)}`,
+  },
+  {
+    file: '25-template-free-form.png', path: '/admin/templates', wait: 2800, user: 'requester',
+    script: `${clickTextScript('Create Template')}${sleepScript(900)}
+      {
+        const cards = [...document.querySelectorAll('.picker-card')];
+        const card = cards.find(node => /free\\s*form/i.test(node.textContent || '')) || cards[0];
+        if (card) card.click();
+      }
+      ${sleepScript(2200)}`,
+  },
   { file: '16-approver2-config.png', path: '/admin/approver2-config', wait: 3800, user: 'admin' },
   { file: '17-application-logs.png', path: '/admin/logs', wait: 3800, user: 'admin' },
   {

@@ -222,7 +222,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- ผู้ขอ Requester เห็นเมนู Approval Requests, Approval History, User Manual และ Template</w:t>
+        <w:t xml:space="preserve">- ผู้ขอ Requester เห็นเมนู My List, Approval History, User Manual และ Template</w:t>
       </w:r>
     </w:p>
   
@@ -654,7 +654,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">3. กด Open List ใน Latest Department Documents เพื่อไปหน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">3. กด Open List ใน Latest Department Documents เพื่อไปหน้า My List</w:t>
       </w:r>
     </w:p>
   
@@ -937,7 +937,7 @@
           <w:sz w:val="28"/><w:szCs w:val="28"/>
           <w:color w:val="135C31"/>
         </w:rPr>
-        <w:t xml:space="preserve">7. หน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">7. หน้า My List</w:t>
       </w:r>
     </w:p>
   
@@ -954,7 +954,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">Approval Requests เป็นพื้นที่ทำงานของผู้ขอสำหรับสร้าง ค้นหา กรอง เปิดดู แก้ไข และลบเอกสารคำขอ</w:t>
+        <w:t xml:space="preserve">My List เป็นพื้นที่ทำงานของผู้ขอสำหรับสร้าง ค้นหา กรอง เปิดดู แก้ไข และลบเอกสารคำขอ</w:t>
       </w:r>
     </w:p>
   
@@ -1056,7 +1056,7 @@
           <w:sz w:val="20"/><w:szCs w:val="20"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">รูปที่ 4. หน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">รูปที่ 4. หน้า My List</w:t>
       </w:r>
     </w:p>
   
@@ -1073,7 +1073,7 @@
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
             <wp:extent cx="5852160" cy="4470400"/>
-            <wp:docPr id="4" name="รูปที่ 4. หน้า Approval Requests"/>
+            <wp:docPr id="4" name="รูปที่ 4. หน้า My List"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks noChangeAspect="1"/>
             </wp:cNvGraphicFramePr>
@@ -1081,7 +1081,7 @@
               <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
                 <pic:pic>
                   <pic:nvPicPr>
-                    <pic:cNvPr id="0" name="รูปที่ 4. หน้า Approval Requests"/>
+                    <pic:cNvPr id="0" name="รูปที่ 4. หน้า My List"/>
                     <pic:cNvPicPr/>
                   </pic:nvPicPr>
                   <pic:blipFill>
@@ -1138,7 +1138,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">ผู้ขอสร้างเอกสารจากหน้า Approval Requests โดยกรอกข้อมูลส่วนหัว รายการ ยอดเงิน ไฟล์แนบ และอาจใช้ข้อมูลจาก Template ได้</w:t>
+        <w:t xml:space="preserve">ผู้ขอสร้างเอกสารจากหน้า My List โดยกรอกข้อมูลส่วนหัว รายการ ยอดเงิน ไฟล์แนบ และอาจใช้ข้อมูลจาก Template ได้</w:t>
       </w:r>
     </w:p>
   
@@ -1390,7 +1390,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. ค้นหาเอกสารที่มีสถานะ Returned ในหน้า Approval Requests</w:t>
+        <w:t xml:space="preserve">1. ค้นหาเอกสารที่มีสถานะ Returned ในหน้า My List</w:t>
       </w:r>
     </w:p>
   
@@ -3886,126 +3886,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง</w:t>
-      </w:r>
-    </w:p>
-  
-
-    <w:p>
-      <w:pPr>
-        
-        <w:spacing w:after="80"/>
-        
-      </w:pPr>
-      <w:r>
-        <w:rPr>
-          
-          <w:sz w:val="22"/><w:szCs w:val="22"/>
-          
-        </w:rPr>
-        <w:t xml:space="preserve">- Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ</w:t>
+        <w:t xml:space="preserve">- ปัจจุบันเปิดให้เลือกได้เฉพาะ Free Form และ LAR เท่านั้น ส่วนประเภทเอกสารอื่นด้านล่างจะแสดงไว้เพื่อดูข้อมูลแต่การ์ดจะถูกทำให้จางลงและกดเลือกไม่ได้ หากต้องการเปิดใช้งานประเภทที่ถูกปิดไว้ ให้ติดต่อผู้ดูแลระบบ</w:t>
       </w:r>
     </w:p>
   
@@ -4039,7 +3920,160 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">- รายการประเภทเอกสารมาจากประเภทที่เปิดใช้งานในระบบ หากไม่พบประเภทที่ต้องการให้ติดต่อผู้ดูแลระบบ ไม่ควรเลือกประเภทอื่นทดแทน</w:t>
+        <w:t xml:space="preserve">- LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Petty Cash Settlement: บันทึกรายการค่าใช้จ่ายตามหมวดหมู่ที่กำหนดไว้ล่วงหน้าพร้อมรหัสบัญชี (A/C Code) โดยกรอกยอดก่อน VAT, VAT 7% และภาษีหัก ณ ที่จ่าย (3%/5%) เองในแต่ละแถว ระบบจะคำนวณยอดจ่ายสุทธิให้อัตโนมัติ และไม่มีช่องเลขที่บัญชี</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">- ประเภทเอกสารที่เปิดใช้งานเป็นค่าที่ตั้งค่าได้ในระบบและอาจเปลี่ยนแปลงได้ หน้าเลือกประเภทเอกสารจะแสดงตามค่าที่ตั้งไว้ล่าสุดเสมอ</w:t>
       </w:r>
     </w:p>
   
@@ -4155,7 +4189,7 @@
           <w:sz w:val="22"/><w:szCs w:val="22"/>
           
         </w:rPr>
-        <w:t xml:space="preserve">1. เปิดเอกสารที่บันทึกแล้วจาก Approval Requests, Pending Approvals หรือ Approval History</w:t>
+        <w:t xml:space="preserve">1. เปิดเอกสารที่บันทึกแล้วจาก My List, Pending Approvals หรือ Approval History</w:t>
       </w:r>
     </w:p>
   
@@ -5048,6 +5082,674 @@
 
     <w:p>
       <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">27. ข้อมูลองค์กร การ Sync จาก AD และ eSignature</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">หน้า User Management รวมการจัดการสิทธิ์ ข้อมูลองค์กร และลายเซ็นสำหรับรายงาน ฟังก์ชันเหล่านี้ต้องใช้สิทธิ์ Admin หรือ user:manage</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. กด Sync from AD เพื่อดูผู้ใช้ Directory ที่ยังไม่ลงทะเบียน ค้นหา เรียง เลือกบัญชี แล้วกด Import Selected</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. หลังนำเข้า ให้ Edit แต่ละบัญชีเพื่อตรวจ Active status และ Role ของระบบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. สำหรับผู้ใช้เดิม ให้กด Edit แล้วกำหนด Department, Branch, Position และ Division ใน Organization Info ซึ่งมีผลต่อขอบเขตข้อมูลและเส้นทาง Workflow</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. อัปโหลด eSignature ชนิด PNG หรือ JPEG ในหน้าต่างเดียวกัน ใช้ Replace เพื่อเปลี่ยน หรือ Remove เพื่อลบ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. หลังผู้ใช้อนุมัติ ลายเซ็นที่เก็บไว้จะแสดงในช่องลายเซ็นของรายงานที่รองรับ หากไม่มีลายเซ็นช่องจะว่าง แต่ไม่ขัดขวางการอนุมัติ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 22 ส่วน Organization Info และ eSignature ใน User Management</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="22" name="รูปที่ 22 ส่วน Organization Info และ eSignature ใน User Management"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 22 ส่วน Organization Info และ eSignature ใน User Management"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId22"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">28. การนำเข้าผู้ใช้จาก Active Directory</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">หน้าต่าง AD preview แสดงบัญชี Directory ที่ยังไม่มีในระบบเพื่อลดการนำเข้าซ้ำ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. กด Sync from AD และรอให้รายการโหลดเสร็จ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. ค้นหาจากชื่อ Username, Email, Employee ID, Department, Position หรือ Role ที่ระบบเสนอ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. กดหัวคอลัมน์เพื่อเรียง และใช้ Rows หรือปุ่มเปลี่ยนหน้าเมื่อรายการยาว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. เลือกทีละบัญชีหรือ Select all สำหรับผลลัพธ์ที่กรอง แล้วกด Import Selected</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. ตรวจ Role และข้อมูลองค์กรของทุกบัญชีอีกครั้งหลังนำเข้า</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 23 หน้าต่างตรวจสอบและเลือกผู้ใช้จาก Active Directory</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="23" name="รูปที่ 23 หน้าต่างตรวจสอบและเลือกผู้ใช้จาก Active Directory"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 23 หน้าต่างตรวจสอบและเลือกผู้ใช้จาก Active Directory"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId23"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">29. การสร้าง Template แบบใหม่และเส้นทาง Free Form</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">การสร้าง Template เริ่มจากหน้าเลือกประเภทเอกสาร แล้วเปิดฟอร์มเต็มตามประเภท ผู้ใช้แบบดูอย่างเดียวไม่สามารถสร้างหรือแก้ไขได้</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">1. เปิด Template กด Create Template แล้วเลือกประเภทเอกสารที่เปิดใช้งาน</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">2. กรอก Template Name เลือก Active หากต้องการนำกลับมาใช้ และกรอกช่องเฉพาะของประเภทเอกสาร</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">3. สำหรับ Free Form ให้กำหนด Urgency, Subject, ผู้อนุมัติเรียงลำดับ 1-4 คน, CC (ถ้ามี) และ Details แบบ Rich Text</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">4. ผู้อนุมัติ Free Form แบบเฉพาะกิจเห็น Pending Approvals และเปิดงานที่ได้รับได้ แม้ไม่มี Role Approver ทั่วไป</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">5. บันทึก Template และเมื่อนำมาใช้ต้องตรวจวันที่ ยอดเงิน ผู้รับ ไฟล์แนบ และข้อมูลธุรกิจปัจจุบันก่อน Submit</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="80"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">6. สำหรับ LAR/CAR/PAR ขั้น Admin Approval สุดท้ายบังคับ PO Number โดยผู้อนุมัติสุดท้ายเป็นผู้กรอก ส่วนช่องของผู้ขออ่านอย่างเดียว</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 24 หน้าเลือกประเภทเอกสารก่อนสร้าง Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="24" name="รูปที่ 24 หน้าเลือกประเภทเอกสารก่อนสร้าง Template"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 24 หน้าเลือกประเภทเอกสารก่อนสร้าง Template"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId24"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
+        <w:keepNext/>
+        <w:spacing w:before="220" w:after="140"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:sz w:val="28"/><w:szCs w:val="28"/>
+          <w:color w:val="135C31"/>
+        </w:rPr>
+        <w:t xml:space="preserve">30. ช่องข้อมูล Free Form Template</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:after="120"/>
+        
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="22"/><w:szCs w:val="22"/>
+          
+        </w:rPr>
+        <w:t xml:space="preserve">Free Form Template จัดเก็บโครงสร้างข้อความและเส้นทางที่ใช้ซ้ำ โดยรักษาลำดับผู้อนุมัติตามหน้าจอ</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        
+        <w:spacing w:before="120" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          
+          <w:sz w:val="20"/><w:szCs w:val="20"/>
+          <w:color w:val="5A7A6B"/>
+        </w:rPr>
+        <w:t xml:space="preserve">รูปที่ 25 Free Form Template พร้อมผู้อนุมัติตามลำดับ CC และ Rich Text</w:t>
+      </w:r>
+    </w:p>
+  
+
+    <w:p>
+      <w:pPr>
+        <w:spacing w:before="80" w:after="80"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <wp:extent cx="5852160" cy="4470400"/>
+            <wp:docPr id="25" name="รูปที่ 25 Free Form Template พร้อมผู้อนุมัติตามลำดับ CC และ Rich Text"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic>
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic>
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="0" name="รูปที่ 25 Free Form Template พร้อมผู้อนุมัติตามลำดับ CC และ Rich Text"/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId25"/>
+                    <a:stretch><a:fillRect/></a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5852160" cy="4470400"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+  
+
+  <w:p>
+    <w:pPr><w:spacing w:after="120"/></w:pPr>
+  </w:p>
+
+
+    <w:p>
+      <w:pPr>
         
         <w:spacing w:before="180" w:after="60"/>
         
@@ -5058,7 +5760,7 @@
           <w:sz w:val="18"/><w:szCs w:val="18"/>
           <w:color w:val="5A7A6B"/>
         </w:rPr>
-        <w:t xml:space="preserve">ปรับปรุงจากระบบเวอร์ชันปัจจุบันเมื่อ 2026-07-13</w:t>
+        <w:t xml:space="preserve">ปรับปรุงจากระบบเวอร์ชันปัจจุบันเมื่อ 2026-08-24</w:t>
       </w:r>
     </w:p>
   
