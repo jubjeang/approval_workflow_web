@@ -26,6 +26,17 @@
                 />
               </div>
             </div>
+            <div class="search-field doctype-field inline-field">
+              <label for="waiting-doctype-filter">Type</label>
+              <div class="field-control">
+                <select id="waiting-doctype-filter" v-model="docTypeFilter">
+                  <option value="">All</option>
+                  <option v-for="docType in docTypeOptions" :key="docType" :value="docType">
+                    {{ docType }}
+                  </option>
+                </select>
+              </div>
+            </div>
             <div class="search-field status-field inline-field">
               <label for="waiting-status-filter">Status</label>
               <div class="field-control">
@@ -214,26 +225,16 @@
                 <textarea :value="detail.ProjectTitle || '-'" readonly></textarea>
               </div>
 
-              <div class="form-row spacing-top">
-                <label>Pay-in to bank account of : Bank Name</label>
-                <input :value="(detail.BankInfo || '').split('\n')[0] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Account Number</label>
-                <input :value="(detail.BankInfo || '').split('\n')[1] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Notification e-mail</label>
-                <input :value="detail.NotifyEmail || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Remark</label>
-                <input :value="detail.Remark || '-'" readonly />
-              </div>
-              <div v-if="isPoNumberDocType" class="form-row spacing-top">
-                <label>PO Number</label>
-                <input :value="detail.PONumber || '-'" readonly />
-              </div>
+              <template v-if="!isPettyCashSettlement">
+                <div v-if="isPettyCash || isAdvanceSettlement" class="form-row spacing-top">
+                  <label>Account Number</label>
+                  <input :value="detail.BankInfo || '-'" readonly />
+                </div>
+                <div v-else class="form-row spacing-top">
+                  <label>Vendor Name</label>
+                  <input :value="detail.VendorName || '-'" readonly />
+                </div>
+              </template>
             </template>
 
             <template v-if="isFreeForm">
@@ -269,12 +270,11 @@
             <table v-if="isAdvanceSettlement" class="item-table">
               <thead>
                 <tr>
-                  <th style="width:10%">DATE</th>
-                  <th style="width:46%">DESCRIPTION</th>
-                  <th style="width:12%" class="text-center">AMOUNT</th>
-                  <th style="width:10%" class="text-center">VAT 7%</th>
-                  <th style="width:9%" class="text-center">( WHT )</th>
-                  <th style="width:13%" class="text-center">TOTAL</th>
+                  <th style="width:12%">DATE</th>
+                  <th style="width:48%">DESCRIPTION</th>
+                  <th style="width:14%" class="text-center">AMOUNT</th>
+                  <th style="width:12%" class="text-center">VAT ({{ formatNumber(detailVatSummary.vatRate) }}%)</th>
+                  <th style="width:14%" class="text-center">TOTAL</th>
                 </tr>
               </thead>
               <tbody>
@@ -283,13 +283,12 @@
                   <td>{{ item.ItemDescription || '-' }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                   <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
-                  <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
-                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + Number(item.VatAmount||0)) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                  <td colspan="4" class="text-end fw-bold">TOTAL AMOUNT:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(settlExpenses) }}</td>
                 </tr>
               </tfoot>
@@ -445,6 +444,41 @@
               </div>
             </div>
 
+            <!-- Petty Cash Settlement expense table -->
+            <table v-else-if="isPettyCashSettlement" class="item-table pcs-table">
+              <thead>
+                <tr>
+                  <th style="width: 4%">No</th>
+                  <th style="width: 26%">Description / รายละเอียด</th>
+                  <th style="width: 12%">A/C Code</th>
+                  <th style="width: 14%">ค่าใช้จ่ายก่อน VAT</th>
+                  <th style="width: 14%">VAT 7%</th>
+                  <th style="width: 14%">หัก WHT 3%/5%</th>
+                  <th style="width: 16%">จ่ายสุทธิ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, index) in pettyCashSettlementItems" :key="row.Id || index">
+                  <td class="text-center">{{ index + 1 }}</td>
+                  <td>{{ row.CategoryLabelTh || '-' }}<br /><span class="pcs-fixed-label-en">{{ row.CategoryLabelEn || '' }}</span></td>
+                  <td>{{ row.ACCode || '-' }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.AmountBeforeVat) }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.VatAmount) }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.WhtAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(row.NetAmount) }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end fw-bold">รวม / Total:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.amountBeforeVat) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.vatAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.whtAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.netAmount) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+
             <!-- Standard items -->
             <table v-else class="item-table">
               <thead>
@@ -455,6 +489,7 @@
                   <th style="width: 12%">Price</th>
                   <th v-if="isFreeForm" style="width: 10%">Unit</th>
                   <th v-if="isFreeForm" style="width: 15%">Remark</th>
+                  <th v-if="!isFreeForm && !isPettyCash" style="width: 8%">Tax</th>
                   <th style="width: 15%">Amount</th>
                 </tr>
               </thead>
@@ -466,20 +501,21 @@
                   <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
                   <td v-if="isFreeForm">{{ item.Unit || '-' }}</td>
                   <td v-if="isFreeForm">{{ item.Remark || '-' }}</td>
+                  <td v-if="!isFreeForm && !isPettyCash" class="text-center">{{ itemTaxLabel(item) }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                  <td :colspan="itemsFooterColspan" class="text-end fw-bold">Subtotal:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.subTotalAmount) }}</td>
                 </tr>
                 <tr>
-                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(detailVatSummary.vatRate) }}%):</td>
+                  <td :colspan="itemsFooterColspan" class="text-end fw-bold">VAT ({{ formatNumber(detailVatSummary.vatRate) }}%):</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.vatAmount) }}</td>
                 </tr>
                 <tr>
-                  <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                  <td :colspan="itemsFooterColspan" class="text-end fw-bold">Total Amount:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(detailVatSummary.totalAmount) }}</td>
                 </tr>
               </tfoot>
@@ -591,6 +627,7 @@ const sortOrder = ref('asc')
 const searchText = ref('')
 const searchKeyword = ref('')
 const statusFilter = ref('')
+const docTypeFilter = ref('')
 
 const showModal = ref(false)
 const selectedRow = ref(null)
@@ -656,10 +693,15 @@ const filteredRows = computed(() => {
         .some((value) => String(value).toLowerCase().includes(keyword))
 
     const matchesStatus = !statusFilter.value || rowStatuses(row).includes(statusFilter.value)
+    const matchesDocType = !docTypeFilter.value || row.DocType === docTypeFilter.value
 
-    return matchesKeyword && matchesStatus
+    return matchesKeyword && matchesStatus && matchesDocType
   })
 })
+
+const docTypeOptions = computed(() =>
+  [...new Set(docTypes.value.map((docType) => docType.DocType).filter(Boolean))]
+)
 
 const sortedRows = computed(() => {
   if (!sortKey.value) return filteredRows.value
@@ -712,15 +754,6 @@ const activeDocTypeId = computed(() => {
   return resolveDocTypeId(detail.value)
 })
 
-// LAR/CAR/PAR's final workflow step (approver_role='Purchasing_Manager', shown as "Admin Approval")
-// requires a PO Number to approve — see sql/2026-07-27_lar_car_par_workflow_redesign.sql.
-const PO_NUMBER_DOC_TYPE_IDS = [1, 2, 3]
-const isPoNumberDocType = computed(() => PO_NUMBER_DOC_TYPE_IDS.includes(Number(activeDocTypeId.value)))
-const requirePoNumber = computed(() => {
-  const pendingStep = (detail.value?.Steps || []).find((step) => step.status === 'PENDING')
-  return Boolean(pendingStep) && pendingStep.approver_role === 'Purchasing_Manager' && isPoNumberDocType.value
-})
-
 const resolveDocTypeId = (record) => {
   const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
   const numeric = Number(value)
@@ -731,13 +764,38 @@ const resolveDocTypeId = (record) => {
 }
 
 const attachmentRows = computed(() => {
-  return attachmentRowsFromRecord(detail.value)
+  if (isAdvanceSettlement.value) return []
+  const rows = attachmentRowsFromRecord(detail.value)
+  return isFreeForm.value ? rows : rows.slice(0, 1)
 })
 const detailVatSummary = computed(() => getDetailVatSummary(detail.value, detail.value?.Items || []))
 const isAdvanceSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'advancesettlement')
+const isPettyCash = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'pettycash')
 const isDar = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'dar')
 const isCompareForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'compareform')
 const isFreeForm = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'freeform')
+const isPettyCashSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'pettycashsettlement')
+const pettyCashSettlementItems = ref([])
+const pettyCashSettlementTotals = computed(() =>
+  pettyCashSettlementItems.value.reduce(
+    (acc, row) => {
+      acc.amountBeforeVat += Number(row.AmountBeforeVat) || 0
+      acc.vatAmount += Number(row.VatAmount) || 0
+      acc.whtAmount += Number(row.WhtAmount) || 0
+      acc.netAmount += Number(row.NetAmount) || 0
+      return acc
+    },
+    { amountBeforeVat: 0, vatAmount: 0, whtAmount: 0, netAmount: 0 }
+  )
+)
+const itemTaxLabel = (item) => {
+  const taxType = item?.TaxType || (Number(item?.HasVat) ? 'VAT' : 'NONE')
+  return taxType === 'VAT' ? 'VAT' : '–'
+}
+const itemsFooterColspan = computed(() => {
+  if (isFreeForm.value) return 6
+  return isPettyCash.value ? 4 : 5
+})
 const detailAdvMeta = computed(() => { try { return JSON.parse(detail.value?.AdvanceMeta || '{}') } catch { return {} } })
 const detailCompareMeta = computed(() => { try { return JSON.parse(detail.value?.CompareMeta || '{}') } catch { return {} } })
 const detailFreeFormMeta = computed(() => { try { return JSON.parse(detail.value?.FreeFormMeta || '{}') } catch { return {} } })
@@ -753,7 +811,7 @@ const compareVendorGrandTotal = (vendorId) => compareVendorTotal(vendorId) + com
 const settlExpenses = computed(() => (detail.value?.Items || []).reduce((s, item) => {
   const amt = Number(item.Amount ?? 0)
   const vat = Number(item.VatAmount ?? 0)
-  return s + amt + vat - Number(item.WHT ?? 0)
+  return s + amt + vat
 }, 0))
 const settlReturn = computed(() => Number(detailAdvMeta.value.advancedAmount || 0) - Number(detailAdvMeta.value.expenses || 0))
 const darCostOrig  = computed(() => Number(detailAdvMeta.value.darCostOrig  ?? 0))
@@ -860,6 +918,17 @@ const loadFreeFormData = async (approvalId) => {
   }
 }
 
+const loadPettyCashSettlementItems = async (approvalId) => {
+  if (!approvalId) return
+  try {
+    const data = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/pettycash-settlement-items`)
+    pettyCashSettlementItems.value = data.items || []
+  } catch (err) {
+    console.error('Failed to load petty cash settlement items', err)
+    pettyCashSettlementItems.value = []
+  }
+}
+
 const loadDetail = async (id) => {
   detailLoading.value = true
   detailError.value = ''
@@ -871,6 +940,9 @@ const loadDetail = async (id) => {
     }
     if (resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'freeform') {
       await loadFreeFormData(id)
+    }
+    if (resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'pettycashsettlement') {
+      await loadPettyCashSettlementItems(id)
     }
   } catch (err) {
     console.error('Load waiting approval detail failed:', err)
@@ -898,7 +970,7 @@ const closeModal = () => {
 const submitAction = async (action) => {
   if (!detail.value || actionLoading.value) return
 
-  const prompt = await promptApprovalRemark(action, { requirePoNumber: requirePoNumber.value })
+  const prompt = await promptApprovalRemark(action)
   if (!prompt.confirmed) return
 
   actionLoading.value = true
@@ -918,7 +990,6 @@ const submitAction = async (action) => {
       body: JSON.stringify({
         action,
         remark: prompt.remark,
-        poNumber: prompt.poNumber,
         stepId: selectedRow.value?.StepId || null,
       }),
     })
@@ -977,7 +1048,7 @@ const applySearch = () => {
   searchKeyword.value = searchText.value.trim()
 }
 
-watch([statusFilter, pageSize], () => {
+watch([statusFilter, docTypeFilter, pageSize], () => {
   currentPage.value = 1
 })
 
@@ -1198,7 +1269,7 @@ onMounted(async () => {
 
 .search-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 380px) 46px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(240px, 300px) 46px;
   gap: 12px 16px;
   align-items: center;
 }
@@ -1242,6 +1313,15 @@ onMounted(async () => {
 }
 
 .keyword-field input {
+  width: 100%;
+}
+
+.doctype-field {
+  width: 100%;
+  justify-self: end;
+}
+
+.doctype-field select {
   width: 100%;
 }
 
@@ -1450,6 +1530,7 @@ onMounted(async () => {
 }
 
 .settl-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.pcs-fixed-label-en { font-size: 11px; color: #5d6f64; }
 .settl-row { display: flex; align-items: center; gap: 8px; background: #f8faf9; border: 1px solid #cde0d4; border-radius: 6px; padding: 6px 12px; }
 .settl-lbl { font-weight: 700; font-size: 12px; color: #244131; white-space: nowrap; }
 .settl-val { font-size: 13px; font-weight: 600; }

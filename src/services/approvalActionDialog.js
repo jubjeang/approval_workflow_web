@@ -21,9 +21,6 @@ export const promptApprovalRemark = (action, options = {}) =>
       required: action === 'REJECT' || action === 'RETURN',
       remark: '',
       error: '',
-      requirePoNumber: action === 'APPROVE' && Boolean(options.requirePoNumber),
-      poNumber: '',
-      poNumberError: '',
       resolve,
     }
   })

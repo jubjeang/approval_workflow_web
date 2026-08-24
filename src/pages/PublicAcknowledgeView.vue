@@ -128,10 +128,7 @@
         <div v-if="detail.AcknowledgedAt" class="ack-done">
           Acknowledged on {{ formatDateTime(detail.AcknowledgedAt) }}
         </div>
-        <button v-else class="btn green" :disabled="submitting" @click="acknowledge">
-          {{ submitting ? 'Submitting...' : 'Acknowledge' }}
-        </button>
-        <button class="close-btn" @click="closeView" :disabled="submitting">Close</button>
+        <button class="close-btn" @click="closeView">Close</button>
       </div>
     </div>
   </section>
@@ -141,7 +138,6 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { fetchJson } from '@/services/api'
-import { notifyError } from '@/services/notify'
 import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
 import { attachmentRowsFromRecord } from '@/utils/fileUtils'
 import { getDetailVatSummary } from '@/utils/financialUtils'
@@ -152,7 +148,6 @@ const router = useRouter()
 const API_BASE = import.meta.env.VITE_API_APP_URL
 
 const loading = ref(true)
-const submitting = ref(false)
 const errorMessage = ref('')
 const detail = ref(null)
 
@@ -189,20 +184,6 @@ const loadDetail = async () => {
     errorMessage.value = err.message || 'This acknowledgement link is invalid or expired.'
   } finally {
     loading.value = false
-  }
-}
-
-const acknowledge = async () => {
-  submitting.value = true
-  try {
-    const result = await fetchJson(`${API_BASE}/public/freeform-ack/${route.params.token}`, {
-      method: 'POST',
-    })
-    detail.value = { ...detail.value, AcknowledgedAt: result.acknowledgedAt || new Date().toISOString() }
-  } catch (err) {
-    notifyError(err.message || 'Acknowledgement failed.')
-  } finally {
-    submitting.value = false
   }
 }
 

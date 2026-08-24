@@ -15,7 +15,6 @@
             <div class="hero-meta">
               <span class="meta-pill">{{ authStore.user?.username || '-' }}</span>
               <span class="meta-pill">{{ authStore.user?.department || '-' }}</span>
-              <span class="meta-pill">{{ roleText }}</span>
             </div>
           </div>
 
@@ -28,87 +27,6 @@
           </div>
         </section>
 
-        <section class="quick-grid">
-          <article class="panel-card spotlight">
-            <div class="panel-head">
-              <div>
-                <h2>Your Pending Approvals</h2>
-                <p>Items waiting for your action in the current step</p>
-              </div>
-              <button class="panel-link" @click="router.push('/main/waiting')" :disabled="!canApprove">Open List</button>
-            </div>
-
-            <div v-if="!canApprove" class="empty-state">This account does not have approval permission.</div>
-            <ul v-else-if="waitingPreview.length" class="activity-list">
-              <li v-for="item in waitingPreview" :key="`waiting-${item.Id}`" class="activity-item" @click="openPendingApproval(item)">
-                <div class="activity-main">
-                  <div class="activity-doc">{{ item.DocNo || '-' }}</div>
-                  <div class="activity-title">{{ item.ProjectTitle || '-' }}</div>
-                  <div class="activity-meta">{{ item.DocType || '-' }} · {{ item.RequesterDepartment || '-' }}</div>
-                </div>
-                <div class="activity-side">
-                  <span class="status-badge waiting">{{ displayApproveStatus(item.ApproveStatus || item.DocStatus) }}</span>
-                  <div class="amount">{{ formatNumber(item.Amount) }}</div>
-                </div>
-              </li>
-            </ul>
-            <div v-else class="empty-state">There are no pending approvals at the moment.</div>
-          </article>
-
-          <article class="panel-card">
-            <div class="panel-head">
-              <div>
-                <h2>Latest Department Documents</h2>
-                <p>Based on real data from the database for your department</p>
-              </div>
-              <button class="panel-link" @click="router.push('/approvals')" :disabled="!isRequester">Open List</button>
-            </div>
-
-            <ul v-if="requestPreview.length" class="activity-list compact">
-              <li v-for="item in requestPreview" :key="`request-${item.Id}`" class="activity-item" @click="openTarget(item, '/approvals')">
-                <div class="activity-main">
-                  <div class="activity-doc">{{ item.DocNo || '-' }}</div>
-                  <div class="activity-title">{{ item.ProjectTitle || '-' }}</div>
-                </div>
-                <div class="activity-side">
-                  <span class="status-badge" :class="docBadgeClass(item.DocStatus)">{{ displayApproveStatus(item.DocStatus) }}</span>
-                </div>
-              </li>
-            </ul>
-            <div v-else class="empty-state">There are no documents in the current dashboard scope yet.</div>
-          </article>
-        </section>
-
-        <section class="panel-card">
-          <div class="panel-head">
-            <div>
-              <h2>Recent Activity</h2>
-              <p>Summary of documents you recently approved, returned, or rejected</p>
-            </div>
-            <button class="panel-link" @click="router.push('/main/history')">View All</button>
-          </div>
-
-          <div v-if="actedPreview.length" class="history-grid compact-history-grid">
-            <article v-for="item in actedPreview" :key="`acted-${item.Id}-${item.ActionAt}`" class="history-card" @click="openRecentActivity(item)">
-              <div class="history-top">
-                <div>
-                  <div class="activity-doc">{{ item.DocNo || '-' }}</div>
-                  <div class="activity-title">{{ item.ProjectTitle || '-' }}</div>
-                </div>
-                <span class="status-badge" :class="actionBadgeClass(item.Action)">{{ actionLabel(item.Action) }}</span>
-              </div>
-              <div class="history-meta">
-                <span>{{ item.DocType || '-' }}</span>
-                <span>{{ formatDateTime(item.ActionAt || item.CreateDate) }}</span>
-              </div>
-              <div class="history-footer">
-                <span>{{ item.RequesterDepartment || '-' }}</span>
-                <strong>{{ formatNumber(item.Amount) }}</strong>
-              </div>
-            </article>
-          </div>
-          <div v-else class="empty-state">No recent activity available yet.</div>
-        </section>
       </template>
     </section>
 
@@ -177,22 +95,16 @@
                 <textarea :value="pendingDetail.ProjectTitle || '-'" readonly></textarea>
               </div>
 
-              <div class="form-row spacing-top">
-                <label>Pay-in to bank account of : Bank Name</label>
-                <input :value="(pendingDetail.BankInfo || '').split('\n')[0] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Account Number</label>
-                <input :value="(pendingDetail.BankInfo || '').split('\n')[1] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Notification e-mail</label>
-                <input :value="pendingDetail.NotifyEmail || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Remark</label>
-                <input :value="pendingDetail.Remark || '-'" readonly />
-              </div>
+              <template v-if="!isPendingPettyCashSettlement">
+                <div v-if="isPendingPettyCash || isPendingSettlement" class="form-row spacing-top">
+                  <label>Account Number</label>
+                  <input :value="pendingDetail.BankInfo || '-'" readonly />
+                </div>
+                <div v-else class="form-row spacing-top">
+                  <label>Vendor Name</label>
+                  <input :value="pendingDetail.VendorName || '-'" readonly />
+                </div>
+              </template>
             </template>
 
             <template v-if="isPendingFreeForm">
@@ -232,12 +144,11 @@
             <table v-if="isPendingSettlement" class="item-table">
               <thead>
                 <tr>
-                  <th style="width:10%">DATE</th>
-                  <th style="width:46%">DESCRIPTION</th>
-                  <th style="width:12%" class="text-center">AMOUNT</th>
-                  <th style="width:10%" class="text-center">VAT 7%</th>
-                  <th style="width:9%" class="text-center">( WHT )</th>
-                  <th style="width:13%" class="text-center">TOTAL</th>
+                  <th style="width:12%">DATE</th>
+                  <th style="width:48%">DESCRIPTION</th>
+                  <th style="width:14%" class="text-center">AMOUNT</th>
+                  <th style="width:12%" class="text-center">VAT ({{ formatNumber(pendingVatSummary.vatRate) }}%)</th>
+                  <th style="width:14%" class="text-center">TOTAL</th>
                 </tr>
               </thead>
               <tbody>
@@ -246,13 +157,12 @@
                   <td>{{ item.ItemDescription || '-' }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                   <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
-                  <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
-                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + Number(item.VatAmount||0)) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                  <td colspan="4" class="text-end fw-bold">TOTAL AMOUNT:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pendingSettlExpenses) }}</td>
                 </tr>
               </tfoot>
@@ -408,6 +318,41 @@
               </div>
             </div>
 
+            <!-- Petty Cash Settlement expense table -->
+            <table v-else-if="isPendingPettyCashSettlement" class="item-table pcs-table">
+              <thead>
+                <tr>
+                  <th style="width: 4%">No</th>
+                  <th style="width: 26%">Description / รายละเอียด</th>
+                  <th style="width: 12%">A/C Code</th>
+                  <th style="width: 14%">ค่าใช้จ่ายก่อน VAT</th>
+                  <th style="width: 14%">VAT 7%</th>
+                  <th style="width: 14%">หัก WHT 3%/5%</th>
+                  <th style="width: 16%">จ่ายสุทธิ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, index) in pendingPettyCashSettlementItems" :key="row.Id || index">
+                  <td class="text-center">{{ index + 1 }}</td>
+                  <td>{{ row.CategoryLabelTh || '-' }}<br /><span class="pcs-fixed-label-en">{{ row.CategoryLabelEn || '' }}</span></td>
+                  <td>{{ row.ACCode || '-' }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.AmountBeforeVat) }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.VatAmount) }}</td>
+                  <td class="text-right-amount">{{ formatNumber(row.WhtAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(row.NetAmount) }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end fw-bold">รวม / Total:</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingPettyCashSettlementTotals.amountBeforeVat) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingPettyCashSettlementTotals.vatAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingPettyCashSettlementTotals.whtAmount) }}</td>
+                  <td class="text-right-amount fw-bold">{{ formatNumber(pendingPettyCashSettlementTotals.netAmount) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+
             <!-- Standard items -->
             <table v-else class="item-table">
               <thead>
@@ -418,6 +363,7 @@
                   <th style="width: 12%">Price</th>
                   <th v-if="isPendingFreeForm" style="width: 10%">Unit</th>
                   <th v-if="isPendingFreeForm" style="width: 15%">Remark</th>
+                  <th v-if="!isPendingFreeForm && !isPendingPettyCash" style="width: 8%">Tax</th>
                   <th style="width: 15%">Amount</th>
                 </tr>
               </thead>
@@ -429,20 +375,21 @@
                   <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
                   <td v-if="isPendingFreeForm">{{ item.Unit || '-' }}</td>
                   <td v-if="isPendingFreeForm">{{ item.Remark || '-' }}</td>
+                  <td v-if="!isPendingFreeForm && !isPendingPettyCash" class="text-center">{{ itemTaxLabel(item) }}</td>
                   <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                 </tr>
               </tbody>
               <tfoot>
                 <tr>
-                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                  <td :colspan="pendingItemsFooterColspan" class="text-end fw-bold">Subtotal:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.subTotalAmount) }}</td>
                 </tr>
                 <tr>
-                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(pendingVatSummary.vatRate) }}%):</td>
+                  <td :colspan="pendingItemsFooterColspan" class="text-end fw-bold">VAT ({{ formatNumber(pendingVatSummary.vatRate) }}%):</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.vatAmount) }}</td>
                 </tr>
                 <tr>
-                  <td :colspan="isPendingFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                  <td :colspan="pendingItemsFooterColspan" class="text-end fw-bold">Total Amount:</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pendingVatSummary.totalAmount) }}</td>
                 </tr>
               </tfoot>
@@ -472,25 +419,6 @@
             </div>
           </div>
 
-          <div v-if="flowSteps.length" class="flow-section">
-            <div class="flow-inner">
-              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
-              <div class="flow-grid">
-                <div
-                  v-for="step in flowSteps"
-                  :key="step.id || `${step.step_no}-${step.approver_id}`"
-                  class="flow-node-wrap"
-                >
-                  <div class="flow-node" :class="flowNodeClass(step)">
-                    <span>{{ workflowSymbol(step) }}</span>
-                  </div>
-                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div v-if="pendingDetail.Actions?.length" class="history-section">
             <div class="block-head">Approval History</div>
             <table class="item-table">
@@ -511,6 +439,25 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div v-if="flowSteps.length" class="flow-section">
+            <div class="flow-inner">
+              <div class="flow-track" :style="flowTrackStyle(flowSteps)"></div>
+              <div class="flow-grid">
+                <div
+                  v-for="step in flowSteps"
+                  :key="step.id || `${step.step_no}-${step.approver_id}`"
+                  class="flow-node-wrap"
+                >
+                  <div class="flow-node" :class="flowNodeClass(step)">
+                    <span>{{ workflowSymbol(step) }}</span>
+                  </div>
+                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
+                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -588,22 +535,16 @@
                 <textarea :value="historyDetail.ProjectTitle || '-'" readonly></textarea>
               </div>
 
-              <div class="form-row spacing-top">
-                <label>Pay-in to bank account of : Bank Name</label>
-                <input :value="(historyDetail.BankInfo || '').split('\n')[0] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Account Number</label>
-                <input :value="(historyDetail.BankInfo || '').split('\n')[1] || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Notification e-mail</label>
-                <input :value="historyDetail.NotifyEmail || '-'" readonly />
-              </div>
-              <div class="form-row spacing-top">
-                <label>Remark</label>
-                <input :value="historyDetail.Remark || '-'" readonly />
-              </div>
+              <template v-if="!isHistoryPettyCashSettlement">
+                <div v-if="isHistoryPettyCash || isHistorySettlement" class="form-row spacing-top">
+                  <label>Account Number</label>
+                  <input :value="historyDetail.BankInfo || '-'" readonly />
+                </div>
+                <div v-else class="form-row spacing-top">
+                  <label>Vendor Name</label>
+                  <input :value="historyDetail.VendorName || '-'" readonly />
+                </div>
+              </template>
             </template>
 
             <template v-if="isHistoryFreeForm">
@@ -645,12 +586,11 @@
               <table v-if="isHistorySettlement" class="item-table">
                 <thead>
                   <tr>
-                    <th style="width:10%">DATE</th>
-                    <th style="width:46%">DESCRIPTION</th>
-                    <th style="width:12%" class="text-center">AMOUNT</th>
-                    <th style="width:10%" class="text-center">VAT 7%</th>
-                    <th style="width:9%" class="text-center">( WHT )</th>
-                    <th style="width:13%" class="text-center">TOTAL</th>
+                    <th style="width:12%">DATE</th>
+                    <th style="width:48%">DESCRIPTION</th>
+                    <th style="width:14%" class="text-center">AMOUNT</th>
+                    <th style="width:12%" class="text-center">VAT ({{ formatNumber(historyVatSummary.vatRate) }}%)</th>
+                    <th style="width:14%" class="text-center">TOTAL</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -659,13 +599,12 @@
                     <td>{{ item.ItemDescription || '-' }}</td>
                     <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                     <td class="text-right-amount">{{ Number(item.VatAmount) ? formatNumber(item.VatAmount) : '-' }}</td>
-                    <td class="text-right-amount">{{ Number(item.WHT) ? formatNumber(item.WHT) : '-' }}</td>
-                    <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + (Number(item.HasVat) ? Math.round(Number(item.Amount)*7)/100 : 0) - Number(item.WHT||0)) }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(Number(item.Amount||0) + Number(item.VatAmount||0)) }}</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                    <td colspan="4" class="text-end fw-bold">TOTAL AMOUNT:</td>
                     <td class="text-right-amount fw-bold">{{ formatNumber(historySettlExpenses) }}</td>
                   </tr>
                 </tfoot>
@@ -821,6 +760,41 @@
                 </div>
               </div>
 
+              <!-- Petty Cash Settlement expense table -->
+              <table v-else-if="isHistoryPettyCashSettlement" class="item-table pcs-table">
+                <thead>
+                  <tr>
+                    <th style="width: 4%">No</th>
+                    <th style="width: 26%">Description / รายละเอียด</th>
+                    <th style="width: 12%">A/C Code</th>
+                    <th style="width: 14%">ค่าใช้จ่ายก่อน VAT</th>
+                    <th style="width: 14%">VAT 7%</th>
+                    <th style="width: 14%">หัก WHT 3%/5%</th>
+                    <th style="width: 16%">จ่ายสุทธิ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(row, index) in historyPettyCashSettlementItems" :key="row.Id || index">
+                    <td class="text-center">{{ index + 1 }}</td>
+                    <td>{{ row.CategoryLabelTh || '-' }}<br /><span class="pcs-fixed-label-en">{{ row.CategoryLabelEn || '' }}</span></td>
+                    <td>{{ row.ACCode || '-' }}</td>
+                    <td class="text-right-amount">{{ formatNumber(row.AmountBeforeVat) }}</td>
+                    <td class="text-right-amount">{{ formatNumber(row.VatAmount) }}</td>
+                    <td class="text-right-amount">{{ formatNumber(row.WhtAmount) }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(row.NetAmount) }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3" class="text-end fw-bold">รวม / Total:</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyPettyCashSettlementTotals.amountBeforeVat) }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyPettyCashSettlementTotals.vatAmount) }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyPettyCashSettlementTotals.whtAmount) }}</td>
+                    <td class="text-right-amount fw-bold">{{ formatNumber(historyPettyCashSettlementTotals.netAmount) }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+
               <!-- Standard items -->
               <table v-else class="item-table">
                 <thead>
@@ -831,6 +805,7 @@
                     <th style="width: 12%">Price</th>
                     <th v-if="isHistoryFreeForm" style="width: 10%">Unit</th>
                     <th v-if="isHistoryFreeForm" style="width: 15%">Remark</th>
+                    <th v-if="!isHistoryFreeForm && !isHistoryPettyCash" style="width: 8%">Tax</th>
                     <th style="width: 15%">Amount</th>
                   </tr>
                 </thead>
@@ -842,20 +817,21 @@
                     <td class="text-right-amount">{{ formatNumber(item.Price) }}</td>
                     <td v-if="isHistoryFreeForm">{{ item.Unit || '-' }}</td>
                     <td v-if="isHistoryFreeForm">{{ item.Remark || '-' }}</td>
+                    <td v-if="!isHistoryFreeForm && !isHistoryPettyCash" class="text-center">{{ itemTaxLabel(item) }}</td>
                     <td class="text-right-amount">{{ formatNumber(item.Amount) }}</td>
                   </tr>
                 </tbody>
                 <tfoot>
                   <tr>
-                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                    <td :colspan="historyItemsFooterColspan" class="text-end fw-bold">Subtotal:</td>
                     <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.subTotalAmount) }}</td>
                   </tr>
                   <tr>
-                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">VAT ({{ formatNumber(historyVatSummary.vatRate) }}%):</td>
+                    <td :colspan="historyItemsFooterColspan" class="text-end fw-bold">VAT ({{ formatNumber(historyVatSummary.vatRate) }}%):</td>
                     <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.vatAmount) }}</td>
                   </tr>
                   <tr>
-                    <td :colspan="isHistoryFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                    <td :colspan="historyItemsFooterColspan" class="text-end fw-bold">Total Amount:</td>
                     <td class="text-right-amount fw-bold">{{ formatNumber(historyVatSummary.totalAmount) }}</td>
                   </tr>
                 </tfoot>
@@ -873,25 +849,6 @@
                   class="file-name"
                   :title="file.name"
                 >{{ file.displayName }}</a>
-              </div>
-            </div>
-          </div>
-
-          <div v-if="historyFlowSteps.length" class="flow-section">
-            <div class="flow-inner">
-              <div class="flow-track" :style="flowTrackStyle(historyFlowSteps)"></div>
-              <div class="flow-grid">
-                <div
-                  v-for="step in historyFlowSteps"
-                  :key="step.id || `${step.step_no}-${step.approver_id}`"
-                  class="flow-node-wrap"
-                >
-                  <div class="flow-node" :class="flowNodeClass(step)">
-                    <span>{{ workflowSymbol(step) }}</span>
-                  </div>
-                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
-                </div>
               </div>
             </div>
           </div>
@@ -917,6 +874,25 @@
                   </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <div v-if="historyFlowSteps.length" class="flow-section">
+            <div class="flow-inner">
+              <div class="flow-track" :style="flowTrackStyle(historyFlowSteps)"></div>
+              <div class="flow-grid">
+                <div
+                  v-for="step in historyFlowSteps"
+                  :key="step.id || `${step.step_no}-${step.approver_id}`"
+                  class="flow-node-wrap"
+                >
+                  <div class="flow-node" :class="flowNodeClass(step)">
+                    <span>{{ workflowSymbol(step) }}</span>
+                  </div>
+                  <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
+                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -973,13 +949,6 @@ const actedPreview = computed(() => dashboard.value.acted.slice(0, 3))
 const greetingTitle = computed(() => {
   const firstName = authStore.user?.first_name || authStore.user?.username || 'User'
   return `Welcome, ${firstName}`
-})
-
-const roleText = computed(() => {
-  if (canApprove.value && isRequester.value) return 'Requester + Approver'
-  if (canApprove.value) return 'Approver'
-  if (isRequester.value) return 'Requester'
-  return 'User'
 })
 
 const summaryCards = computed(() => {
@@ -1080,29 +1049,57 @@ const resolveDocTypeId = (record) => {
 }
 
 const attachmentRows = computed(() => {
-  return attachmentRowsFromRecord(pendingDetail.value)
+  if (isPendingSettlement.value) return []
+  const rows = attachmentRowsFromRecord(pendingDetail.value)
+  return isPendingFreeForm.value ? rows : rows.slice(0, 1)
 })
 
 const historyAttachmentRows = computed(() => {
-  return attachmentRowsFromRecord(historyDetail.value)
+  if (isHistorySettlement.value) return []
+  const rows = attachmentRowsFromRecord(historyDetail.value)
+  return isHistoryFreeForm.value ? rows : rows.slice(0, 1)
 })
 const pendingVatSummary = computed(() => getDetailVatSummary(pendingDetail.value, pendingDetail.value?.Items || []))
 const historyVatSummary = computed(() => getDetailVatSummary(historyDetail.value, historyDetail.value?.Items || []))
 
+const itemTaxLabel = (item) => {
+  const taxType = item?.TaxType || (Number(item?.HasVat) ? 'VAT' : 'NONE')
+  return taxType === 'VAT' ? 'VAT' : '–'
+}
+
 const isPendingSettlement = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'advancesettlement')
+const isPendingPettyCash = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'pettycash')
 const isPendingDar = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'dar')
 const isPendingCompareForm = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'compareform')
 const isPendingFreeForm = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'freeform')
+const isPendingPettyCashSettlement = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'pettycashsettlement')
+const pendingItemsFooterColspan = computed(() => {
+  if (isPendingFreeForm.value) return 6
+  return isPendingPettyCash.value ? 4 : 5
+})
 const pendingCompareMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.CompareMeta || '{}') } catch { return {} } })
 const pendingFreeFormMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.FreeFormMeta || '{}') } catch { return {} } })
 const pendingFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(pendingFreeFormMeta.value.details || ''))
 const pendingFreeFormData = ref({ ccList: [], approvers: [] })
 const pendingCompareData = ref({ vendors: [], items: [] })
+const pendingPettyCashSettlementItems = ref([])
+const pendingPettyCashSettlementTotals = computed(() =>
+  pendingPettyCashSettlementItems.value.reduce(
+    (acc, row) => {
+      acc.amountBeforeVat += Number(row.AmountBeforeVat) || 0
+      acc.vatAmount += Number(row.VatAmount) || 0
+      acc.whtAmount += Number(row.WhtAmount) || 0
+      acc.netAmount += Number(row.NetAmount) || 0
+      return acc
+    },
+    { amountBeforeVat: 0, vatAmount: 0, whtAmount: 0, netAmount: 0 }
+  )
+)
 const pendingAdvMeta = computed(() => { try { return JSON.parse(pendingDetail.value?.AdvanceMeta || '{}') } catch { return {} } })
 const pendingSettlExpenses = computed(() => (pendingDetail.value?.Items || []).reduce((s, item) => {
   const amt = Number(item.Amount ?? 0)
   const vat = Number(item.VatAmount ?? 0)
-  return s + amt + vat - Number(item.WHT ?? 0)
+  return s + amt + vat
 }, 0))
 const pendingSettlReturn = computed(() => Number(pendingAdvMeta.value.advancedAmount || 0) - Number(pendingAdvMeta.value.expenses || 0))
 const pendingDarCostOrig  = computed(() => Number(pendingAdvMeta.value.darCostOrig  ?? 0))
@@ -1116,19 +1113,38 @@ const pendingDarNbvReval  = computed(() => pendingDarCostReval.value + pendingDa
 const pendingDarNbvBal    = computed(() => pendingDarCostBal.value + pendingDarAdBal.value)
 
 const isHistorySettlement = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'advancesettlement')
+const isHistoryPettyCash = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'pettycash')
 const isHistoryDar = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'dar')
 const isHistoryCompareForm = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'compareform')
 const isHistoryFreeForm = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'freeform')
+const isHistoryPettyCashSettlement = computed(() => resolveTemplateKey(historyDetail.value?.DocType || '') === 'pettycashsettlement')
+const historyItemsFooterColspan = computed(() => {
+  if (isHistoryFreeForm.value) return 6
+  return isHistoryPettyCash.value ? 4 : 5
+})
 const historyCompareMeta = computed(() => { try { return JSON.parse(historyDetail.value?.CompareMeta || '{}') } catch { return {} } })
 const historyFreeFormMeta = computed(() => { try { return JSON.parse(historyDetail.value?.FreeFormMeta || '{}') } catch { return {} } })
 const historyFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(historyFreeFormMeta.value.details || ''))
 const historyFreeFormData = ref({ ccList: [], approvers: [] })
 const historyCompareData = ref({ vendors: [], items: [] })
+const historyPettyCashSettlementItems = ref([])
+const historyPettyCashSettlementTotals = computed(() =>
+  historyPettyCashSettlementItems.value.reduce(
+    (acc, row) => {
+      acc.amountBeforeVat += Number(row.AmountBeforeVat) || 0
+      acc.vatAmount += Number(row.VatAmount) || 0
+      acc.whtAmount += Number(row.WhtAmount) || 0
+      acc.netAmount += Number(row.NetAmount) || 0
+      return acc
+    },
+    { amountBeforeVat: 0, vatAmount: 0, whtAmount: 0, netAmount: 0 }
+  )
+)
 const historyAdvMeta = computed(() => { try { return JSON.parse(historyDetail.value?.AdvanceMeta || '{}') } catch { return {} } })
 const historySettlExpenses = computed(() => (historyDetail.value?.Items || []).reduce((s, item) => {
   const amt = Number(item.Amount ?? 0)
   const vat = Number(item.VatAmount ?? 0)
-  return s + amt + vat - Number(item.WHT ?? 0)
+  return s + amt + vat
 }, 0))
 const historySettlReturn = computed(() => Number(historyAdvMeta.value.advancedAmount || 0) - Number(historyAdvMeta.value.expenses || 0))
 const historyDarCostOrig  = computed(() => Number(historyAdvMeta.value.darCostOrig  ?? 0))
@@ -1290,6 +1306,17 @@ const loadFreeFormData = async (approvalId, target) => {
   }
 }
 
+const loadPettyCashSettlementItems = async (approvalId, target) => {
+  if (!approvalId) return
+  try {
+    const data = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/pettycash-settlement-items`)
+    target.value = data.items || []
+  } catch (err) {
+    console.error('Failed to load petty cash settlement items', err)
+    target.value = []
+  }
+}
+
 const loadPendingDetail = async (id) => {
   detailLoading.value = true
   detailError.value = ''
@@ -1301,6 +1328,9 @@ const loadPendingDetail = async (id) => {
     }
     if (resolveTemplateKey(pendingDetail.value?.DocType || '') === 'freeform') {
       await loadFreeFormData(id, pendingFreeFormData)
+    }
+    if (resolveTemplateKey(pendingDetail.value?.DocType || '') === 'pettycashsettlement') {
+      await loadPettyCashSettlementItems(id, pendingPettyCashSettlementItems)
     }
   } catch (err) {
     console.error('Load dashboard pending detail failed:', err)
@@ -1323,6 +1353,9 @@ const loadHistoryDetail = async (id) => {
     }
     if (resolveTemplateKey(historyDetail.value?.DocType || '') === 'freeform') {
       await loadFreeFormData(id, historyFreeFormData)
+    }
+    if (resolveTemplateKey(historyDetail.value?.DocType || '') === 'pettycashsettlement') {
+      await loadPettyCashSettlementItems(id, historyPettyCashSettlementItems)
     }
   } catch (err) {
     console.error('Load dashboard history detail failed:', err)
@@ -2028,6 +2061,7 @@ onMounted(async () => {
 }
 
 .settl-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.pcs-fixed-label-en { font-size: 11px; color: #5d6f64; }
 .settl-row { display: flex; align-items: center; gap: 8px; background: #f8faf9; border: 1px solid #cde0d4; border-radius: 6px; padding: 6px 12px; }
 .settl-lbl { font-weight: 700; font-size: 12px; color: #244131; white-space: nowrap; }
 .settl-val { font-size: 13px; font-weight: 600; }

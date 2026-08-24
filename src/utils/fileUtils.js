@@ -36,10 +36,23 @@ export const displayAttachmentName = (value) => {
   }
 }
 
-export const emptyEditableAttachments = () => ATTACHMENT_FIELDS.map(() => ({ file: null, name: '' }))
+const ADVANCE_SETTLEMENT_DOC_TYPE_ID = 7
 
-export const editableAttachmentsFromRecord = (record) =>
-  ATTACHMENT_FIELDS.map((field) => ({ file: null, name: record?.[field] || '' }))
+// How many attachment slots (File1..File4) a doc type gets: Free Form keeps
+// all 4, Advance Settlement gets none, everything else gets a single
+// optional slot. `isFreeForm`/`docTypeId` are both optional so existing call
+// sites (mid-migration) keep working and default to the safe single-slot case.
+const attachmentSlotCount = ({ isFreeForm = false, docTypeId = null } = {}) => {
+  if (isFreeForm) return MAX_ATTACHMENT_COUNT
+  if (docTypeId === ADVANCE_SETTLEMENT_DOC_TYPE_ID) return 0
+  return 1
+}
+
+export const emptyEditableAttachments = (options = {}) =>
+  ATTACHMENT_FIELDS.slice(0, attachmentSlotCount(options)).map(() => ({ file: null, name: '' }))
+
+export const editableAttachmentsFromRecord = (record, options = {}) =>
+  ATTACHMENT_FIELDS.slice(0, attachmentSlotCount(options)).map((field) => ({ file: null, name: record?.[field] || '' }))
 
 export const attachmentRowsFromRecord = (record) =>
   ATTACHMENT_FIELDS.map((field) => record?.[field])

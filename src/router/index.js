@@ -88,15 +88,9 @@ const router = createRouter({
       path: '/main/waiting',
       name: 'WaitingApprovals',
       component: () => import('@/pages/WaitingApprovalList.vue'),
-      meta: {
-        requiresAuth: true,
-        requiresPermission: 'approval:approve',
-      },
-    },
-    {
-      path: '/main/history',
-      name: 'ApprovalHistory',
-      component: () => import('@/pages/ApprovalHistory.vue'),
+      // No requiresPermission gate: this page's own API call is scoped to
+      // items directly assigned to the logged-in user (see server.js), so an
+      // ad-hoc Free Form approver with no Approver role can still reach it.
       meta: { requiresAuth: true },
     },
     {
@@ -115,10 +109,10 @@ const router = createRouter({
       path: '/approvals/approve/:id',
       name: 'ApproveView',
       component: () => import('@/pages/ApproveView.vue'),
-      meta: {
-        requiresAuth: true,
-        requiresPermission: 'approval:approve',
-      },
+      // No requiresPermission gate: ApproveView's own canAct check (and the
+      // sp_ProcessApproval authorization server-side) decide who can actually
+      // act, so ad-hoc Free Form approvers with no Approver role can still open it.
+      meta: { requiresAuth: true },
     },
     {
       path: '/public/approve/:token',

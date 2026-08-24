@@ -18,19 +18,6 @@
               ></textarea>
               <p v-if="dialog.error" class="remark-error">{{ dialog.error }}</p>
             </div>
-
-            <div v-if="dialog.requirePoNumber" class="remark-field">
-              <label for="action-po-number-input">
-                PO Number <span class="required-mark">*</span>
-              </label>
-              <input
-                id="action-po-number-input"
-                v-model="dialog.poNumber"
-                type="text"
-                placeholder="PO Number is required"
-              />
-              <p v-if="dialog.poNumberError" class="remark-error">{{ dialog.poNumberError }}</p>
-            </div>
           </div>
 
           <div class="notify-actions">
@@ -55,14 +42,10 @@ const confirm = () => {
     dialog.value.error = 'Please enter a remark before proceeding.'
     return
   }
-  if (dialog.value.requirePoNumber && !dialog.value.poNumber.trim()) {
-    dialog.value.poNumberError = 'Please enter a PO Number before proceeding.'
-    return
-  }
-  closeApprovalActionDialog({ confirmed: true, remark: dialog.value.remark, poNumber: dialog.value.poNumber })
+  closeApprovalActionDialog({ confirmed: true, remark: dialog.value.remark })
 }
 
-const cancel = () => closeApprovalActionDialog({ confirmed: false, remark: '', poNumber: '' })
+const cancel = () => closeApprovalActionDialog({ confirmed: false, remark: '' })
 </script>
 
 <style scoped>

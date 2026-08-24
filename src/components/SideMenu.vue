@@ -20,9 +20,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { fetchJson } from '@/services/api'
 
 defineProps({
   open: {
@@ -35,9 +36,24 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
+// Ad-hoc Free Form approvers have no Approver role, so authStore.can()
+// alone would hide this menu even though they have a real item waiting —
+// fall back to an actual pending-item check for them. Fetched once on
+// mount (a point-in-time snapshot, not live-updating).
+const pendingCount = ref(0)
+onMounted(async () => {
+  if (!authStore.isLoggedIn) return
+  try {
+    const rows = await fetchJson(`${import.meta.env.VITE_API_APP_URL}/api/approvals/waiting`)
+    pendingCount.value = Array.isArray(rows) ? rows.length : 0
+  } catch {
+    pendingCount.value = 0
+  }
+})
+
 const baseMenus = [
   {
-    label: 'Approval Requests',
+    label: 'My List',
     path: '/approvals',
     icon: 'M5 5h4v4H5V5zm5 0h4v4h-4V5zm5 0h4v4h-4V5zM5 10h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4zM5 15h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4z',
     hidden: () => !authStore.hasRole('Requester'),
@@ -46,12 +62,6 @@ const baseMenus = [
     label: 'Pending Approvals',
     path: '/main/waiting',
     icon: 'M12 3.75A8.25 8.25 0 1 0 20.25 12 8.26 8.26 0 0 0 12 3.75zm0 1.5A6.75 6.75 0 1 1 5.25 12 6.76 6.76 0 0 1 12 5.25zm.75 2.5h-1.5V12a.75.75 0 0 0 .75.75H16v-1.5h-3.25V7.75z',
-    hidden: () => !authStore.can('approval:approve'),
-  },
-  {
-    label: 'Approval History',
-    path: '/main/history',
-    icon: 'M12 3.75A8.25 8.25 0 1 0 20.25 12h-1.5A6.75 6.75 0 1 1 12 5.25v3l4-2.5-4-2.5v1.5zm.75 4h-1.5V12c0 .41.34.75.75.75H16v-1.5h-3.25v-3.5z',
     hidden: () => false,
   },
   {

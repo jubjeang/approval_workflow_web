@@ -3,8 +3,8 @@
     <section class="page-shell">
       <div class="page-head">
         <div>
-          <h2 class="page-title">Approval Requests</h2>
-          <p class="page-subtitle">Showing request documents.</p>
+          <h2 class="page-title">My List</h2>
+          <p class="page-subtitle">Showing documents you requested or participate in approving.</p>
         </div>
         <button
           class="refresh-btn"
@@ -14,6 +14,25 @@
         >
           Create Document
         </button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card approved">
+          <div class="summary-label">Approved</div>
+          <div class="summary-value">{{ summary.approved }}</div>
+        </article>
+        <article class="summary-card returned">
+          <div class="summary-label">Returned</div>
+          <div class="summary-value">{{ summary.returned }}</div>
+        </article>
+        <article class="summary-card rejected">
+          <div class="summary-label">Rejected</div>
+          <div class="summary-value">{{ summary.rejected }}</div>
+        </article>
+        <article class="summary-card inprocess">
+          <div class="summary-label">In Progress</div>
+          <div class="summary-value">{{ summary.inprocess }}</div>
+        </article>
       </div>
 
       <div class="search-section">
@@ -28,6 +47,17 @@
                 placeholder="Search document no., title, or document type"
                 @keyup.enter="applySearch"
               />
+            </div>
+          </div>
+          <div class="search-field doctype-field inline-field">
+            <label for="approval-doctype-filter">Type</label>
+            <div class="field-control">
+              <select id="approval-doctype-filter" v-model="docTypeFilter">
+                <option value="">All</option>
+                <option v-for="docType in docTypeOptions" :key="docType" :value="docType">
+                  {{ docType }}
+                </option>
+              </select>
             </div>
           </div>
           <div class="search-field status-field inline-field">
@@ -382,16 +412,6 @@
                     ><input v-model="form.docNo" class="doc-no-input" readonly />
                   </div>
                   <template v-if="isDar">
-                    <div class="form-row">
-                      <label>Date Open <span class="req">*</span></label>
-                      <input v-if="isDetailMode" :value="form.darDateOpen" readonly />
-                      <input v-else type="date" v-model="form.darDateOpen" />
-                    </div>
-                    <div class="form-row">
-                      <label>Date Closed <span class="req">*</span></label>
-                      <input v-if="isDetailMode" :value="form.darDateClosed" readonly />
-                      <input v-else type="date" v-model="form.darDateClosed" />
-                    </div>
                     <div class="form-row">
                       <label>Asset class <span class="req">*</span></label>
                       <input v-if="isDetailMode" :value="form.darAssetClass" readonly />
@@ -780,25 +800,14 @@
                   </template>
                 </div>
 
-                <template v-if="!isCompareForm && !isFreeForm">
-                  <div class="form-row spacing-top">
-                    <label>Pay-in to bank account of : Bank Name <span class="req">*</span></label
-                    ><input v-model="form.bank" placeholder="Bank Name / ชื่อธนาคาร" />
-                  </div>
-                  <div class="form-row spacing-top">
+                <template v-if="!isCompareForm && !isFreeForm && !isPettyCashSettlement">
+                  <div v-if="isPettyCash || isAdvanceSettlement" class="form-row spacing-top">
                     <label>Account Number <span class="req">*</span></label
                     ><input v-model="form.bankAccountNo" placeholder="Account No. / หมายเลขบัญชี" />
                   </div>
-                  <div class="form-row spacing-top">
-                    <label>Notification e-mail <span class="req">*</span></label
-                    ><input v-model="form.email" />
-                  </div>
-                  <div class="form-row spacing-top">
-                    <label>Remark</label><input v-model="form.remark" />
-                  </div>
-                  <div v-if="isPoNumberDocType" class="form-row spacing-top">
-                    <label>PO Number</label>
-                    <input :value="form.poNumber || '-'" readonly />
+                  <div v-else class="form-row spacing-top">
+                    <label>Vendor Name</label>
+                    <input v-model="form.vendorName" placeholder="Vendor Name" />
                   </div>
                 </template>
               </div>
@@ -811,10 +820,9 @@
                     <tr>
                       <th style="width: 10%">DATE</th>
                       <th style="width: 45%">DESCRIPTION</th>
-                      <th style="width: 11%" class="text-center">AMOUNT</th>
-                      <th style="width: 9%" class="text-center">VAT 7%</th>
-                      <th style="width: 9%" class="text-center">( WHT )</th>
-                      <th style="width: 11%" class="text-center">TOTAL</th>
+                      <th style="width: 13%" class="text-center">AMOUNT</th>
+                      <th style="width: 12%" class="text-center">TAX</th>
+                      <th style="width: 13%" class="text-center">TOTAL</th>
                       <th style="width: 5%" class="text-center">
                         <button
                           v-if="!isDetailMode"
@@ -855,28 +863,11 @@
                         }}</span>
                       </td>
                       <td>
-                        <input
-                          v-if="!isDetailMode"
-                          type="number"
-                          step="0.01"
-                          v-model.number="item.vatAmt"
-                          class="text-right-input small-input"
-                        />
-                        <span v-else class="text-right-amount">{{
-                          item.vatAmt ? formatNumber(item.vatAmt) : '-'
-                        }}</span>
-                      </td>
-                      <td>
-                        <input
-                          v-if="!isDetailMode"
-                          type="number"
-                          step="0.01"
-                          v-model.number="item.wht"
-                          class="text-right-input small-input"
-                        />
-                        <span v-else class="text-right-amount">{{
-                          item.wht ? formatNumber(item.wht) : '-'
-                        }}</span>
+                        <select v-if="!isDetailMode" v-model="item.taxType" class="small-input">
+                          <option value="NONE">No VAT</option>
+                          <option value="VAT">VAT</option>
+                        </select>
+                        <span v-else>{{ item.taxType === 'VAT' ? 'VAT' : 'No VAT' }}</span>
                       </td>
                       <td class="text-right-amount fw-bold">
                         {{ formatNumber(settlItemTotal(item)) }}
@@ -895,7 +886,7 @@
                   </tbody>
                   <tfoot>
                     <tr>
-                      <td colspan="5" class="text-end fw-bold">TOTAL AMOUNT:</td>
+                      <td colspan="4" class="text-end fw-bold">TOTAL AMOUNT:</td>
                       <td class="text-right-amount fw-bold">{{ formatNumber(settlExpenses) }}</td>
                       <td></td>
                     </tr>
@@ -1373,6 +1364,85 @@
                 </div>
               </div>
 
+              <!-- ── Petty Cash Settlement expense table ── -->
+              <div v-else-if="isPettyCashSettlement" class="item-section">
+                <table class="item-table pcs-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 4%">No</th>
+                      <th style="width: 26%">Description / รายละเอียด</th>
+                      <th style="width: 12%">A/C Code</th>
+                      <th style="width: 14%">ค่าใช้จ่ายก่อน VAT</th>
+                      <th style="width: 14%">VAT 7%</th>
+                      <th style="width: 14%">หัก WHT 3%/5%</th>
+                      <th style="width: 16%">จ่ายสุทธิ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(row, index) in pettyCashSettlementItems" :key="index">
+                      <td class="text-center">{{ index + 1 }}</td>
+                      <td>
+                        <template v-if="row.categoryId">
+                          <div class="pcs-fixed-label">{{ row.categoryLabelTh }}</div>
+                          <div class="pcs-fixed-label-en">{{ row.categoryLabelEn }}</div>
+                        </template>
+                        <input
+                          v-else-if="!isDetailMode"
+                          v-model="row.customLabel"
+                          placeholder="ระบุรายละเอียด / specify"
+                        />
+                        <span v-else>{{ row.customLabel || '-' }}</span>
+                      </td>
+                      <td>
+                        <span v-if="row.categoryId">{{ row.acCode || '-' }}</span>
+                        <input v-else-if="!isDetailMode" v-model="row.customACCode" class="small-input" />
+                        <span v-else>{{ row.customACCode || '-' }}</span>
+                      </td>
+                      <td>
+                        <input
+                          v-if="!isDetailMode"
+                          type="number"
+                          step="0.01"
+                          v-model.number="row.amountBeforeVat"
+                          class="text-right-input small-input"
+                        />
+                        <span v-else class="text-right-amount">{{ formatNumber(row.amountBeforeVat) }}</span>
+                      </td>
+                      <td>
+                        <input
+                          v-if="!isDetailMode"
+                          type="number"
+                          step="0.01"
+                          v-model.number="row.vatAmount"
+                          class="text-right-input small-input"
+                        />
+                        <span v-else class="text-right-amount">{{ formatNumber(row.vatAmount) }}</span>
+                      </td>
+                      <td>
+                        <input
+                          v-if="!isDetailMode"
+                          type="number"
+                          step="0.01"
+                          v-model.number="row.whtAmount"
+                          class="text-right-input small-input"
+                        />
+                        <span v-else class="text-right-amount">{{ formatNumber(row.whtAmount) }}</span>
+                      </td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(pcsRowNet(row)) }}</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3" class="text-end fw-bold">รวม / Total:</td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.amountBeforeVat) }}</td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.vatAmount) }}</td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.whtAmount) }}</td>
+                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.netAmount) }}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
               <!-- ── Standard items ── -->
               <div v-else class="item-section">
                 <table class="item-table">
@@ -1389,6 +1459,7 @@
                       </th>
                       <th v-if="isFreeForm" style="width: 10%">Unit</th>
                       <th v-if="isFreeForm" style="width: 15%">Remark</th>
+                      <th v-if="!isFreeForm && !isPettyCash" style="width: 10%">Tax</th>
                       <th style="width: 15%">Amount</th>
                       <th style="width: 5%" class="text-center">
                         <button class="btn-add" @click.prevent="addItem" type="button">+</button>
@@ -1420,6 +1491,12 @@
                       </td>
                       <td v-if="isFreeForm"><input v-model="item.unit" /></td>
                       <td v-if="isFreeForm"><input v-model="item.remark" /></td>
+                      <td v-if="!isFreeForm && !isPettyCash">
+                        <select v-model="item.taxType" class="small-input">
+                          <option value="NONE">No VAT</option>
+                          <option value="VAT">VAT</option>
+                        </select>
+                      </td>
                       <td class="text-right-amount">{{ formatNumber(item.qty * item.price) }}</td>
                       <td class="text-center">
                         <button class="btn-remove" @click.prevent="removeItem(index)" type="button">
@@ -1429,26 +1506,28 @@
                     </tr>
                   </tbody>
                   <tfoot>
-                    <template v-if="!isAdvance">
-                      <tr>
-                        <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
-                        <td class="text-right-amount fw-bold">
-                          {{ formatNumber(vatSummary.subTotalAmount) }}
-                        </td>
-                        <td></td>
-                      </tr>
-                      <tr v-if="!isPettyCash">
-                        <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">
-                          VAT ({{ formatNumber(vatSummary.vatRate) }}%):
-                        </td>
-                        <td class="text-right-amount fw-bold">
-                          {{ formatNumber(vatSummary.vatAmount) }}
-                        </td>
-                        <td></td>
-                      </tr>
-                    </template>
                     <tr>
-                      <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                      <td :colspan="isFreeForm ? 6 : isPettyCash ? 4 : 5" class="text-end fw-bold">
+                        Subtotal:
+                      </td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(vatSummary.subTotalAmount) }}
+                      </td>
+                      <td></td>
+                    </tr>
+                    <tr v-if="!isPettyCash">
+                      <td :colspan="isFreeForm ? 6 : 5" class="text-end fw-bold">
+                        VAT ({{ formatNumber(vatSummary.vatRate) }}%):
+                      </td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(vatSummary.vatAmount) }}
+                      </td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td :colspan="isFreeForm ? 6 : isPettyCash ? 4 : 5" class="text-end fw-bold">
+                        Total Amount:
+                      </td>
                       <td class="text-right-amount fw-bold">
                         {{ formatNumber(vatSummary.totalAmount) }}
                       </td>
@@ -1458,7 +1537,7 @@
                 </table>
               </div>
 
-              <template v-if="!isFreeForm">
+              <template v-if="!isFreeForm && !isAdvanceSettlement">
                 <div v-if="isDetailMode && attachmentRows.length" class="attach-section">
                   <div class="attach-label">Attach File</div>
                   <div class="attach-card readonly" v-for="file in attachmentRows" :key="file.name">
@@ -1487,7 +1566,6 @@
                       Choose File
                     </button>
                     <div class="file-display">
-                      <span v-if="index === 0" class="req">*</span>
                       <a
                         v-if="attachment.name"
                         :href="`${API_BASE}/uploads/${attachment.name}`"
@@ -1775,6 +1853,7 @@ const lockedDocType = ref(null)
 const searchText = ref('')
 const searchKeyword = ref('')
 const statusFilter = ref('')
+const docTypeFilter = ref('')
 const submitting = ref(false)
 const requestKey = ref('')
 const vatRate = ref(DEFAULT_VAT_RATE)
@@ -1942,6 +2021,8 @@ const pickerIconPaths = {
     'M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z',
   pettycash:
     'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z',
+  pettycashsettlement:
+    'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z',
   noncap:
     'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.47 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z',
   car: 'M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zm-8 6H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm4 4h-2v-2h2v2zm0-4h-2V7h2v2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2z',
@@ -1958,6 +2039,7 @@ const pickerIconPaths = {
 const pickerDescriptions = {
   advance: 'Advanced Requisition Form',
   pettycash: 'Petty Cash Requistion Form',
+  pettycashsettlement: 'Petty Cash Settlement Form',
   noncap: 'Request for Expenditure and/or Purchase  Authorization',
   car: 'Capital and Lease Appropriation Request and Authority',
   dar: 'Disposal of asset request',
@@ -1983,7 +2065,11 @@ const selectDocType = (docType) => {
   if (!isDocTypeEnabled(docType.DocType)) return
   form.value.docType = docType.Id
   items.value = [createItem()]
+  resetAttachments()
   modalStep.value = 'form'
+  if (resolveTemplateKey(docType.DocType) === 'pettycashsettlement') {
+    loadPettyCashSettlementCategories()
+  }
 }
 
 const isActiveTemplate = (template) => {
@@ -2028,6 +2114,21 @@ const rowStatuses = (row) =>
 
 const canOpenReport = (row) => rowStatuses(row).includes('Approved')
 
+const rowBucket = (row) => {
+  const status = String(displayApproveStatus(row.ApproveStatus) || '').trim().toUpperCase()
+  if (status === 'APPROVED') return 'approved'
+  if (status === 'RETURNED') return 'returned'
+  if (status === 'REJECTED') return 'rejected'
+  return 'inprocess'
+}
+
+const summary = computed(() => ({
+  approved: rows.value.filter((row) => rowBucket(row) === 'approved').length,
+  returned: rows.value.filter((row) => rowBucket(row) === 'returned').length,
+  rejected: rows.value.filter((row) => rowBucket(row) === 'rejected').length,
+  inprocess: rows.value.filter((row) => rowBucket(row) === 'inprocess').length,
+}))
+
 const openReport = (row) => {
   if (!canOpenReport(row)) return
   selectedReportId.value = row.Id
@@ -2059,9 +2160,14 @@ const filteredRows = computed(() => {
         .some((value) => String(value).toLowerCase().includes(keyword))
 
     const matchesStatus = !statusFilter.value || rowStatuses(row).includes(statusFilter.value)
-    return matchesKeyword && matchesStatus
+    const matchesDocType = !docTypeFilter.value || row.DocType === docTypeFilter.value
+    return matchesKeyword && matchesStatus && matchesDocType
   })
 })
+
+const docTypeOptions = computed(() =>
+  [...new Set(docTypes.value.map((docType) => docType.DocType).filter(Boolean))]
+)
 
 const sortedRows = computed(() => {
   if (!sortKey.value) return filteredRows.value
@@ -2098,10 +2204,15 @@ const pageNumbers = computed(() => {
 
 const activeDocTypeId = computed(() => Number(form.value.docType) || null)
 
-// LAR/CAR/PAR only (Ids 1/2/3) — see sql/2026-07-27_lar_car_par_workflow_redesign.sql. Not resolved
-// via resolveTemplateKey() since PAR and NONCAP share the 'noncap' key there but PAR alone gets a
-// PO Number, entered by the Admin approver, not the requester — this field is always read-only here.
-const isPoNumberDocType = computed(() => [1, 2, 3].includes(activeDocTypeId.value))
+// resolveTemplateKey() (src/utils/reportTemplate.js) maps both NONCAP and the literal 'PAR'
+// DocType name to the same 'noncap' key, so isNoncap below is true for PAR too — that's fine
+// for behavior intentionally shared between them, but wrong anywhere PAR must NOT be treated
+// like NONCAP (e.g. Compare No visibility, where PAR stays optional and NONCAP is removed
+// entirely). isNoncapOnly/isPar identify each doc type unambiguously by numeric Id instead.
+const NONCAP_DOC_TYPE_ID = 5
+const PAR_DOC_TYPE_ID = 3
+const isNoncapOnly = computed(() => activeDocTypeId.value === NONCAP_DOC_TYPE_ID)
+const isPar = computed(() => activeDocTypeId.value === PAR_DOC_TYPE_ID)
 
 const isNoncap = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
@@ -2128,12 +2239,11 @@ const isLar = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
   return resolveTemplateKey(name) === 'lar'
 })
-// CAR/DAR must reference an Approved Compare Form before creation; LAR and
-// NONCAP (which also covers PAR — see resolveTemplateKey, both map to the
-// 'noncap' key) may optionally reference one.
-const isCompareRefRequired = computed(() => isCar.value || isDar.value)
+// CAR/LAR must reference an Approved Compare Form before creation; DAR and PAR
+// may optionally reference one. NONCAP does not show the field at all.
+const isCompareRefRequired = computed(() => isCar.value || isLar.value)
 const isCompareRefApplicable = computed(
-  () => isCompareRefRequired.value || isLar.value || isNoncap.value
+  () => !isNoncapOnly.value && (isCompareRefRequired.value || isDar.value || isPar.value)
 )
 const isCompareForm = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
@@ -2142,6 +2252,10 @@ const isCompareForm = computed(() => {
 const isPettyCash = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
   return resolveTemplateKey(name) === 'pettycash'
+})
+const isPettyCashSettlement = computed(() => {
+  const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
+  return resolveTemplateKey(name) === 'pettycashsettlement'
 })
 const isFreeForm = computed(() => {
   const name = docTypes.value.find((dt) => dt.Id === Number(form.value.docType))?.DocType || ''
@@ -2177,7 +2291,7 @@ const detailFlowSteps = computed(() => {
   ])
 })
 
-watch([statusFilter, pageSize], () => {
+watch([statusFilter, docTypeFilter, pageSize], () => {
   currentPage.value = 1
 })
 
@@ -2214,7 +2328,7 @@ const handleFileChange = (event, index) => {
   attachments.value[index].name = file.name
 }
 const resetAttachments = () => {
-  attachments.value = emptyEditableAttachments()
+  attachments.value = emptyEditableAttachments({ isFreeForm: isFreeForm.value, docTypeId: Number(form.value.docType) })
 }
 
 const handleAuthError = (err) => {
@@ -2229,8 +2343,44 @@ const handleAuthError = (err) => {
 
 const loadData = async () => {
   try {
-    const data = await fetchJson(`${API_BASE}/api/approvals`)
-    rows.value = Array.isArray(data) ? data : []
+    const results = await Promise.allSettled([
+      fetchJson(`${API_BASE}/api/approvals`),
+      fetchJson(`${API_BASE}/api/approvals/waiting`),
+      fetchJson(`${API_BASE}/api/approvals/history`),
+    ])
+    const mergedById = new Map()
+    results.forEach((result) => {
+      if (result.status !== 'fulfilled' || !Array.isArray(result.value)) return
+      result.value.forEach((row) => {
+        if (row?.Id != null) mergedById.set(Number(row.Id), { ...mergedById.get(Number(row.Id)), ...row })
+      })
+    })
+    const list = [...mergedById.values()]
+    const currentUserId = Number(authStore.user?.user_id)
+
+    // The list endpoint is department-scoped. Narrow it to the signed-in user's
+    // own requests and documents where that user appears anywhere in the flow.
+    // Fetching the details also covers completed/future steps, not only the
+    // currently pending approver.
+    const scopedRows = await Promise.all(
+      list.map(async (row) => {
+        const requesterId = Number(row.requester_id ?? row.RequesterId ?? row.RequesterID)
+        if (currentUserId && requesterId === currentUserId) return row
+
+        try {
+          const detail = await fetchJson(`${API_BASE}/api/approvals/${row.Id}`)
+          const isRequester = Number(detail?.requester_id ?? detail?.RequesterId) === currentUserId
+          const isApprover = (detail?.Steps || []).some(
+            (step) => Number(step.approver_id ?? step.ApproverId ?? step.UserId) === currentUserId
+          )
+          return isRequester || isApprover ? row : null
+        } catch (err) {
+          console.error(`Failed to verify approval scope for ${row.Id}:`, err)
+          return null
+        }
+      })
+    )
+    rows.value = scopedRows.filter(Boolean)
   } catch (err) {
     console.error('Load data error:', err)
     rows.value = []
@@ -2327,11 +2477,8 @@ const getDefaultForm = () => {
     dateRequest: `${dd}-${mm}-${yyyy}`,
     docNo: '',
     projectTitle: '',
-    bank: '',
+    vendorName: '',
     bankAccountNo: '',
-    email: user?.email || '',
-    remark: '',
-    poNumber: '',
     noncapSupportJCS: false,
     noncapSupportOther: false,
     noncapSupportOtherText: '',
@@ -2348,8 +2495,6 @@ const getDefaultForm = () => {
     darCostReval: '',
     darAdOrig: '',
     darAdReval: '',
-    darDateOpen: '',
-    darDateClosed: '',
     darAssetClass: '',
     darEstimatedLife: '',
     darCapital: '',
@@ -2370,10 +2515,8 @@ const clearTemplateAppliedValues = () => {
   form.value = {
     ...form.value,
     projectTitle: '',
-    bank: '',
+    vendorName: '',
     bankAccountNo: '',
-    email: authStore.user?.email || '',
-    remark: '',
   }
   items.value = [createItem()]
   settlementItems.value = [createSettlementItem()]
@@ -2403,6 +2546,7 @@ const createItem = (item = {}) => {
     priceText: price ? formatPriceInput(price) : '',
     unit: item.unit ?? item.Unit ?? '',
     remark: item.remark ?? item.Remark ?? '',
+    taxType: item.taxType ?? item.TaxType ?? 'NONE',
   }
 }
 
@@ -2410,12 +2554,12 @@ const createSettlementItem = (item = {}) => ({
   date: item.date ?? item.ItemDate ?? '',
   desc: item.desc ?? item.ItemDescription ?? '',
   amount: Number(item.amount ?? item.Amount ?? 0),
-  vatAmt: Number(item.vatAmt ?? item.VatAmount ?? 0),
-  wht: Number(item.wht ?? item.WHT ?? 0),
+  taxType: item.taxType ?? item.TaxType ?? 'NONE',
 })
 
 const settlItemTotal = (item) => {
-  return Number(item.amount ?? 0) + Number(item.vatAmt ?? 0) - Number(item.wht ?? 0)
+  const amount = Number(item.amount ?? 0)
+  return amount + (item.taxType === 'VAT' ? (amount * vatRate.value) / 100 : 0)
 }
 
 const items = ref([createItem()])
@@ -2464,6 +2608,127 @@ const onDarAssetClassChange = () => {
   const found = darAssetClasses.value.find((a) => a.AssetClass === form.value.darAssetClass)
   if (found && found.EstimatedLife != null)
     form.value.darEstimatedLife = String(found.EstimatedLife)
+}
+
+// ── Petty Cash Settlement ────────────────────────────────────────────────────
+const PETTY_CASH_SETTLEMENT_CUSTOM_ROW_COUNT = 4
+const pettyCashSettlementCategories = ref([])
+const pettyCashSettlementCategoriesLoaded = ref(false)
+const pettyCashSettlementItems = ref([])
+
+const createPettyCashSettlementRow = (category = null) => ({
+  categoryId: category?.Id ?? null,
+  categoryLabelTh: category?.CategoryLabelTh ?? '',
+  categoryLabelEn: category?.CategoryLabelEn ?? '',
+  acCode: category?.ACCode ?? '',
+  customLabel: '',
+  customACCode: '',
+  amountBeforeVat: 0,
+  vatAmount: 0,
+  whtAmount: 0,
+})
+
+// All 3 amounts are typed by the user (no reliable universal VAT/WHT-rate-per-category
+// rule exists) - only the net "จ่ายสุทธิ" column is derived.
+const pcsRowNet = (row) =>
+  (Number(row.amountBeforeVat) || 0) + (Number(row.vatAmount) || 0) - (Number(row.whtAmount) || 0)
+
+const pettyCashSettlementTotals = computed(() =>
+  pettyCashSettlementItems.value.reduce(
+    (acc, row) => {
+      acc.amountBeforeVat += Number(row.amountBeforeVat) || 0
+      acc.vatAmount += Number(row.vatAmount) || 0
+      acc.whtAmount += Number(row.whtAmount) || 0
+      acc.netAmount += pcsRowNet(row)
+      return acc
+    },
+    { amountBeforeVat: 0, vatAmount: 0, whtAmount: 0, netAmount: 0 }
+  )
+)
+const pettyCashSettlementNetTotal = computed(() => pettyCashSettlementTotals.value.netAmount)
+
+const resetPettyCashSettlementRows = () => {
+  const fixedRows = pettyCashSettlementCategories.value.map((c) => createPettyCashSettlementRow(c))
+  const customRows = Array.from({ length: PETTY_CASH_SETTLEMENT_CUSTOM_ROW_COUNT }, () =>
+    createPettyCashSettlementRow(null)
+  )
+  pettyCashSettlementItems.value = [...fixedRows, ...customRows]
+}
+
+const loadPettyCashSettlementCategories = async () => {
+  if (pettyCashSettlementCategoriesLoaded.value) return
+  try {
+    const data = await fetchJson(`${API_BASE}/api/pettycash-settlement/categories`)
+    pettyCashSettlementCategories.value = Array.isArray(data) ? data : []
+    pettyCashSettlementCategoriesLoaded.value = true
+    if (!pettyCashSettlementItems.value.length) resetPettyCashSettlementRows()
+  } catch (err) {
+    console.error('Failed to load petty cash settlement categories', err)
+  }
+}
+
+const loadApprovalPettyCashSettlementItems = async (approvalId) => {
+  if (!approvalId || !isPettyCashSettlement.value) return
+  try {
+    await loadPettyCashSettlementCategories()
+    const data = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/pettycash-settlement-items`)
+    const savedItems = data.items || []
+    const byCategoryId = new Map(
+      savedItems.filter((i) => i.CategoryId).map((i) => [Number(i.CategoryId), i])
+    )
+    const customItems = savedItems.filter((i) => !i.CategoryId)
+
+    const fixedRows = pettyCashSettlementCategories.value.map((category) => {
+      const saved = byCategoryId.get(category.Id)
+      const row = createPettyCashSettlementRow(category)
+      if (saved) {
+        row.amountBeforeVat = Number(saved.AmountBeforeVat || 0)
+        row.vatAmount = Number(saved.VatAmount || 0)
+        row.whtAmount = Number(saved.WhtAmount || 0)
+      }
+      return row
+    })
+    const customRows = Array.from({ length: PETTY_CASH_SETTLEMENT_CUSTOM_ROW_COUNT }, (_, i) => {
+      const row = createPettyCashSettlementRow(null)
+      const saved = customItems[i]
+      if (saved) {
+        row.customLabel = saved.CategoryLabelTh || ''
+        row.customACCode = saved.ACCode || ''
+        row.amountBeforeVat = Number(saved.AmountBeforeVat || 0)
+        row.vatAmount = Number(saved.VatAmount || 0)
+        row.whtAmount = Number(saved.WhtAmount || 0)
+      }
+      return row
+    })
+    pettyCashSettlementItems.value = [...fixedRows, ...customRows]
+  } catch (err) {
+    console.error('Failed to load petty cash settlement items', err)
+    if (!isDetailMode.value) resetPettyCashSettlementRows()
+  }
+}
+
+const savePettyCashSettlementItems = async (approvalId) => {
+  if (!isPettyCashSettlement.value || !approvalId) return
+  const items = pettyCashSettlementItems.value
+    .filter((row) => row.categoryId || String(row.customLabel || '').trim())
+    .map((row) => ({
+      categoryId: row.categoryId || null,
+      customLabel: row.categoryId ? '' : row.customLabel || '',
+      customACCode: row.categoryId ? '' : row.customACCode || '',
+      amountBeforeVat: Number(row.amountBeforeVat || 0),
+      vatAmount: Number(row.vatAmount || 0),
+      whtAmount: Number(row.whtAmount || 0),
+      netAmount: pcsRowNet(row),
+    }))
+  try {
+    await fetchJson(`${API_BASE}/api/approvals/${approvalId}/pettycash-settlement-items`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items }),
+    })
+  } catch (err) {
+    console.error('Failed to save petty cash settlement items', err)
+  }
 }
 
 // ── Compare Form (Price Comparison) ─────────────────────────────────────────
@@ -2735,6 +3000,7 @@ const resetForm = () => {
   items.value = [createItem()]
   settlementItems.value = [createSettlementItem()]
   resetCompareForm()
+  resetPettyCashSettlementRows()
   resetFreeFormState()
   freeFormDetailsEditor.value?.setEditable(true)
   compareRefStatus.value = 'idle'
@@ -2771,8 +3037,13 @@ const mapDataToForm = (data) => {
       return {}
     }
   })()
+  const docTypeId = getDocTypeId(data.DocTypeId ?? data.DocType)
+  const docTypeName = docTypes.value.find((dt) => dt.Id === docTypeId)?.DocType || data.DocType || ''
+  const usesAccountNumber = ['pettycash', 'advancesettlement'].includes(
+    resolveTemplateKey(docTypeName)
+  )
   return {
-    docType: getDocTypeId(data.DocTypeId ?? data.DocType),
+    docType: docTypeId,
     country: data.Country,
     company: data.Company,
     businessUnit: data.BusinessUnit,
@@ -2780,11 +3051,11 @@ const mapDataToForm = (data) => {
     dateRequest: formatDateForUI(data.RequestDate || data.CreateDate),
     docNo: data.DocNo,
     projectTitle: data.ProjectTitle,
-    bank: (data.BankInfo || '').split('\n')[0] || '',
-    bankAccountNo: (data.BankInfo || '').split('\n')[1] || '',
-    email: data.NotifyEmail,
-    remark: data.Remark,
-    poNumber: data.PONumber,
+    // Petty Cash / Advance Settlement keep "Account Number" (stored in BankInfo, historically
+    // "BankName\nAccountNo" — take the last line so old two-line records still resolve to just
+    // the account number). Every other in-scope doc type shows Vendor Name instead.
+    vendorName: usesAccountNumber ? '' : data.VendorName || '',
+    bankAccountNo: usesAccountNumber ? (data.BankInfo || '').split('\n').pop() || '' : '',
     noncapSupportJCS: meta.supportJCS || false,
     noncapSupportOther: meta.supportOther || false,
     noncapSupportOtherText: meta.supportOtherText || '',
@@ -2801,8 +3072,6 @@ const mapDataToForm = (data) => {
     darCostReval: advMeta.darCostReval != null ? String(advMeta.darCostReval) : '',
     darAdOrig: advMeta.darAdOrig != null ? String(advMeta.darAdOrig) : '',
     darAdReval: advMeta.darAdReval != null ? String(advMeta.darAdReval) : '',
-    darDateOpen: advMeta.darDateOpen || '',
-    darDateClosed: advMeta.darDateClosed || '',
     darAssetClass: advMeta.darAssetClass || '',
     darEstimatedLife: advMeta.darEstimatedLife != null ? String(advMeta.darEstimatedLife) : '',
     darCapital: advMeta.darCapital != null ? String(advMeta.darCapital) : '',
@@ -2835,6 +3104,7 @@ const openModal = (presetDocTypeId = null) => {
   if (presetDocTypeId !== null) {
     form.value.docType = getDocTypeId(presetDocTypeId)
     items.value = [createItem()]
+    resetAttachments()
     modalStep.value = 'form'
   } else {
     modalStep.value = 'picker'
@@ -2863,8 +3133,12 @@ const removeItem = (index) => {
   if (items.value.length > 1) items.value.splice(index, 1)
 }
 
+// Petty Cash has no Tax selector (its items always default to taxType 'NONE') and keeps its
+// pre-existing fixed-0%-rate/hidden-VAT-row behavior untouched. Every other doc type reaching
+// this table — including Advance — now uses the real VAT rate so the per-line VAT/No-VAT
+// selector (see the items table below) actually has an effect on the computed totals.
 const vatSummary = computed(() =>
-  calculateVatSummary(items.value, isAdvance.value || isPettyCash.value ? 0 : vatRate.value)
+  calculateVatSummary(items.value, isPettyCash.value ? 0 : vatRate.value)
 )
 
 const formatNumber = (value) =>
@@ -2922,10 +3196,16 @@ const applyTemplateDetail = (template) => {
   if (!template) return
   form.value.docType = getDocTypeId(template.DocTypeId ?? template.DocType)
   form.value.projectTitle = template.ProjectTitle || ''
-  form.value.bank = (template.BankInfo || '').split('\n')[0] || ''
-  form.value.bankAccountNo = (template.BankInfo || '').split('\n')[1] || ''
-  form.value.email = template.NotifyEmail || form.value.email
-  form.value.remark = template.Remark || ''
+  if (isPettyCashSettlement.value) {
+    form.value.bankAccountNo = ''
+    form.value.vendorName = ''
+  } else if (isPettyCash.value || isAdvanceSettlement.value) {
+    form.value.bankAccountNo = (template.BankInfo || '').split('\n').pop() || ''
+    form.value.vendorName = ''
+  } else {
+    form.value.vendorName = template.VendorName || ''
+    form.value.bankAccountNo = ''
+  }
   items.value = (template.Items || []).map((item) => createItem(item))
   if (!items.value.length) items.value = [createItem()]
 
@@ -2963,6 +3243,24 @@ const applyTemplateDetail = (template) => {
   compareItems.value = compareItemsMeta.length
     ? compareItemsMeta.map((item) => createCompareItem(vendorCount, item))
     : [createCompareItem(vendorCount)]
+
+  const pcsItemsMeta = meta.pettyCashSettlementItems || []
+  if (pcsItemsMeta.length) {
+    pettyCashSettlementItems.value = pcsItemsMeta.map((row) => {
+      const category = row.categoryId
+        ? pettyCashSettlementCategories.value.find((c) => c.Id === Number(row.categoryId))
+        : null
+      const newRow = createPettyCashSettlementRow(category)
+      newRow.customLabel = row.customLabel || ''
+      newRow.customACCode = row.customACCode || ''
+      newRow.amountBeforeVat = Number(row.amountBeforeVat || 0)
+      newRow.vatAmount = Number(row.vatAmount || 0)
+      newRow.whtAmount = Number(row.whtAmount || 0)
+      return newRow
+    })
+  } else {
+    loadPettyCashSettlementCategories().then(resetPettyCashSettlementRows)
+  }
 
   if (isFreeForm.value) {
     form.value.freeFormUrgency = meta.urgency || 'normal'
@@ -3010,16 +3308,8 @@ const validateForm = () => {
       notifyWarning('Project Title required')
       return false
     }
-    if (!form.value.bank) {
-      notifyWarning('Bank Name required')
-      return false
-    }
-    if (!form.value.bankAccountNo) {
+    if ((isPettyCash.value || isAdvanceSettlement.value) && !form.value.bankAccountNo) {
       notifyWarning('Account Number required')
-      return false
-    }
-    if (!form.value.email) {
-      notifyWarning('Email required')
       return false
     }
   }
@@ -3084,10 +3374,6 @@ const validateForm = () => {
       notifyWarning('Asset class required')
       return false
     }
-    if (!form.value.darDateOpen) {
-      notifyWarning('Date Open required')
-      return false
-    }
     if (!form.value.darCostOrig || Number(form.value.darCostOrig) <= 0) {
       notifyWarning('Cost (Original Cost) must be greater than 0.')
       return false
@@ -3128,6 +3414,11 @@ const validateForm = () => {
         return false
       }
     }
+  } else if (isPettyCashSettlement.value) {
+    if (pettyCashSettlementTotals.value.netAmount <= 0) {
+      notifyWarning('Please enter at least one expense amount.')
+      return false
+    }
   } else if (isFreeForm.value) {
     // Items are optional for Free Form.
   } else {
@@ -3155,6 +3446,8 @@ const validateForm = () => {
     }
     const costSheetFormTotal = isAdvanceSettlement.value
       ? Number(form.value.advSettExpenses || 0)
+      : isPettyCashSettlement.value
+      ? pettyCashSettlementTotals.value.netAmount
       : vatSummary.value.totalAmount
     if (Math.abs(costSheetTotal.value - costSheetFormTotal) > 0.01) {
       notifyWarning(
@@ -3162,14 +3455,6 @@ const validateForm = () => {
           costSheetTotal.value
         )}) must match the Form total (${formatNumber(costSheetFormTotal)}).`
       )
-      return false
-    }
-  }
-
-  if (!isAdvance.value && !isFreeForm.value) {
-    const hasAttachment = attachments.value.some((a) => a.name || a.file)
-    if (!hasAttachment) {
-      notifyWarning('Please attach at least one file.')
       return false
     }
   }
@@ -3199,7 +3484,7 @@ const editDoc = async (row) => {
       items.value = (data.Items || []).map((item) => createItem(item))
       if (items.value.length === 0) items.value = [createItem()]
     }
-    attachments.value = editableAttachmentsFromRecord(data)
+    attachments.value = editableAttachmentsFromRecord(data, { isFreeForm: isFreeForm.value, docTypeId: Number(form.value.docType) })
     selectedId.value = row.Id
     requestKey.value = crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`
     lockedDocType.value =
@@ -3211,6 +3496,7 @@ const editDoc = async (row) => {
     loadCostSheetMasterData()
     loadApprovalCostSheet(row.Id)
     loadApprovalCompareData(row.Id)
+    loadApprovalPettyCashSettlementItems(row.Id)
     resetFreeFormState()
     if (isFreeForm.value) {
       freeFormDetailsEditor.value?.setEditable(true)
@@ -3274,12 +3560,13 @@ const submitForm = async (action) => {
 
         const [dd, mm, yyyy] = form.value.dateRequest.split('-')
         formData.append('RequestDate', `${yyyy}-${mm}-${dd}`)
-        formData.append(
-          'BankInfo',
-          [form.value.bank, form.value.bankAccountNo].filter(Boolean).join('\n')
-        )
-        formData.append('NotifyEmail', form.value.email)
-        formData.append('Remark', form.value.remark)
+        if (!isCompareForm.value && !isFreeForm.value && !isPettyCashSettlement.value) {
+          if (isPettyCash.value || isAdvanceSettlement.value) {
+            formData.append('BankInfo', form.value.bankAccountNo || '')
+          } else {
+            formData.append('VendorName', form.value.vendorName || '')
+          }
+        }
         if (isNoncap.value) {
           formData.append(
             'NoncapMeta',
@@ -3320,8 +3607,6 @@ const submitForm = async (action) => {
               darCostReval: Number(form.value.darCostReval) || 0,
               darAdOrig: Number(form.value.darAdOrig) || 0,
               darAdReval: Number(form.value.darAdReval) || 0,
-              darDateOpen: form.value.darDateOpen || '',
-              darDateClosed: form.value.darDateClosed || '',
               darAssetClass: form.value.darAssetClass || '',
               darEstimatedLife: form.value.darEstimatedLife || '',
               darCapital: Number(form.value.darCapital) || 0,
@@ -3388,12 +3673,9 @@ const submitForm = async (action) => {
               settlementItems.value.map((item) => ({
                 ItemDescription: item.desc,
                 ItemDate: item.date,
-                Amount: Number(item.amount || 0),
-                VatAmount: Number(item.vatAmt || 0),
-                HasVat: item.vatAmt > 0 ? 1 : 0,
-                WHT: Number(item.wht || 0),
                 Qty: 1,
-                Price: settlItemTotal(item),
+                Price: Number(item.amount || 0),
+                TaxType: item.taxType,
               }))
             )
           )
@@ -3421,6 +3703,24 @@ const submitForm = async (action) => {
               }))
             )
           )
+        } else if (isPettyCashSettlement.value) {
+          // The real per-row data (categories, VAT/WHT breakdown) is saved separately to the
+          // dedicated pettycash-settlement-items endpoint after this main save succeeds (see
+          // below). The server always recomputes Amount/SubTotalAmount/VatAmount from the
+          // generic Items array (never trusts these top-level fields), and that recomputed
+          // value also drives workflow amount-tier routing - so a single synthetic row carrying
+          // the already-netted total is submitted here, exactly like Advance Settlement does.
+          const netTotal = pettyCashSettlementTotals.value.netAmount
+          formData.append('SubTotalAmount', netTotal)
+          formData.append('VatRate', 0)
+          formData.append('VatAmount', 0)
+          formData.append('Amount', netTotal)
+          formData.append(
+            'Items',
+            JSON.stringify([
+              { ItemDescription: 'Petty Cash Settlement', Qty: 1, Price: netTotal, TaxType: 'NONE' },
+            ])
+          )
         } else {
           formData.append('SubTotalAmount', vatSummary.value.subTotalAmount)
           formData.append('VatRate', vatSummary.value.vatRate)
@@ -3434,6 +3734,7 @@ const submitForm = async (action) => {
                 Qty: Number(item.qty || 0),
                 Price: Number(item.price || 0),
                 Unit: '',
+                TaxType: item.taxType,
               }))
             )
           )
@@ -3480,6 +3781,14 @@ const submitForm = async (action) => {
       } catch (err) {
         console.error('Price comparison save failed:', err)
         notifyError('Price comparison could not be saved: ' + (err.message || 'Unknown error'))
+      }
+    }
+    if (isPettyCashSettlement.value && savedApprovalId) {
+      try {
+        await savePettyCashSettlementItems(savedApprovalId)
+      } catch (err) {
+        console.error('Petty Cash Settlement items save failed:', err)
+        notifyError('Petty Cash Settlement items could not be saved: ' + (err.message || 'Unknown error'))
       }
     }
     if (isFreeForm.value && savedApprovalId) {
@@ -3553,6 +3862,7 @@ const openDetail = async (row) => {
     loadCostSheetMasterData()
     loadApprovalCostSheet(row.Id)
     loadApprovalCompareData(row.Id)
+    loadApprovalPettyCashSettlementItems(row.Id)
     resetFreeFormState()
     if (isFreeForm.value) {
       freeFormDetailsEditor.value?.commands.setContent(form.value.freeFormDetails || '')
@@ -3609,6 +3919,7 @@ onMounted(async () => {
   await loadStatusOptions()
   await loadData()
   loadCostSheetMasterData()
+  loadPettyCashSettlementCategories()
   loadAllUsers()
 
   const createType = route.query.createType
@@ -3654,6 +3965,42 @@ onMounted(async () => {
   opacity: 0.6;
   cursor: not-allowed;
 }
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.summary-card {
+  background: #fff;
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(23, 143, 67, 0.08);
+  padding: 18px 20px;
+}
+.summary-label {
+  color: #607067;
+  font-size: 13px;
+  font-weight: 700;
+}
+.summary-value {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #214332;
+}
+.summary-card.approved {
+  background: linear-gradient(135deg, #f5fff8, #ffffff);
+}
+.summary-card.returned {
+  background: linear-gradient(135deg, #fff8ef, #ffffff);
+}
+.summary-card.rejected {
+  background: linear-gradient(135deg, #fff5f5, #ffffff);
+}
+.summary-card.inprocess {
+  background: linear-gradient(135deg, #f5fbff, #ffffff);
+}
 .search-section {
   background: #fff;
   border: 1px solid #dce7df;
@@ -3666,7 +4013,7 @@ onMounted(async () => {
 }
 .search-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 380px) 46px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) minmax(240px, 300px) 46px;
   gap: 12px 16px;
   align-items: center;
 }
@@ -3707,6 +4054,15 @@ onMounted(async () => {
 }
 
 .keyword-field input {
+  width: 100%;
+}
+
+.doctype-field {
+  width: 100%;
+  justify-self: end;
+}
+
+.doctype-field select {
   width: 100%;
 }
 
@@ -4455,6 +4811,13 @@ onMounted(async () => {
   font-weight: 400;
   display: block;
 }
+.pcs-fixed-label {
+  font-weight: 600;
+}
+.pcs-fixed-label-en {
+  font-size: 11px;
+  color: #5d6f64;
+}
 .dar-computed {
   background: #f5f8f6 !important;
   color: #222;
@@ -4887,6 +5250,9 @@ onMounted(async () => {
   .form-row label {
     width: 130px;
   }
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 900px) {
   .picker-grid {
@@ -4928,6 +5294,9 @@ onMounted(async () => {
   }
   .search-section {
     padding: 14px 16px;
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
   }
   .inline-field,
   .form-row,

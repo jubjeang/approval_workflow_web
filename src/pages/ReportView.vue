@@ -731,6 +731,7 @@ onMounted(loadReport)
 :deep(.payment-line) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 :deep(.signature-line) { grid-template-columns: 1fr 1fr 1fr; }
 :deep(.payment-line) { grid-template-columns: 1.2fr 0.45fr 0.55fr 1fr; }
+:deep(.sig-img) { max-height: 12mm; max-width: 100%; object-fit: contain; vertical-align: middle; }
 :deep(.checks) { white-space: normal; }
 :deep(.noncap-section) { border-bottom: 1px solid #111; }
 :deep(.section-label) { padding: 4px 6px; }

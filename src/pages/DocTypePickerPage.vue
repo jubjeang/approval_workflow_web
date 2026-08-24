@@ -53,12 +53,15 @@ const iconPaths = {
     'M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z',
   pettycash:
     'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z',
+  pettycashsettlement:
+    'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z',
   noncap:
     'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.47 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2z',
   car: 'M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zm-8 6H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm4 4h-2v-2h2v2zm0-4h-2V7h2v2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2z',
   dar: 'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
   lar: 'M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z',
-  compareform: 'M9 3v18l-6-3.35V6.35L9 3zm1 0l11 3v12l-11 3V3zm7.5 4.5l-3.5 3.5 3.5 3.5 1.5-1.5-2-2 2-2-1.5-1.5z',
+  compareform:
+    'M9 3v18l-6-3.35V6.35L9 3zm1 0l11 3v12l-11 3V3zm7.5 4.5l-3.5 3.5 3.5 3.5 1.5-1.5-2-2 2-2-1.5-1.5z',
   freeform:
     'M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.5H8zm0 3h8v1.5H8zm0-6h5v1.5H8z',
   default:
@@ -66,15 +69,16 @@ const iconPaths = {
 }
 
 const descriptions = {
-  advance: 'Advance payment request',
-  pettycash: 'Petty cash reimbursement',
-  noncap: 'Non-capital purchase / PR / PO',
-  car: 'Capital asset appropriation',
+  advance: 'Advanced Requisition Form',
+  pettycash: 'Petty Cash Requistion Form',
+  pettycashsettlement: 'Petty Cash Settlement Form',
+  noncap: 'Request for Expenditure and/or Purchase  Authorization',
+  car: 'Capital and Lease Appropriation Request and Authority',
   dar: 'Disposal of asset request',
-  lar: 'Lease asset request',
+  lar: 'Lease Appropriation Request and Authority',
   compareform: 'Price comparison form',
   freeform: 'General-purpose approval request',
-  default: 'Approval document',
+  default: 'Advanced Settlement Form',
 }
 
 const docTypeSortWeight = (docTypeName) => (resolveTemplateKey(docTypeName) === 'freeform' ? 0 : 1)

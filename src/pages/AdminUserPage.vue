@@ -11,6 +11,14 @@
             Refresh
           </button>
           <button
+            class="ghost-btn"
+            type="button"
+            @click="openSyncModal"
+            :disabled="loading || saving"
+          >
+            Sync from AD
+          </button>
+          <button
             class="refresh-btn"
             type="button"
             @click="openAddModal"
@@ -37,10 +45,6 @@
         <div class="summary-card">
           <span class="summary-label">Roles</span>
           <strong>{{ availableRoles.length }}</strong>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Permissions</span>
-          <strong>{{ availablePermissionCount }}</strong>
         </div>
       </div>
 
@@ -135,8 +139,8 @@
               <th class="sortable" @click="sortBy('department')">Department <span>{{ sortIcon('department') }}</span></th>
               <th class="sortable" @click="sortBy('position')">Position <span>{{ sortIcon('position') }}</span></th>
               <th class="sortable" @click="sortBy('roles')">Roles <span>{{ sortIcon('roles') }}</span></th>
-              <th class="sortable" @click="sortBy('permissions')">Access Summary <span>{{ sortIcon('permissions') }}</span></th>
               <th class="sortable" @click="sortBy('status')">Status <span>{{ sortIcon('status') }}</span></th>
+              <th>Signature</th>
               <th class="action-col">Actions</th>
             </tr>
           </thead>
@@ -166,23 +170,16 @@
                 <span v-if="row.roles.length === 0" class="muted">-</span>
               </td>
               <td>
-                <div class="access-summary">
-                  <span v-if="row.permissions.length" class="permission-count">
-                    {{ row.permissions.length }} permissions
-                  </span>
-                  <span v-else class="muted">No permissions</span>
-                  <span v-if="permissionSummary(row.permissions)" class="permission-summary-text">
-                    {{ permissionSummary(row.permissions) }}
-                  </span>
-                </div>
-              </td>
-              <td>
                 <span
                   class="status-badge"
                   :class="row.status === 1 ? 'status-active' : 'status-inactive'"
                 >
                   {{ row.status === 1 ? 'Active' : 'Inactive' }}
                 </span>
+              </td>
+              <td>
+                <span v-if="row.signatureUrl" class="status-badge status-active">✓ Signed</span>
+                <span v-else class="muted">-</span>
               </td>
               <td class="action-col">
                 <button class="icon-btn edit-btn" type="button" @click="openEditModal(row)">
@@ -226,7 +223,7 @@
     </section>
 
     <div v-if="showModal" class="modal-backdrop" @click.self="closeModal">
-      <div class="modal-box">
+      <div class="modal-box modal-box-medium">
         <div class="modal-header">
           <h3>{{ isEditMode ? 'Edit User' : 'Add User to System' }}</h3>
           <button class="modal-close" type="button" @click="closeModal">&times;</button>
@@ -315,40 +312,42 @@
             </p>
           </div>
 
-          <div v-if="activeModalUser" class="field-group">
-            <label>Effective Permissions</label>
-            <div v-if="selectedPermissions.length" class="permission-summary-card">
-              <div class="permission-summary-head">
-                <strong>{{ selectedPermissions.length }} permissions from selected roles</strong>
-                <button
-                  class="link-btn"
-                  type="button"
-                  @click="showPermissionDetails = !showPermissionDetails"
-                >
-                  {{ showPermissionDetails ? 'Hide details' : 'Show details' }}
-                </button>
+          <div v-if="isEditMode && activeModalUser" class="field-group">
+            <label>Organization Info</label>
+            <p class="hint-text">
+              Not set automatically for every user (e.g. AD-synced accounts whose AD department/title
+              didn't exactly match our records) — set or correct it here.
+            </p>
+            <div class="org-info-card">
+              <div class="org-info-item">
+                <label for="modal-department">Department</label>
+                <select id="modal-department" v-model="modalDepartmentId">
+                  <option :value="null">None</option>
+                  <option v-for="d in availableDepartments" :key="d.id" :value="d.id">{{ d.department }}</option>
+                </select>
               </div>
-              <p class="permission-summary-note">{{ permissionSummary(selectedPermissions) }}</p>
-              <div v-if="showPermissionDetails" class="permission-group-list">
-                <div
-                  v-for="group in selectedPermissionGroups"
-                  :key="group.resource"
-                  class="permission-group-card"
-                >
-                  <strong>{{ formatPermissionResource(group.resource) }}</strong>
-                  <div class="permission-list">
-                    <span
-                      v-for="permission in group.items"
-                      :key="permission.perm_id || permission.perm_code"
-                      class="permission-badge"
-                    >
-                      {{ formatPermissionAction(permission) }}
-                    </span>
-                  </div>
-                </div>
+              <div class="org-info-item">
+                <label for="modal-branch">Branch</label>
+                <select id="modal-branch" v-model="modalBranchId">
+                  <option :value="null">None</option>
+                  <option v-for="b in availableBranches" :key="b.id" :value="b.id">{{ b.branch }}</option>
+                </select>
+              </div>
+              <div class="org-info-item">
+                <label for="modal-position">Position</label>
+                <select id="modal-position" v-model="modalPositionId">
+                  <option :value="null">None</option>
+                  <option v-for="p in availablePositions" :key="p.id" :value="p.id">{{ p.position }}</option>
+                </select>
+              </div>
+              <div class="org-info-item">
+                <label for="modal-division">Division</label>
+                <select id="modal-division" v-model="modalDivisionId">
+                  <option :value="null">None</option>
+                  <option v-for="dv in availableDivisions" :key="dv.id" :value="dv.id">{{ dv.division_name }}</option>
+                </select>
               </div>
             </div>
-            <p v-else class="hint-text">No permissions mapped from the selected roles.</p>
           </div>
 
           <div v-if="isEditMode && activeModalUser" class="field-group">
@@ -360,12 +359,181 @@
               </label>
             </div>
           </div>
+
+          <div v-if="isEditMode && activeModalUser" class="field-group">
+            <label>eSignature</label>
+            <p class="hint-text">
+              Used to stamp this user's signature onto reports once they approve a document.
+            </p>
+            <div class="signature-manage-row">
+              <div class="signature-preview">
+                <img
+                  v-if="modalUser.signatureUrl"
+                  :src="`${API_BASE}${modalUser.signatureUrl}`"
+                  alt="Signature preview"
+                />
+                <div v-else class="signature-empty">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M3 17.25c2.2.35 4-.02 5.6-1.32 1.9-1.55 3.06-3.9 4.53-5.86 1.13-1.5 2.5-2.9 4.37-2.9 1.4 0 2.5 1 2.5 2.4 0 1.53-1.3 2.4-2.5 2.4-.9 0-1.6-.45-1.6-1.2 0-.5.35-.85.8-.85.3 0 .5.15.5.4 0 .12-.05.2-.12.27.2.1.42.03.42-.27 0-.55-.5-.95-1.1-.95-.85 0-1.5.65-1.5 1.5 0 1.05.95 1.8 2.15 1.8 1.75 0 3.15-1.35 3.15-3.1 0-2.05-1.65-3.6-3.7-3.6-2.4 0-4.05 1.65-5.3 3.35-1.4 1.9-2.5 4.15-4.3 5.6-1.25 1-2.7 1.4-4.45 1.15l-.05 1.24z"
+                    />
+                  </svg>
+                  <span>No signature uploaded</span>
+                </div>
+              </div>
+              <div class="signature-actions">
+                <input
+                  ref="signatureFileInput"
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  class="hidden-input"
+                  @change="handleSignatureFileChange"
+                />
+                <button
+                  class="search-btn-sm"
+                  type="button"
+                  @click="signatureFileInput.click()"
+                  :disabled="signatureSaving"
+                >
+                  {{ modalUser.signatureUrl ? 'Replace' : 'Upload' }}
+                </button>
+                <button
+                  v-if="modalUser.signatureUrl"
+                  class="icon-btn delete-btn"
+                  type="button"
+                  @click="removeSignature"
+                  :disabled="signatureSaving"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+            <p v-if="signatureError" class="hint-text warn">{{ signatureError }}</p>
+          </div>
         </div>
 
         <div class="modal-footer">
           <button class="cancel-btn" type="button" @click="closeModal">Cancel</button>
           <button class="submit-btn" type="button" @click="saveUser" :disabled="saveDisabled">
             {{ saving ? 'Saving...' : isEditMode ? 'Save Changes' : 'Add User' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showSyncModal" class="modal-backdrop" @click.self="closeSyncModal">
+      <div class="modal-box modal-box-wide">
+        <div class="modal-header">
+          <h3>Sync Users from AD</h3>
+          <button class="modal-close" type="button" @click="closeSyncModal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <p v-if="syncLoading" class="hint-text">Fetching members from AD...</p>
+
+          <template v-else>
+            <p v-if="syncError" class="hint-text warn">{{ syncError }}</p>
+
+            <template v-if="syncLoaded">
+              <div v-if="syncCandidates.length" class="field-group">
+                <div class="search-field inline-field sync-search-field">
+                  <label for="sync-search">Search</label>
+                  <div class="field-control">
+                    <input
+                      id="sync-search"
+                      v-model.trim="syncSearchText"
+                      type="text"
+                      placeholder="Search name, username, email, department, position, or role"
+                    />
+                  </div>
+                </div>
+
+                <label class="role-check-item">
+                  <input type="checkbox" :checked="allSyncSelected" @change="toggleSelectAllSync" />
+                  <span>
+                    Select all ({{ syncFilteredCandidates.length }}{{ syncSearchText ? ' matching' : '' }})
+                  </span>
+                </label>
+
+                <div class="table-wrapper">
+                  <table class="modern-table">
+                    <thead>
+                      <tr>
+                        <th></th>
+                        <th class="sortable" @click="syncSortBy('role')">Role <span>{{ syncSortIcon('role') }}</span></th>
+                        <th class="sortable" @click="syncSortBy('name')">Name <span>{{ syncSortIcon('name') }}</span></th>
+                        <th class="sortable" @click="syncSortBy('username')">Username <span>{{ syncSortIcon('username') }}</span></th>
+                        <th class="sortable" @click="syncSortBy('employee_id')">Employee ID <span>{{ syncSortIcon('employee_id') }}</span></th>
+                        <th>Branch</th>
+                        <th class="sortable" @click="syncSortBy('email')">Email <span>{{ syncSortIcon('email') }}</span></th>
+                        <th class="sortable" @click="syncSortBy('department')">Department <span>{{ syncSortIcon('department') }}</span></th>
+                        <th class="sortable" @click="syncSortBy('position')">Position <span>{{ syncSortIcon('position') }}</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-if="syncFilteredCandidates.length === 0">
+                        <td colspan="9" class="no-data">No matching users</td>
+                      </tr>
+                      <tr v-for="c in syncPaginatedCandidates" :key="c.username">
+                        <td><input type="checkbox" v-model="c.selected" /></td>
+                        <td><span class="role-badge" :class="roleBadgeClass(c.role_code)">{{ c.role_code }}</span></td>
+                        <td>{{ c.first_name }} {{ c.last_name }}</td>
+                        <td>{{ c.username }}</td>
+                        <td>{{ c.employee_id || '-' }}</td>
+                        <td class="muted">-</td>
+                        <td>{{ c.email }}</td>
+                        <td>{{ c.department || '-' }}</td>
+                        <td>{{ c.position || '-' }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="table-footer" v-if="syncFilteredCandidates.length">
+                  <div class="page-info">
+                    Showing {{ syncPageStart }}-{{ syncPageEnd }} of {{ syncFilteredCandidates.length }}
+                  </div>
+                  <div class="page-size">
+                    <label for="sync-page-size">Rows</label>
+                    <select id="sync-page-size" v-model.number="syncPageSize">
+                      <option :value="20">20</option>
+                      <option :value="50">50</option>
+                      <option :value="100">100</option>
+                    </select>
+                  </div>
+                  <div class="pagination">
+                    <button type="button" @click="syncGoToPage(1)" :disabled="syncCurrentPage === 1">«</button>
+                    <button type="button" @click="syncGoToPage(syncCurrentPage - 1)" :disabled="syncCurrentPage === 1">&lt;</button>
+                    <button
+                      v-for="page in syncPageNumbers"
+                      :key="page"
+                      type="button"
+                      :class="{ active: page === syncCurrentPage }"
+                      @click="syncGoToPage(page)"
+                    >
+                      {{ page }}
+                    </button>
+                    <button type="button" @click="syncGoToPage(syncCurrentPage + 1)" :disabled="syncCurrentPage === syncTotalPages">&gt;</button>
+                    <button type="button" @click="syncGoToPage(syncTotalPages)" :disabled="syncCurrentPage === syncTotalPages">»</button>
+                  </div>
+                </div>
+              </div>
+
+              <p v-else class="hint-text">No new users to sync — everyone in these AD sources is already in the system.</p>
+            </template>
+          </template>
+        </div>
+
+        <div class="modal-footer">
+          <button class="cancel-btn" type="button" @click="closeSyncModal">Cancel</button>
+          <button
+            class="submit-btn"
+            type="button"
+            @click="confirmSyncImport"
+            :disabled="syncImportDisabled"
+          >
+            {{ syncImporting ? 'Importing...' : `Import Selected (${syncSelectedCount})` }}
           </button>
         </div>
       </div>
@@ -380,10 +548,15 @@ import { fetchJson } from '@/services/api'
 import { runConfirmedAction } from '@/services/notify'
 import { useAuthStore } from '@/stores/auth'
 
+const API_BASE = import.meta.env.VITE_API_APP_URL
 const router = useRouter()
 const authStore = useAuthStore()
 const rows = ref([])
 const availableRoles = ref([])
+const availableDepartments = ref([])
+const availableBranches = ref([])
+const availablePositions = ref([])
+const availableDivisions = ref([])
 const loading = ref(false)
 const saving = ref(false)
 const searching = ref(false)
@@ -411,14 +584,106 @@ const modalUser = ref(null)
 const selectedUser = ref(null)
 const selectedRoleIds = ref([])
 const modalActive = ref(true)
-const showPermissionDetails = ref(false)
+const modalDepartmentId = ref(null)
+const modalBranchId = ref(null)
+const modalPositionId = ref(null)
+const modalDivisionId = ref(null)
 
 const userSearchInput = ref('')
 const searchResults = ref([])
 const searchDone = ref(false)
 
+const signatureFileInput = ref(null)
+const signatureSaving = ref(false)
+const signatureError = ref('')
+
+const showSyncModal = ref(false)
+const syncLoading = ref(false)
+const syncLoaded = ref(false)
+const syncImporting = ref(false)
+const syncError = ref('')
+const syncCandidates = ref([])
+const syncSearchText = ref('')
+const syncSortKey = ref('name')
+const syncSortOrder = ref('asc')
+const syncCurrentPage = ref(1)
+const syncPageSize = ref(20)
+
 const canManageUsers = computed(() => authStore.hasRole('Admin') || authStore.can('user:manage'))
 const activeModalUser = computed(() => modalUser.value || selectedUser.value)
+const syncSelectedCount = computed(() => syncCandidates.value.filter((c) => c.selected).length)
+const syncImportDisabled = computed(() => syncImporting.value || syncSelectedCount.value === 0)
+
+const syncFilteredCandidates = computed(() => {
+  if (!syncSearchText.value) return syncCandidates.value
+  const query = syncSearchText.value.toLowerCase()
+  return syncCandidates.value.filter((c) =>
+    [`${c.first_name} ${c.last_name}`, c.username, c.email, c.employee_id, c.department, c.position, c.role_code]
+      .filter(Boolean)
+      .some((value) => String(value).toLowerCase().includes(query))
+  )
+})
+
+const allSyncSelected = computed(() =>
+  syncFilteredCandidates.value.length > 0 && syncFilteredCandidates.value.every((c) => c.selected)
+)
+
+const syncSortValue = (c, key) => {
+  if (key === 'name') return `${c.first_name} ${c.last_name}`.trim()
+  return c[key === 'role' ? 'role_code' : key] ?? ''
+}
+
+const syncSortedCandidates = computed(() => {
+  const direction = syncSortOrder.value === 'asc' ? 1 : -1
+  return [...syncFilteredCandidates.value].sort((a, b) =>
+    String(syncSortValue(a, syncSortKey.value)).localeCompare(
+      String(syncSortValue(b, syncSortKey.value)),
+      undefined,
+      { sensitivity: 'base' }
+    ) * direction
+  )
+})
+
+const syncTotalPages = computed(() => Math.max(1, Math.ceil(syncSortedCandidates.value.length / syncPageSize.value)))
+const syncPaginatedCandidates = computed(() => {
+  const start = (syncCurrentPage.value - 1) * syncPageSize.value
+  return syncSortedCandidates.value.slice(start, start + syncPageSize.value)
+})
+const syncPageStart = computed(() => (syncFilteredCandidates.value.length ? (syncCurrentPage.value - 1) * syncPageSize.value + 1 : 0))
+const syncPageEnd = computed(() => Math.min(syncCurrentPage.value * syncPageSize.value, syncFilteredCandidates.value.length))
+const syncPageNumbers = computed(() => {
+  const total = syncTotalPages.value
+  const start = Math.max(1, syncCurrentPage.value - 2)
+  const end = Math.min(total, start + 4)
+  return Array.from({ length: end - start + 1 }, (_, index) => start + index)
+})
+
+const syncSortBy = (key) => {
+  if (syncSortKey.value === key) {
+    syncSortOrder.value = syncSortOrder.value === 'asc' ? 'desc' : 'asc'
+  } else {
+    syncSortKey.value = key
+    syncSortOrder.value = 'asc'
+  }
+  syncCurrentPage.value = 1
+}
+
+const syncSortIcon = (key) => {
+  if (syncSortKey.value !== key) return ''
+  return syncSortOrder.value === 'asc' ? '↑' : '↓'
+}
+
+const syncGoToPage = (page) => {
+  syncCurrentPage.value = Math.min(Math.max(Number(page) || 1, 1), syncTotalPages.value)
+}
+
+watch(syncSearchText, () => {
+  syncCurrentPage.value = 1
+})
+
+watch(syncPageSize, () => {
+  syncCurrentPage.value = 1
+})
 
 const normalizeUser = (row = {}) => ({
   ...row,
@@ -432,50 +697,6 @@ const normalizeUser = (row = {}) => ({
   position: row.position || '',
   status: Number(row.status) === 1 ? 1 : 0,
   roles: Array.isArray(row.roles) ? row.roles : [],
-  permissions: Array.isArray(row.permissions) ? row.permissions : [],
-})
-
-const rolePermissionMap = computed(() =>
-  availableRoles.value.reduce((acc, role) => {
-    acc[Number(role.role_id)] = Array.isArray(role.permissions) ? role.permissions : []
-    return acc
-  }, {})
-)
-
-const selectedPermissions = computed(() => {
-  const map = new Map()
-  for (const roleId of selectedRoleIds.value) {
-    const permissions = rolePermissionMap.value[Number(roleId)] || []
-    for (const permission of permissions) {
-      map.set(permission.perm_id ?? permission.perm_code, permission)
-    }
-  }
-  return Array.from(map.values())
-})
-
-const availablePermissionCount = computed(() => {
-  const keys = new Set()
-  for (const role of availableRoles.value) {
-    for (const permission of role.permissions || []) {
-      keys.add(permission.perm_id ?? permission.perm_code)
-    }
-  }
-  return keys.size
-})
-
-const selectedPermissionGroups = computed(() => {
-  const groups = {}
-  for (const permission of selectedPermissions.value) {
-    const resource = permission.resource || 'other'
-    if (!groups[resource]) {
-      groups[resource] = {
-        resource,
-        items: [],
-      }
-    }
-    groups[resource].items.push(permission)
-  }
-  return Object.values(groups)
 })
 
 const fullName = (user = {}) => `${user.first_name || ''} ${user.last_name || ''}`.trim() || '-'
@@ -498,7 +719,6 @@ const filteredRows = computed(() => {
         row.division_name,
         row.position,
         row.email,
-        ...(row.permissions || []).map((permission) => permission.perm_code),
       ]
         .filter(Boolean)
         .some((value) => String(value).toLowerCase().includes(query))
@@ -520,7 +740,6 @@ const filteredRows = computed(() => {
 const sortValue = (row, key) => {
   if (key === 'name') return fullName(row)
   if (key === 'roles') return (row.roles || []).map((role) => role.role_name).join(', ')
-  if (key === 'permissions') return (row.permissions || []).length
   if (key === 'status') return row.status
   return row[key] ?? ''
 }
@@ -565,31 +784,6 @@ const roleBadgeClass = (roleCode) => {
   if (code === 'approver' || code === 'approver2') return 'badge-approver'
   if (code === 'requester') return 'badge-requester'
   return 'badge-default'
-}
-
-const formatPermissionResource = (resource) => {
-  const label = String(resource || 'other').replace(/_/g, ' ')
-  return label.charAt(0).toUpperCase() + label.slice(1)
-}
-
-const formatPermissionAction = (permission) => {
-  const action = String(permission?.action || permission?.perm_code || '')
-  return action.replace(/_/g, ' ')
-}
-
-const permissionSummary = (permissions = []) => {
-  if (!permissions.length) return ''
-
-  const groups = permissions.reduce((acc, permission) => {
-    const resource = permission.resource || 'other'
-    if (!acc[resource]) acc[resource] = 0
-    acc[resource] += 1
-    return acc
-  }, {})
-
-  return Object.entries(groups)
-    .map(([resource, count]) => `${formatPermissionResource(resource)} ${count}`)
-    .join(' · ')
 }
 
 const clearFeedback = () => {
@@ -646,13 +840,18 @@ const loadData = async () => {
   clearFeedback()
 
   try {
-    const [users, roles] = await Promise.all([
+    const [users, roles, orgLookups] = await Promise.all([
       requestAdmin('/api/admin/users'),
       requestAdmin('/api/admin/roles'),
+      requestAdmin('/api/admin/org-lookups'),
     ])
 
     rows.value = Array.isArray(users) ? users.map(normalizeUser) : []
     availableRoles.value = Array.isArray(roles) ? roles : []
+    availableDepartments.value = Array.isArray(orgLookups?.departments) ? orgLookups.departments : []
+    availableBranches.value = Array.isArray(orgLookups?.branches) ? orgLookups.branches : []
+    availablePositions.value = Array.isArray(orgLookups?.positions) ? orgLookups.positions : []
+    availableDivisions.value = Array.isArray(orgLookups?.divisions) ? orgLookups.divisions : []
   } catch (err) {
     rows.value = []
     availableRoles.value = []
@@ -671,10 +870,13 @@ const resetModalState = () => {
   selectedUser.value = null
   selectedRoleIds.value = []
   modalActive.value = true
+  modalDepartmentId.value = null
+  modalBranchId.value = null
+  modalPositionId.value = null
+  modalDivisionId.value = null
   userSearchInput.value = ''
   searchResults.value = []
   searchDone.value = false
-  showPermissionDetails.value = false
 }
 
 const openAddModal = () => {
@@ -691,9 +893,54 @@ const openEditModal = (row) => {
   selectedUser.value = null
   selectedRoleIds.value = row.roles.map((role) => Number(role.role_id))
   modalActive.value = Number(row.status) === 1
+  modalDepartmentId.value = row.department_id ?? null
+  modalBranchId.value = row.branch_id ?? null
+  modalPositionId.value = row.positin_id ?? null
+  modalDivisionId.value = row.division_id ?? null
   searchResults.value = []
   searchDone.value = false
+  signatureError.value = ''
   showModal.value = true
+}
+
+const handleSignatureFileChange = async (event) => {
+  const file = event.target?.files?.[0]
+  if (!file || !modalUser.value) return
+
+  signatureSaving.value = true
+  signatureError.value = ''
+  try {
+    const formData = new FormData()
+    formData.append('signature', file)
+    const data = await requestAdmin(`/api/admin/users/${modalUser.value.user_id}/signature`, {
+      method: 'POST',
+      body: formData,
+    })
+    modalUser.value.signatureUrl = data.signatureUrl
+    const row = rows.value.find((r) => r.user_id === modalUser.value.user_id)
+    if (row) row.signatureUrl = data.signatureUrl
+  } catch (err) {
+    signatureError.value = err?.message || 'Failed to upload signature.'
+  } finally {
+    signatureSaving.value = false
+    if (signatureFileInput.value) signatureFileInput.value.value = ''
+  }
+}
+
+const removeSignature = async () => {
+  if (!modalUser.value) return
+  signatureSaving.value = true
+  signatureError.value = ''
+  try {
+    await requestAdmin(`/api/admin/users/${modalUser.value.user_id}/signature`, { method: 'DELETE' })
+    modalUser.value.signatureUrl = null
+    const row = rows.value.find((r) => r.user_id === modalUser.value.user_id)
+    if (row) row.signatureUrl = null
+  } catch (err) {
+    signatureError.value = err?.message || 'Failed to remove signature.'
+  } finally {
+    signatureSaving.value = false
+  }
 }
 
 const closeModal = () => {
@@ -749,14 +996,26 @@ const saveUser = async () => {
           loadingMessage: 'Saving user changes...',
         },
         () =>
-          requestAdmin(`/api/admin/users/${modalUser.value.user_id}/roles`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              role_ids: selectedRoleIds.value,
-              status: modalActive.value ? 1 : 0,
+          Promise.all([
+            requestAdmin(`/api/admin/users/${modalUser.value.user_id}/roles`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                role_ids: selectedRoleIds.value,
+                status: modalActive.value ? 1 : 0,
+              }),
             }),
-          })
+            requestAdmin(`/api/admin/users/${modalUser.value.user_id}/profile`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                department_id: modalDepartmentId.value,
+                branch_id: modalBranchId.value,
+                position_id: modalPositionId.value,
+                division_id: modalDivisionId.value,
+              }),
+            }),
+          ])
       )
       if (!confirmed.confirmed) return
       successMessage.value = 'User updated successfully.'
@@ -791,6 +1050,91 @@ const saveUser = async () => {
     loadError.value = err?.message || 'Failed to save user.'
   } finally {
     saving.value = false
+  }
+}
+
+const openSyncModal = async () => {
+  clearFeedback()
+  showSyncModal.value = true
+  syncError.value = ''
+  syncLoaded.value = false
+  syncCandidates.value = []
+  syncSearchText.value = ''
+  syncSortKey.value = 'name'
+  syncSortOrder.value = 'asc'
+  syncCurrentPage.value = 1
+  syncLoading.value = true
+
+  try {
+    const data = await requestAdmin('/api/admin/users/ad-sync/preview')
+    syncCandidates.value = (Array.isArray(data.newUsers) ? data.newUsers : []).map((u) => ({
+      ...u,
+      selected: true,
+    }))
+    syncLoaded.value = true
+  } catch (err) {
+    if (err?.status === 403) {
+      router.replace('/forbidden')
+      return
+    }
+    syncError.value = err?.message || 'Failed to fetch AD members.'
+  } finally {
+    syncLoading.value = false
+  }
+}
+
+const closeSyncModal = () => {
+  showSyncModal.value = false
+  syncCandidates.value = []
+  syncError.value = ''
+  syncLoaded.value = false
+}
+
+const toggleSelectAllSync = (event) => {
+  const checked = event.target.checked
+  syncFilteredCandidates.value.forEach((c) => { c.selected = checked })
+}
+
+const confirmSyncImport = async () => {
+  const selected = syncCandidates.value.filter((c) => c.selected)
+  if (!selected.length) return
+
+  syncImporting.value = true
+  try {
+    const confirmed = await runConfirmedAction(
+      {
+        confirmMessage: `Import ${selected.length} user(s) and grant their AD-based role (Approver/Requester)?`,
+        confirmOptions: { confirmLabel: 'Import' },
+        loadingMessage: 'Importing users from AD...',
+      },
+      () =>
+        requestAdmin('/api/admin/users/ad-sync/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            users: selected.map(({ username, first_name, last_name, email, role_code }) => ({
+              username,
+              first_name,
+              last_name,
+              email,
+              role_code,
+            })),
+          }),
+        })
+    )
+    if (!confirmed.confirmed) return
+
+    successMessage.value = `Synced ${confirmed.result?.imported?.length ?? selected.length} user(s) from AD and granted their role.`
+    closeSyncModal()
+    await loadData()
+  } catch (err) {
+    if (err?.status === 403) {
+      router.replace('/forbidden')
+      return
+    }
+    syncError.value = err?.message || 'Failed to import users from AD.'
+  } finally {
+    syncImporting.value = false
   }
 }
 
@@ -1140,37 +1484,6 @@ watch(totalPages, (total) => {
   color: #374151;
 }
 
-.permission-badge {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 3px 9px;
-  margin: 2px 4px 2px 0;
-  background: #eef2ff;
-  color: #3730a3;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.access-summary {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 140px;
-}
-
-.permission-count {
-  font-size: 12px;
-  font-weight: 700;
-  color: #3730a3;
-}
-
-.permission-summary-text {
-  font-size: 12px;
-  line-height: 1.4;
-  color: #5b6474;
-}
-
 .status-badge {
   display: inline-block;
   border-radius: 5px;
@@ -1208,6 +1521,18 @@ watch(totalPages, (total) => {
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box-wide {
+  max-width: 1200px;
+}
+
+.modal-box-medium {
+  max-width: 680px;
+}
+
+.sync-search-field {
+  margin-bottom: 12px;
 }
 
 .modal-header {
@@ -1339,72 +1664,45 @@ watch(totalPages, (total) => {
   min-width: 90px;
 }
 
+.org-info-card {
+  background: #f4fbf6;
+  border: 1.5px solid #b6d9c3;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.org-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.org-info-item label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #135c31;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.org-info-item select {
+  border: 1.5px solid #b6d9c3;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 14px;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .role-checklist {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.permission-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.permission-summary-card {
-  border: 1px solid #dbe6df;
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: #f8fcf9;
-}
-
-.permission-summary-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.permission-summary-head strong {
-  font-size: 13px;
-  color: #135c31;
-}
-
-.permission-summary-note {
-  margin: 0;
-  font-size: 12px;
-  color: #5a7a6b;
-}
-
-.permission-group-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.permission-group-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
-  padding: 10px 12px;
-}
-
-.permission-group-card strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 12px;
-  color: #1f2937;
-}
-
-.link-btn {
-  border: none;
-  background: transparent;
-  color: #2563eb;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 0;
 }
 
 .role-check-item {
@@ -1445,6 +1743,65 @@ watch(totalPages, (total) => {
 .toggle-row {
   display: flex;
   align-items: center;
+}
+
+.signature-manage-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.signature-preview {
+  width: 200px;
+  height: 92px;
+  border: 1.5px dashed #b6d9c3;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f7fcf9 0%, #eef7f1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.signature-preview:has(img) {
+  border-style: solid;
+  background: #fff;
+}
+
+.signature-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.signature-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #8aa79a;
+}
+
+.signature-empty svg {
+  color: #a9cdb8;
+}
+
+.signature-empty span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6f8c7e;
+}
+
+.signature-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hidden-input {
+  display: none;
 }
 
 .toggle-label {

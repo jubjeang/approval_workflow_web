@@ -1,7 +1,7 @@
 import * as XLSX from 'xlsx-js-style'
 import { strFromU8, unzipSync } from 'xlsx-js-style/node_modules/fflate'
 import { formatDateForUI } from '@/utils/dateUtils'
-import { getDetailVatSummary } from '@/utils/financialUtils'
+import { getDetailVatSummary, roundMoney } from '@/utils/financialUtils'
 
 import advanceTemplateUrl from '../../form_doc/Form_Advance.xls?url'
 import advanceSettlementTemplateUrl from '../../form_doc/Form_ ADVANCED_SETTLEMENT.xls?url'
@@ -24,6 +24,14 @@ export const reportTemplates = {
   compareform: { label: 'Compare Form', url: compareFormTemplateUrl },
 }
 
+const API_BASE = import.meta.env.VITE_API_APP_URL
+
+// Renders an approver/requester's on-file signature image (see AdminUserPage)
+// for the report's blank "Signature" cells. Returns '' when none is on file
+// yet, leaving the cell blank exactly as it prints today.
+const signatureImgTag = (signatureFile) =>
+  signatureFile ? `<img class="sig-img" src="${API_BASE}/uploads/signatures/${signatureFile}" alt="signature" />` : ''
+
 const moneyFormat = '#,##0.00'
 const dateFormat = 'dd/mm/yyyy'
 
@@ -31,6 +39,7 @@ const normalizeText = (value) => String(value || '').toLowerCase().replace(/[^a-
 
 export const resolveTemplateKey = (docType) => {
   const normalized = normalizeText(docType)
+  if (normalized.includes('pettycash') && normalized.includes('settlement')) return 'pettycashsettlement'
   if (normalized.includes('petty')) return 'pettycash'
   if (normalized.includes('settlement')) return 'advancesettlement'
   if (normalized.includes('advance')) return 'advance'
@@ -71,8 +80,11 @@ const commonValues = (detail) => ({
   requestDate: formatDateForUI(detail.RequestDate || detail.CreateDate),
   docNo: detail.DocNo || '',
   title: detail.ProjectTitle || '',
+  // `bank` (BankInfo) is only still rendered for the Petty Cash / Advance
+  // Settlement Account Number carve-out — every other doc type prints
+  // `vendorName` instead. There is no Notification e-mail field anymore.
   bank: detail.BankInfo || '',
-  email: detail.NotifyEmail || '',
+  vendorName: detail.VendorName || '',
   remark: detail.Remark || '',
   requester: detail.RequesterName || detail.RequesterUsername || '',
   employeeNo: detail.RequesterEmployeeCode || detail.EmployeeCode || detail.EmployeeNo || '',
@@ -138,8 +150,10 @@ const fillAdvance = (sheet, detail) => {
   setNumber(sheet, 'K34', subTotal)
   setNumber(sheet, 'N34', subTotal)
   setNumber(sheet, 'N35', subTotal)
-  setText(sheet, 'B36', values.bank)
-  setText(sheet, 'B37', values.email)
+  // B36/B37 static labels ("Pay-in to bank account of : Bank Name" / "Notification
+  // by e-mail") are baked into Form_Advance.xls itself — only the value is ours to
+  // set. B37 (e-mail) is left blank; the field no longer exists.
+  setText(sheet, 'B36', values.vendorName)
 }
 
 const fillPettyCash = (sheet, detail) => {
@@ -166,11 +180,13 @@ const fillAdvanceSettlement = (sheet, detail) => {
   const refNo = advMeta.refNo || ''
   const advancedAmount = Number(advMeta.advancedAmount) || 0
   const items = detail.Items || []
+  // Advance Settlement is a carve-out from the Vendor Name swap — it keeps
+  // rendering its Account Number (BankInfo). No Withholding Tax anywhere.
   const expenses = items.reduce((s, item) => {
     const amt = Number(item.Amount ?? 0)
-    const vat = Number(item.VatAmount ?? 0)
-    const wht = Number(item.WHT ?? 0)
-    return s + amt + vat - wht
+    const isVat = (item.taxType ?? item.TaxType) === 'VAT'
+    const vat = isVat ? Number(item.VatAmount ?? 0) : 0
+    return s + amt + vat
   }, 0)
   const returnAmount = advancedAmount - expenses
   const bankLines = (detail.BankInfo || '').split('\n')
@@ -183,7 +199,6 @@ const fillAdvanceSettlement = (sheet, detail) => {
   setText(sheet, 'B10', values.employeeNo)
   setText(sheet, 'B11', 'Pay-in to bank account of : Bank Name    ' + bankName)
   setText(sheet, 'B12', 'Account Number    ' + accountNo)
-  setText(sheet, 'B13', 'Notification by e-mail :    ' + (values.email || ''))
   setNumber(sheet, 'G8', advancedAmount)
   setNumber(sheet, 'G9', expenses)
   setNumber(sheet, 'G10', returnAmount)
@@ -191,15 +206,14 @@ const fillAdvanceSettlement = (sheet, detail) => {
   items.slice(0, 28).forEach((item, i) => {
     const row = 16 + i
     const amt = Number(item.Amount ?? 0)
-    const vat = Number(item.VatAmount ?? 0)
-    const wht = Number(item.WHT ?? 0)
-    const total = amt + vat - wht
+    const isVat = (item.taxType ?? item.TaxType) === 'VAT'
+    const vat = isVat ? Number(item.VatAmount ?? 0) : 0
+    const total = amt + vat
     setText(sheet, `A${row}`, item.ItemDate ? formatDateForUI(item.ItemDate) : '')
     setText(sheet, `B${row}`, item.ItemDescription || '')
     setText(sheet, `C${row}`, item.Department || item.BusinessUnit || '')
     if (amt) setNumber(sheet, `D${row}`, amt)
     if (vat) setNumber(sheet, `E${row}`, vat)
-    if (wht) setNumber(sheet, `F${row}`, wht)
     setNumber(sheet, `G${row}`, total)
   })
   clearFormula(sheet, 'G44')
@@ -217,8 +231,9 @@ const fillNonCap = (sheet, detail) => {
   setNumber(sheet, 'C19', summary.totalAmount)
   setText(sheet, 'C20', values.requester)
   setText(sheet, 'J20', values.requestDate)
-  setText(sheet, 'C23', values.bank)
-  setText(sheet, 'C25', values.email)
+  // C23/C25 static labels are baked into Form_NONCAP.xlsx — only the value is
+  // ours to set. C25 (e-mail) is left blank; the field no longer exists.
+  setText(sheet, 'C23', values.vendorName)
 }
 
 const fillCompareForm = (sheet, detail) => {
@@ -450,8 +465,9 @@ const fillCar = (sheet, detail) => {
   clearFormula(sheet, 'H29')
   setNumber(sheet, 'H29', summary.totalAmount)
 
-  setText(sheet, 'B45', values.bank)
-  setText(sheet, 'B47', values.email)
+  // B45/B47 static labels are baked into Form_CAR.xlsx — only the value is
+  // ours to set. B47 (e-mail) is left blank; the field no longer exists.
+  setText(sheet, 'B45', values.vendorName)
 }
 
 const fillDar = (sheet, detail) => {
@@ -470,11 +486,11 @@ const fillDar = (sheet, detail) => {
   setText(sheet, 'F5', values.requestDate)
   setText(sheet, 'C6', values.company)
   setText(sheet, 'C7', values.businessUnit)
-  if (darMeta.darDateOpen) setText(sheet, 'F7', darMeta.darDateOpen)
+  // F7/F9 (Date Open / Date Closed) are dropped — DAR no longer collects these.
+  // Their static labels are baked into Form_DAR.xlsx and can't be removed here.
   if (darMeta.darAssetClass) setText(sheet, 'I7', darMeta.darAssetClass)
   setText(sheet, 'C8', values.department)
   if (darMeta.darEstimatedLife) setText(sheet, 'I8', String(darMeta.darEstimatedLife))
-  if (darMeta.darDateClosed) setText(sheet, 'F9', darMeta.darDateClosed)
   setText(sheet, 'B12', values.title || values.remark || joinedItems(detail))
   if (costOrig) setNumber(sheet, 'C23', costOrig)
   if (costReval) setNumber(sheet, 'D23', costReval)
@@ -1101,10 +1117,8 @@ const larReportHtml = (detail) => {
               `
             })
             .join('')}
-          <tr class="lar-payment-row"><td colspan="10">${checked(false)} Pay-in to bank account of/Bank name &amp; Account No. สั่งจ่ายเข้าบัญชี/ชื่อธนาคาร และหมายเลขบัญชี:</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.bank)}</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${checked(false)} Notification by e-mail แจ้งการจ่ายเงินผ่านอีเมล์</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.email)}</td></tr>
+          <tr class="lar-payment-row"><td colspan="10">Vendor Name ชื่อผู้ขาย:</td></tr>
+          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.vendorName)}</td></tr>
           <tr class="lar-sign-head"><td colspan="3">Prepared by</td><td colspan="2">Signature &amp; Date</td><td colspan="3">Checked/Approved by</td><td colspan="2">Signature &amp; Date</td></tr>
           <tr class="lar-sign-blank"><td colspan="3"></td><td colspan="2"></td><td colspan="3"></td><td colspan="2"></td></tr>
           <tr class="lar-sign-blank"><td colspan="3"></td><td colspan="2"></td><td colspan="3"></td><td colspan="2"></td></tr>
@@ -1204,16 +1218,16 @@ const darReportHtml = (detail) => {
           <tr class="lar-info-row">
             <td>Business Unit:</td>
             <td colspan="2">${escapeHtml(values.businessUnit)}</td>
-            <td>Date Open:</td>
-            <td colspan="3">${escapeHtml(darMeta.darDateOpen || '')}</td>
+            <td></td>
+            <td colspan="3"></td>
             <td>Asset class:</td>
             <td colspan="2">${escapeHtml(darMeta.darAssetClass || '')}</td>
           </tr>
           <tr class="lar-info-row">
             <td>Physical site:</td>
             <td colspan="2">${escapeHtml(values.department)}</td>
-            <td>Date Closed:</td>
-            <td colspan="3">${escapeHtml(darMeta.darDateClosed || '')}</td>
+            <td></td>
+            <td colspan="3"></td>
             <td>Estimated life:</td>
             <td>${escapeHtml(darMeta.darEstimatedLife ? String(darMeta.darEstimatedLife) : '')}</td>
             <td>years</td>
@@ -1480,10 +1494,8 @@ const carReportHtml = (detail) => {
               `
             })
             .join('')}
-          <tr class="lar-payment-row"><td colspan="10">${checked(false)} Pay-in to bank account of/Bank name &amp; Account No. สั่งจ่ายเข้าบัญชี/ชื่อธนาคาร และหมายเลขบัญชี:</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.bank)}</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${checked(false)} Notification by e-mail แจ้งการจ่ายเงินผ่านอีเมล์</td></tr>
-          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.email)}</td></tr>
+          <tr class="lar-payment-row"><td colspan="10">Vendor Name ชื่อผู้ขาย:</td></tr>
+          <tr class="lar-payment-row"><td colspan="10">${escapeHtml(values.vendorName)}</td></tr>
           <tr class="lar-sign-head"><td colspan="3">Prepared by</td><td colspan="2">Signature &amp; Date</td><td colspan="3">Checked/Approved by</td><td colspan="2">Signature &amp; Date</td></tr>
           <tr class="lar-sign-blank"><td colspan="3"></td><td colspan="2"></td><td colspan="3"></td><td colspan="2"></td></tr>
           <tr class="lar-sign-blank"><td colspan="3"></td><td colspan="2"></td><td colspan="3"></td><td colspan="2"></td></tr>
@@ -1621,11 +1633,6 @@ const pettyCashReportHtml = (detail) => {
             <td colspan="3" class="pc-lbl">Total amount (THB)</td>
             <td class="pc-amount">${formatMoney(summary.totalAmount)}</td>
           </tr>
-          <tr>
-            <td colspan="10"></td>
-            <td class="pc-lbl">WHT</td>
-            <td class="pc-amount"></td>
-          </tr>
           <tr class="pc-total-row">
             <td colspan="8"></td>
             <td colspan="3" class="pc-lbl">Net amount (THB)</td>
@@ -1733,9 +1740,7 @@ const nonCapReportHtml = (detail) => {
         <div>□ Payroll</div>
         <div>□ Other<u></u></div>
       </div>
-      <div class="noncap-line">□ By Crossed Cheque in favour of เช็คขีดคร่อมสั่งจ่าย : <u>${escapeHtml(values.bank)}</u></div>
-      <div class="noncap-line">□ Pay-in to bank account of Bank name &amp; Account No. สั่งจ่ายเข้าบัญชีชื่อธนาคาร และหมายเลขบัญชี:</div>
-      <div class="noncap-line">□ Notification by e-mail แจ้งการจ่ายเงินผ่านอีเมล์: <u>${escapeHtml(values.email)}</u></div>
+      <div class="noncap-line">Vendor Name ชื่อผู้ขาย : <u>${escapeHtml(values.vendorName)}</u></div>
 
       <table class="noncap-sign-table">
         <tbody>
@@ -1829,9 +1834,7 @@ const nonCapReportHtmlV2 = (detail) => {
           <div>□ Payroll</div>
           <div>□ Other<u></u></div>
         </div>
-        <div class="noncap-line">□ By Crossed Cheque in favour of เช็คขีดคร่อมสั่งจ่าย : <u>${escapeHtml(values.bank)}</u></div>
-        <div class="noncap-line">□ Pay-in to bank account of Bank name &amp; Account No. สั่งจ่ายเข้าบัญชีชื่อธนาคาร และหมายเลขบัญชี:</div>
-        <div class="noncap-line">□ Notification by e-mail แจ้งการจ่ายเงินผ่านอีเมล์: <u>${escapeHtml(values.email)}</u></div>
+        <div class="noncap-line">Vendor Name ชื่อผู้ขาย : <u>${escapeHtml(values.vendorName)}</u></div>
 
         <table class="noncap-sign-table">
           <tbody>
@@ -1862,19 +1865,22 @@ const advanceReportHtml = (detail) => {
   const dueDate = addDays(values.requestDate, 15)
   const items = detail.Items || []
   const subTotal = items.reduce((sum, item) => sum + getItemAmount(item), 0)
+  const summary = getDetailVatSummary(detail, items)
   const steps = detail.Steps || []
 
-  // 13 item rows (rows 19–31 in Excel template)
+  // 13 item rows (rows 19–31 in Excel template). No Withholding Tax column —
+  // VAT is opt-in per line via item.TaxType ('VAT' | 'NONE').
   const itemRowsHtml = Array.from({ length: 13 }, (_, i) => {
     const item = items[i]
     const amt = item ? getItemAmount(item) : null
+    const isVat = item && (item.taxType ?? item.TaxType) === 'VAT'
+    const vatAmt = isVat ? roundMoney((amt * summary.vatRate) / 100) : null
     return `<tr class="adv-item-row">
       <td class="adv-c">${item ? i + 1 : ''}</td>
       <td class="adv-desc">${item ? escapeHtml(item.ItemDescription || '') : ''}</td>
       <td class="adv-m">${amt !== null ? formatMoney(amt) : ''}</td>
-      <td class="adv-m"></td>
-      <td class="adv-m"></td>
-      <td class="adv-m">${amt !== null ? formatMoney(amt) : ''}</td>
+      <td class="adv-m">${vatAmt !== null ? formatMoney(vatAmt) : (item ? '-' : '')}</td>
+      <td class="adv-m">${amt !== null ? formatMoney(amt + (vatAmt || 0)) : ''}</td>
     </tr>`
   }).join('')
 
@@ -1882,7 +1888,7 @@ const advanceReportHtml = (detail) => {
     ? steps.map((step) => `<tr class="adv-sign-row">
         <td>${escapeHtml(step.StepName || step.ApproverRole || '')}</td>
         <td>${escapeHtml(step.ApproverName || step.ApproverFullName || '')}</td>
-        <td></td>
+        <td>${signatureImgTag(step.SignatureFile)}</td>
         <td>${step.SignedAt ? escapeHtml(formatDateForUI(step.SignedAt)) : ''}</td>
       </tr>`).join('')
     : `<tr class="adv-sign-row"><td>Requested &amp; Acknowledged by</td><td>${escapeHtml(values.requester)}</td><td></td><td></td></tr>
@@ -1974,69 +1980,47 @@ const advanceReportHtml = (detail) => {
         <colgroup>
           <col style="width:5%">
           <col style="width:52%">
-          <col style="width:12%">
-          <col style="width:9%">
-          <col style="width:11%">
-          <col style="width:11%">
+          <col style="width:14%">
+          <col style="width:14%">
+          <col style="width:15%">
         </colgroup>
         <thead>
           <tr class="adv-ih">
             <th class="adv-c">Item</th>
             <th class="adv-c adv-est-lbl">Estimate expense</th>
             <th class="adv-c adv-est-lbl">AMOUNT<br>(ก่อนVAT)</th>
-            <th class="adv-c adv-est-lbl">VAT 7%</th>
-            <th class="adv-c adv-est-lbl">( WHT )</th>
+            <th class="adv-c adv-est-lbl">VAT</th>
             <th class="adv-c adv-est-lbl">TOTAL</th>
           </tr>
         </thead>
         <tbody>
           ${itemRowsHtml}
-          <tr class="adv-rmk">
-            <td></td>
-            <td style="font-size:7px">Remark : Withholding Tax : ค่าบริการ/ค่าจ้างทำของ หัก 3% จากยอดก่อน VAT</td>
-            <td class="adv-m"></td><td class="adv-m"></td><td class="adv-m"></td><td class="adv-m"></td>
-          </tr>
-          <tr class="adv-rmk">
-            <td></td>
-            <td style="font-size:7px">Remark : Withholding Tax : ค่าเช่า หัก 5%</td>
-            <td class="adv-m"></td><td class="adv-m"></td><td class="adv-m"></td><td class="adv-m"></td>
-          </tr>
         </tbody>
         <tfoot>
           <tr class="adv-sum">
             <td></td>
             <td class="adv-r adv-b">Sum</td>
-            <td class="adv-m adv-b">${formatMoney(subTotal)}</td>
-            <td class="adv-m adv-b">-</td>
-            <td class="adv-m adv-b">-</td>
-            <td class="adv-m adv-b">${formatMoney(subTotal)}</td>
+            <td class="adv-m adv-b">${formatMoney(summary.subTotalAmount)}</td>
+            <td class="adv-m adv-b">${summary.vatAmount ? formatMoney(summary.vatAmount) : '-'}</td>
+            <td class="adv-m adv-b">${formatMoney(summary.totalAmount)}</td>
           </tr>
         </tfoot>
       </table>
 
-      <!-- ── Payment (same 6-col as items) ── -->
+      <!-- ── Payment (same 5-col as items) ── -->
       <table class="adv-pay-t">
         <colgroup>
           <col style="width:5%">
           <col style="width:52%">
-          <col style="width:12%">
-          <col style="width:9%">
-          <col style="width:11%">
-          <col style="width:11%">
+          <col style="width:14%">
+          <col style="width:14%">
+          <col style="width:15%">
         </colgroup>
         <tbody>
           <tr style="height:7mm">
-            <td colspan="4" class="adv-bank-cell">Pay-in to bank account of : Bank Name</td>
+            <td colspan="3" class="adv-bank-cell">Vendor Name : ${escapeHtml(values.vendorName)}</td>
             <td class="adv-pay-lbl">TOTAL Net Paid</td>
-            <td class="adv-pay-val adv-r">${formatMoney(subTotal)}</td>
-          </tr>
-          <tr style="height:7mm">
-            <td colspan="4" class="adv-bank-cell">Bank &amp; Bank Account Number : ${escapeHtml(values.bank)}</td>
-            <td></td><td></td>
-          </tr>
-          <tr style="height:7mm">
-            <td colspan="4" class="adv-bank-cell">Notification by e-mail : ${escapeHtml(values.email)}</td>
-            <td></td><td></td>
+            <td class="adv-pay-val adv-r">${formatMoney(summary.totalAmount)}</td>
           </tr>
         </tbody>
       </table>
@@ -2155,7 +2139,7 @@ const nonCapReportHtmlV3 = (detail) => {
         </div>
         <div class="v3-line v3-sign">
           <div>6. Requested by : <u>${escapeHtml(requestedBy)}</u></div>
-          <div>Signature : <u></u></div>
+          <div>Signature : <u>${signatureImgTag(detail.RequesterSignatureFile)}</u></div>
           <div>Date : <u>${escapeHtml(requestDate)}</u></div>
         </div>
 
@@ -2172,17 +2156,14 @@ const nonCapReportHtmlV3 = (detail) => {
             <div>${checked(false)} Legal&nbsp;&nbsp;&nbsp;&nbsp;${checked(false)} Payroll&nbsp;&nbsp;&nbsp;&nbsp;${checked(false)} Other<u></u></div>
           </div>
         </div>
-        <div class="v3-line">${checked(true)} Pay-in to bank account of Bank name &amp; Account No. สั่งจ่ายเข้าบัญชีชื่อธนาคาร และหมายเลขบัญชี:</div>
-        <div class="v3-line v3-bank">บริษัท ไชน่า อินฟอร์เมชั่น จำกัด / ธนาคารกสิกรไทย / เลขที่บัญชี : 018-3-241435</div>
-        <div class="v3-line">${checked(true)} Notification by e-mail แจ้งการจ่ายเงินผ่านอีเมล์</div>
-        <div class="v3-line v3-email">${escapeHtml(values.email)}</div>
+        <div class="v3-line">Vendor Name ชื่อผู้ขาย : <u>${escapeHtml(values.vendorName)}</u></div>
 
         <table class="v3-sign-table">
           <tbody>
             <tr><th>Prepared by :</th><th>Signature &amp; Date</th><th>Checked/Approved by</th><th>Signature &amp; Date</th></tr>
             <tr>
               <td><b>${escapeHtml(requestedBy)}</b><br><small>IT Technical Support</small></td>
-              <td class="center">${escapeHtml(requestDate)}</td>
+              <td class="center">${signatureImgTag(detail.RequesterSignatureFile)}${escapeHtml(requestDate)}</td>
               <td><b>Akkarat Chaysatang</b><br><small>IT Manager</small></td>
               <td></td>
             </tr>
@@ -2202,11 +2183,12 @@ const nonCapReportHtmlV3 = (detail) => {
   `
 }
 
+// No Withholding Tax — VAT is opt-in per line via item.taxType/item.TaxType ('VAT' | 'NONE').
 const settlItemTotal = (item) => {
   const amt = Number(item.Amount ?? item.amount ?? 0)
-  const vat = Number(item.VatAmount ?? item.vatAmt ?? 0)
-  const wht = Number(item.WHT ?? item.wht ?? 0)
-  return amt + vat - wht
+  const isVat = (item.taxType ?? item.TaxType) === 'VAT'
+  const vat = isVat ? Number(item.VatAmount ?? item.vatAmt ?? 0) : 0
+  return amt + vat
 }
 
 const advanceSettlementReportHtml = (detail) => {
@@ -2223,19 +2205,18 @@ const advanceSettlementReportHtml = (detail) => {
   const itemRowsHtml = Array.from({ length: MAX_ROWS }, (_, i) => {
     const item = items[i]
     if (!item) return `<tr class="as-item-row">
-      <td></td><td></td><td></td><td class="as-r"></td><td class="as-r"></td><td class="as-r"></td><td class="as-r"></td>
+      <td></td><td></td><td class="as-r"></td><td class="as-r"></td><td class="as-r"></td>
     </tr>`
     const amt = Number(item.Amount ?? item.amount ?? 0)
-    const vatAmt = Number(item.VatAmount ?? item.vatAmt ?? 0)
-    const wht = Number(item.WHT ?? item.wht ?? 0)
-    const total = amt + vatAmt - wht
+    const isVat = (item.taxType ?? item.TaxType) === 'VAT'
+    const vatAmt = isVat ? Number(item.VatAmount ?? item.vatAmt ?? 0) : 0
+    const total = amt + vatAmt
     const dateVal = item.ItemDate ? formatDateForUI(item.ItemDate) : (item.date || '')
     return `<tr class="as-item-row">
       <td>${escapeHtml(dateVal)}</td>
       <td>${escapeHtml(item.ItemDescription || item.desc || '')}</td>
       <td class="as-r">${formatMoney(amt)}</td>
       <td class="as-r">${vatAmt ? formatMoney(vatAmt) : '-'}</td>
-      <td class="as-r">${wht ? formatMoney(wht) : '-'}</td>
       <td class="as-r">${formatMoney(total)}</td>
     </tr>`
   }).join('')
@@ -2244,7 +2225,7 @@ const advanceSettlementReportHtml = (detail) => {
     ? steps.map((step) => `<tr class="as-sign-row">
         <td>${escapeHtml(step.StepName || step.ApproverRole || '')}</td>
         <td>${escapeHtml(step.ApproverName || step.ApproverFullName || '')}</td>
-        <td></td>
+        <td>${signatureImgTag(step.SignatureFile)}</td>
       </tr>`).join('')
     : `<tr class="as-sign-row"><td>Requested</td><td>${escapeHtml(values.requester)}</td><td></td></tr>
        <tr class="as-sign-row"><td>Verified</td><td></td><td></td></tr>
@@ -2311,9 +2292,6 @@ const advanceSettlementReportHtml = (detail) => {
           <tr style="height:7mm">
             <td class="as-nb as-red-lbl" colspan="4">Pay-in to bank account of : Bank Name &nbsp;&nbsp; ${escapeHtml(values.bank)}</td>
           </tr>
-          <tr style="height:7mm">
-            <td class="as-nb as-red-lbl" colspan="4">Notification by e-mail : ${escapeHtml(values.email)}</td>
-          </tr>
         </tbody>
       </table>
 
@@ -2322,33 +2300,23 @@ const advanceSettlementReportHtml = (detail) => {
         <colgroup>
           <col style="width:10%">
           <col style="width:48%">
-          <col style="width:12%">
-          <col style="width:10%">
-          <col style="width:8%">
-          <col style="width:12%">
+          <col style="width:14%">
+          <col style="width:14%">
+          <col style="width:14%">
         </colgroup>
         <thead>
           <tr class="as-ih">
             <th>DATE</th>
             <th>DESCRIPTION</th>
             <th class="as-r">AMOUNT</th>
-            <th class="as-r">VAT 7%</th>
-            <th class="as-r">( WHT )</th>
+            <th class="as-r">VAT</th>
             <th class="as-r">TOTAL</th>
           </tr>
         </thead>
         <tbody>${itemRowsHtml}</tbody>
         <tfoot>
-          <tr class="as-remark-row">
-            <td></td>
-            <td colspan="5" style="font-size:7px">Remark : Withholding Tax : ค่าบริการ/ค่าจ้างทำของ หัก 3% จากยอดก่อน VAT</td>
-          </tr>
-          <tr class="as-remark-row">
-            <td></td>
-            <td colspan="5" style="font-size:7px">Remark : Withholding Tax : ค่าเช่า หัก 5%</td>
-          </tr>
           <tr class="as-total-row">
-            <td colspan="5" class="as-r as-b">TOTAL AMOUNT</td>
+            <td colspan="4" class="as-r as-b">TOTAL AMOUNT</td>
             <td class="as-r as-b">${formatMoney(expenses)}</td>
           </tr>
         </tfoot>
@@ -2451,6 +2419,7 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
         background: #fff;
       }
       * { box-sizing: border-box; }
+      .sig-img { max-height: 12mm; max-width: 100%; object-fit: contain; vertical-align: middle; }
       .report-sheet {
         width: 210mm;
         min-height: 297mm;
