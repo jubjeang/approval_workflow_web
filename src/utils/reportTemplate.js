@@ -1131,7 +1131,7 @@ const larReportHtml = (detail) => {
             <td colspan="2"></td>
           </tr>
           <tr class="lar-approval-row">
-            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>Finance and Accounting Manager</small></td>
+            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>F&A Manager</small></td>
             <td colspan="2"></td>
             <td colspan="3"><strong>Olivia Wang</strong><small>Chief Executive Officer</small></td>
             <td colspan="2"></td>
@@ -1331,7 +1331,7 @@ const darReportHtml = (detail) => {
             <td colspan="2"></td>
           </tr>
           <tr class="lar-approval-row">
-            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>Finance and Accounting Manager</small></td>
+            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>F&A Manager</small></td>
             <td colspan="2"></td>
             <td colspan="3"><strong>Olivia Wang</strong><small>Chief Executive Officer</small></td>
             <td colspan="2"></td>
@@ -1508,7 +1508,7 @@ const carReportHtml = (detail) => {
             <td colspan="2"></td>
           </tr>
           <tr class="lar-approval-row">
-            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>Finance and Accounting Manager</small></td>
+            <td colspan="3"><strong>Sirichaya Yanyongdilok</strong><small>F&A Manager</small></td>
             <td colspan="2"></td>
             <td colspan="3"><strong>Olivia Wang</strong><small>Chief Executive Officer</small></td>
             <td colspan="2"></td>
@@ -1758,7 +1758,7 @@ const nonCapReportHtml = (detail) => {
             <th>Signature &amp; Date</th>
           </tr>
           <tr><td><b>Nittaga Chimthim</b><br><small>Administration Manager</small></td><td></td><td><b>Catherine Zuo</b><br><small>Chief Financial Officer</small></td><td></td></tr>
-          <tr><td><b>Sirichaya Yangongdidol</b><br><small>Finance and Accounting Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
+          <tr><td><b>Sirichaya Yangongdidol</b><br><small>F&A Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
           <tr><td><b>Nathamon Charoenthanwa</b><br><small>Financial Controller</small></td><td></td><td></td><td></td></tr>
           <tr><td><b>Kelvin Chu</b><br><small>Managing Director</small></td><td></td><td></td><td></td></tr>
         </tbody>
@@ -1842,7 +1842,7 @@ const nonCapReportHtmlV2 = (detail) => {
             <tr><td></td><td></td><td></td><td></td></tr>
             <tr><th>Local Approval</th><th>Signature &amp; Date</th><th>HQ Approval</th><th>Signature &amp; Date</th></tr>
             <tr><td><b>Nittaga Chimthim</b><br><small>Administration Manager</small></td><td></td><td><b>Catherine Zuo</b><br><small>Chief Financial Officer</small></td><td></td></tr>
-            <tr><td><b>Sirichaya Yangongdidol</b><br><small>Finance and Accounting Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
+            <tr><td><b>Sirichaya Yangongdidol</b><br><small>F&A Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
             <tr><td><b>Nathamon Charoenthanwa</b><br><small>Financial Controller</small></td><td></td><td></td><td></td></tr>
             <tr><td><b>Kelvin Chu</b><br><small>Managing Director</small></td><td></td><td></td><td></td></tr>
           </tbody>
@@ -1894,7 +1894,7 @@ const advanceReportHtml = (detail) => {
     : `<tr class="adv-sign-row"><td>Requested &amp; Acknowledged by</td><td>${escapeHtml(values.requester)}</td><td></td><td></td></tr>
        <tr class="adv-sign-row"><td>Verified and Review By</td><td></td><td></td><td></td></tr>
        <tr class="adv-sign-row"><td>Approved by Director / MD</td><td></td><td></td><td></td></tr>
-       <tr class="adv-sign-row"><td>Reviewed By Accounting Manager</td><td></td><td></td><td></td></tr>
+       <tr class="adv-sign-row"><td>Reviewed By F&A Manager</td><td></td><td></td><td></td></tr>
        <tr class="adv-sign-row"><td>Approved by CM/FD</td><td></td><td></td><td></td></tr>`
 
   return `
@@ -2063,7 +2063,7 @@ const advanceReportHtml = (detail) => {
         </thead>
         <tbody>
           <tr class="adv-sign-row">
-            <td>Reviewed By Accounting Manager</td>
+            <td>Reviewed By F&A Manager</td>
             <td>${escapeHtml(steps[3]?.ApproverName || steps[3]?.ApproverFullName || '')}</td>
             <td></td>
           </tr>
@@ -2169,7 +2169,7 @@ const nonCapReportHtmlV3 = (detail) => {
             </tr>
             <tr><th>Local Approval</th><th>Signature &amp; Date</th><th>HQ Approval</th><th>Signature &amp; Date</th></tr>
             <tr><td><b>Nittaga Chimthim</b><br><small>Administration Manager</small></td><td></td><td><b>Catherine Zuo</b><br><small>Chief Financial Officer</small></td><td></td></tr>
-            <tr><td><b>Sirichaya Yangongdidol</b><br><small>Finance and Accounting Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
+            <tr><td><b>Sirichaya Yangongdidol</b><br><small>F&A Manager</small></td><td></td><td><b>Olivia Vang</b><br><small>Chief Executive Officer</small></td><td></td></tr>
             <tr><td><b>Nathamon Charoenthanwa</b><br><small>Financial Controller</small></td><td></td><td></td><td></td></tr>
             <tr><td><b>Kelvin Chu</b><br><small>Managing Director</small></td><td></td><td></td><td></td></tr>
           </tbody>
