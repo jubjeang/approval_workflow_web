@@ -68,7 +68,7 @@ const englishManual = {
         'When a document is submitted, the system determines the required approval steps from the document type, requester department, configured roles, and total amount.',
       bullets: [
         'Approval steps are processed in sequence. A later step becomes active only after the previous step is approved.',
-        'Higher total amounts can require additional approval levels such as Director, CEO, CFO, Accounting Manager, or Purchasing Manager.',
+        'Higher total amounts can require additional approval levels such as Director, CEO, CFO, Accounting Manager, or Admin Approval.',
         'Approvers are mapped by workflow role and department. Returned documents are remapped when the requester submits the revised document again.',
         'Approver2 is controlled by branch and department configuration. A branch-department scope must be enabled for Approver2 and must have at least one active Approver2 user from the same branch and department assigned.',
         'If multiple approvers are assigned to the same step level, the system records the acting approver and can skip the remaining approvers at that same level when appropriate.',
@@ -313,7 +313,7 @@ const englishManual = {
       bullets: [
         'Only users who currently have the Approver2 role and belong to the same branch and department can be selected.',
         'If a branch-department scope is enabled but no Approver2 user is assigned, new submissions for that scope are blocked with a configuration error so the workflow does not start with a missing approver.',
-        'This setting affects only the Approver2 step. Approver, Director, CEO, CFO, Accounting Manager, Purchasing Manager, and other workflow roles keep their existing routing rules.',
+        'This setting affects only the Approver2 step. Approver, Director, CEO, CFO, Accounting Manager, Admin Approval, and other workflow roles keep their existing routing rules.',
         'Drafts or returned documents use the latest configuration when submitted again. Documents already in progress keep their current generated approval steps.',
       ],
     },
@@ -379,7 +379,7 @@ const thaiManual = {
         'เมื่อส่งเอกสารเข้าระบบ ระบบจะกำหนดขั้นตอนอนุมัติจากประเภทเอกสาร แผนกของผู้ขอ บทบาทผู้อนุมัติ และยอดเงินรวมของเอกสาร',
       bullets: [
         'ขั้นตอนอนุมัติทำงานตามลำดับ ขั้นตอนถัดไปจะเริ่มทำงานเมื่อขั้นตอนก่อนหน้าอนุมัติแล้ว',
-        'ยอดเงินที่สูงขึ้นอาจต้องผ่านระดับอนุมัติเพิ่ม เช่น Director, CEO, CFO, Accounting Manager หรือ Purchasing Manager',
+        'ยอดเงินที่สูงขึ้นอาจต้องผ่านระดับอนุมัติเพิ่ม เช่น Director, CEO, CFO, Accounting Manager หรือ Admin Approval',
         'ระบบ map ผู้อนุมัติตาม workflow role และ department และจะ map ใหม่เมื่อเอกสารที่ถูกส่งคืนถูก submit อีกครั้ง',
         'กรณีมีผู้อนุมัติหลายคนในระดับเดียวกัน ระบบบันทึกผู้ที่ดำเนินการจริง และสามารถข้ามผู้อนุมัติคนอื่นในระดับเดียวกันได้ตาม workflow',
       ],
@@ -623,7 +623,7 @@ const thaiManual = {
       bullets: [
         'ระบบจะแสดงให้เลือกเฉพาะผู้ใช้ที่ยัง active มี role Approver2 และอยู่สาขา/แผนกเดียวกับ scope ที่กำลังตั้งค่า',
         'ถ้าเปิดใช้ Approver2 ให้สาขาและแผนกแล้ว แต่ยังไม่กำหนดผู้อนุมัติ Approver2 ระบบจะไม่ให้เริ่ม workflow ใหม่ของ scope นั้น เพื่อป้องกันขั้นตอนอนุมัติที่ไม่มีผู้รับผิดชอบ',
-        'การตั้งค่านี้มีผลเฉพาะขั้นตอน Approver2 เท่านั้น ไม่กระทบ role Approver, Director, CEO, CFO, Accounting Manager, Purchasing Manager หรือ role อื่น ๆ',
+        'การตั้งค่านี้มีผลเฉพาะขั้นตอน Approver2 เท่านั้น ไม่กระทบ role Approver, Director, CEO, CFO, Accounting Manager, Admin Approval หรือ role อื่น ๆ',
         'เอกสาร Draft หรือ Returned จะใช้ค่าตั้งค่าล่าสุดเมื่อ submit ใหม่ ส่วนเอกสารที่อยู่ระหว่างดำเนินการแล้วจะยังใช้ approval steps ที่สร้างไว้เดิม',
       ],
     },
