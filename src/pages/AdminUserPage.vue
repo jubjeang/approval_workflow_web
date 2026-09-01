@@ -304,7 +304,6 @@
                 <span class="role-badge" :class="roleBadgeClass(role.role_code)">{{
                   role.role_name
                 }}</span>
-                <span class="role-desc muted">{{ role.role_code }}</span>
               </label>
             </div>
             <p v-if="selectedRoleIds.length === 0" class="hint-text warn">
@@ -1717,10 +1716,6 @@ watch(totalPages, (total) => {
   width: 16px;
   height: 16px;
   cursor: pointer;
-}
-
-.role-desc {
-  font-size: 12px;
 }
 
 .muted {
