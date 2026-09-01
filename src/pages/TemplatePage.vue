@@ -3209,21 +3209,22 @@ textarea {
   padding-bottom: 16px;
 }
 .cs-table-wrap {
+  background: #fff;
+  border: 1px solid #d6e4dc;
+  border-radius: 10px;
+  padding: 18px 20px;
   overflow-x: auto;
 }
 .cs-company {
-  text-align: center;
   font-size: 12px;
-  font-weight: 600;
-  color: #444;
-  margin-bottom: 2px;
+  color: #5d6f64;
+  margin-bottom: 4px;
 }
 .cs-heading {
-  text-align: center;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   color: #1a5c34;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 .cs-table {
   width: 100%;
@@ -3485,6 +3486,13 @@ textarea {
   gap: 12px;
 }
 
+.form-row input,
+.form-row select {
+  height: 32px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
 .form-row label {
   width: 150px;
   flex: 0 0 150px;
@@ -3518,16 +3526,32 @@ textarea {
 .item-table {
   width: 100%;
   border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #d6e4dc;
 }
 
 .item-table th,
 .item-table td {
   padding: 8px;
   border: 1px solid #d6e4dc;
+  font-size: 13px;
 }
 
 .item-table th {
   background: #cfe4d8;
+  text-align: center;
+  font-weight: 600;
+}
+
+.item-table input {
+  width: 100%;
+  height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #cfd8d4;
+  border-radius: 4px;
+  font-size: 13px;
 }
 
 .btn-add,
