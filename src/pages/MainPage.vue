@@ -49,15 +49,7 @@
           <div class="doc-type">
             <div class="doc-type-label">Document Type:</div>
             <div class="doc-type-options">
-              <label
-                v-for="docType in docTypes"
-                :key="`doc-type-${docType.Id}`"
-                class="radio-pill"
-                :class="{ active: activeDocTypeId === docType.Id }"
-              >
-                <input type="radio" :checked="activeDocTypeId === docType.Id" disabled />
-                <span>{{ docType.DocType }}</span>
-              </label>
+              <span class="doc-type-text">{{ pendingDisplayDocType }}</span>
             </div>
           </div>
 
@@ -90,7 +82,7 @@
             </div>
 
             <template v-if="!isPendingCompareForm && !isPendingFreeForm">
-              <div class="textarea-block">
+              <div v-if="!isPendingPettyCashSettlement" class="textarea-block">
                 <label>Project Title Description</label>
                 <textarea :value="pendingDetail.ProjectTitle || '-'" readonly></textarea>
               </div>
@@ -454,7 +446,7 @@
                     <span>{{ workflowSymbol(step) }}</span>
                   </div>
                   <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                  <div v-if="!isPendingFreeForm" class="flow-subtext">{{ flowApprover(step) }}</div>
                 </div>
               </div>
             </div>
@@ -489,15 +481,7 @@
           <div class="doc-type">
             <div class="doc-type-label">Document Type:</div>
             <div class="doc-type-options">
-              <label
-                v-for="docType in docTypes"
-                :key="`history-doc-type-${docType.Id}`"
-                class="radio-pill"
-                :class="{ active: activeHistoryDocTypeId === docType.Id }"
-              >
-                <input type="radio" :checked="activeHistoryDocTypeId === docType.Id" disabled />
-                <span>{{ docType.DocType }}</span>
-              </label>
+              <span class="doc-type-text">{{ historyDisplayDocType }}</span>
             </div>
           </div>
 
@@ -530,7 +514,7 @@
             </div>
 
             <template v-if="!isHistoryCompareForm && !isHistoryFreeForm">
-              <div class="textarea-block">
+              <div v-if="!isHistoryPettyCashSettlement" class="textarea-block">
                 <label>Project Title Description</label>
                 <textarea :value="historyDetail.ProjectTitle || '-'" readonly></textarea>
               </div>
@@ -890,7 +874,7 @@
                     <span>{{ workflowSymbol(step) }}</span>
                   </div>
                   <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                  <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                  <div v-if="!isHistoryFreeForm" class="flow-subtext">{{ flowApprover(step) }}</div>
                 </div>
               </div>
             </div>
@@ -921,7 +905,6 @@ const API_BASE = import.meta.env.VITE_API_APP_URL
 
 const loading = ref(false)
 const errorMessage = ref('')
-const docTypes = ref([])
 const dashboard = ref({
   summary: {},
   waiting: [],
@@ -1029,24 +1012,13 @@ const summaryCards = computed(() => {
   ]
 })
 
-const activeDocTypeId = computed(() => {
-  if (!pendingDetail.value) return null
-  return resolveDocTypeId(pendingDetail.value)
-})
+const pendingDisplayDocType = computed(() =>
+  String(pendingDetail.value?.DocTypeName ?? pendingDetail.value?.DocumentType ?? pendingDetail.value?.DocType ?? '').trim()
+)
 
-const activeHistoryDocTypeId = computed(() => {
-  if (!historyDetail.value) return null
-  return resolveDocTypeId(historyDetail.value)
-})
-
-const resolveDocTypeId = (record) => {
-  const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
-  const numeric = Number(value)
-  if (!Number.isNaN(numeric) && docTypes.value.some((item) => item.Id === numeric)) return numeric
-
-  const label = String(record?.DocTypeName ?? record?.DocumentType ?? record?.DocType ?? '').trim()
-  return docTypes.value.find((item) => String(item.DocType).trim() === label)?.Id ?? null
-}
+const historyDisplayDocType = computed(() =>
+  String(historyDetail.value?.DocTypeName ?? historyDetail.value?.DocumentType ?? historyDetail.value?.DocType ?? '').trim()
+)
 
 const attachmentRows = computed(() => {
   if (isPendingSettlement.value) return []
@@ -1064,7 +1036,7 @@ const historyVatSummary = computed(() => getDetailVatSummary(historyDetail.value
 
 const itemTaxLabel = (item) => {
   const taxType = item?.TaxType || (Number(item?.HasVat) ? 'VAT' : 'NONE')
-  return taxType === 'VAT' ? 'VAT' : '–'
+  return taxType === 'VAT' ? 'VAT' : 'Ex-VAT'
 }
 
 const isPendingSettlement = computed(() => resolveTemplateKey(pendingDetail.value?.DocType || '') === 'advancesettlement')
@@ -1171,7 +1143,7 @@ const flowSteps = computed(() => {
   const createdStep = {
     id: 'requester-start',
     step_no: 0,
-    step_name: 'Document Created',
+    step_name: 'Document Creator',
     ApproverName: requesterName,
     ApproverUsername: pendingDetail.value.RequesterUsername || requesterName,
     status: 'CREATED',
@@ -1188,7 +1160,7 @@ const historyFlowSteps = computed(() => {
   const createdStep = {
     id: 'requester-start',
     step_no: 0,
-    step_name: 'Document Created',
+    step_name: 'Document Creator',
     ApproverName: requesterName,
     ApproverUsername: historyDetail.value.RequesterUsername || requesterName,
     status: 'CREATED',
@@ -1271,19 +1243,6 @@ const openTarget = (item, fallbackPath) => {
     return
   }
   router.push(fallbackPath)
-}
-
-const loadDocTypes = async () => {
-  try {
-    const data = await fetchJson(`${API_BASE}/api/doc-types`)
-    docTypes.value = (Array.isArray(data) ? data : []).map((item) => ({
-      Id: Number(item.Id),
-      DocType: item.DocType,
-    }))
-  } catch (err) {
-    console.error('Load doc types failed:', err)
-    docTypes.value = []
-  }
 }
 
 const loadCompareData = async (approvalId, target) => {
@@ -1477,7 +1436,6 @@ onMounted(async () => {
     router.replace('/')
     return
   }
-  await loadDocTypes()
   await loadData()
 })
 </script>
@@ -1946,24 +1904,17 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
-.radio-pill {
-  display: flex;
+.doc-type-text {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  min-height: 34px;
   padding: 6px 14px;
   border: 1px solid #cfd8d4;
   border-radius: 20px;
   background: #ffffff;
+  color: #214332;
   font-size: 13px;
-}
-
-.radio-pill.active {
-  border-color: #9bc8ab;
-  box-shadow: inset 0 0 0 1px #d6e9dc;
-}
-
-.radio-pill input[type='radio'] {
-  accent-color: #2e7d32;
+  font-weight: 600;
 }
 
 .form-section {

@@ -17,16 +17,7 @@
           <div class="doc-type">
             <div class="doc-type-label">Document Type:</div>
             <div class="doc-type-options">
-              <span v-if="!docTypes.length && displayDocType" class="doc-type-text">{{ displayDocType }}</span>
-              <label
-                v-for="docType in docTypes"
-                :key="`doc-type-${docType.Id}`"
-                class="radio-pill"
-                :class="{ active: activeDocTypeId === docType.Id }"
-              >
-                <input type="radio" :checked="activeDocTypeId === docType.Id" disabled />
-                <span>{{ docType.DocType }}</span>
-              </label>
+              <span class="doc-type-text">{{ displayDocType }}</span>
             </div>
           </div>
 
@@ -59,7 +50,7 @@
             </div>
 
             <template v-if="!isCompareForm && !isFreeForm">
-              <div class="textarea-block">
+              <div v-if="!isPettyCashSettlement" class="textarea-block">
                 <label>Project Title Description</label>
                 <textarea :value="detail.ProjectTitle || '-'" readonly></textarea>
               </div>
@@ -292,10 +283,11 @@
                   <th style="width: 4%">No</th>
                   <th style="width: 26%">Description / รายละเอียด</th>
                   <th style="width: 12%">A/C Code</th>
-                  <th style="width: 14%">ค่าใช้จ่ายก่อน VAT</th>
-                  <th style="width: 14%">VAT 7%</th>
-                  <th style="width: 14%">หัก WHT 3%/5%</th>
-                  <th style="width: 16%">จ่ายสุทธิ</th>
+                  <th style="width: 11%">ค่าใช้จ่ายก่อน VAT</th>
+                  <th style="width: 11%">VAT 7%</th>
+                  <th style="width: 11%">หัก WHT 3%/5%</th>
+                  <th style="width: 12%">จ่ายสุทธิ</th>
+                  <th style="width: 14%">Budget คงเหลือ</th>
                 </tr>
               </thead>
               <tbody>
@@ -307,6 +299,7 @@
                   <td class="text-right-amount">{{ formatNumber(row.VatAmount) }}</td>
                   <td class="text-right-amount">{{ formatNumber(row.WhtAmount) }}</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(row.NetAmount) }}</td>
+                  <td class="pcs-budget-cell"></td>
                 </tr>
               </tbody>
               <tfoot>
@@ -316,6 +309,19 @@
                   <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.vatAmount) }}</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.whtAmount) }}</td>
                   <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.netAmount) }}</td>
+                  <td
+                    class="text-right-amount fw-bold pcs-budget-cell"
+                    :class="{ 'pcs-budget-over': pettyCashSettlementBudgetRemaining < 0 }"
+                  >
+                    {{
+                      pettyCashSettlementBudgetRemaining == null
+                        ? '-'
+                        : formatNumber(pettyCashSettlementBudgetRemaining)
+                    }}
+                    <span v-if="pettyCashSettlementBudget != null" class="pcs-budget-cap">
+                      / {{ formatNumber(pettyCashSettlementBudget) }}
+                    </span>
+                  </td>
                 </tr>
               </tfoot>
             </table>
@@ -414,7 +420,7 @@
                       <span>{{ workflowSymbol(step) }}</span>
                     </div>
                     <div class="flow-text">{{ workflowStepLabel(step.step_name) }}</div>
-                    <div class="flow-subtext">{{ flowApprover(step) }}</div>
+                    <div v-if="!isFreeForm" class="flow-subtext">{{ flowApprover(step) }}</div>
                   </div>
                 </div>
               </div>
@@ -458,7 +464,6 @@ const loading = ref(false)
 const submitting = ref(false)
 const errorMessage = ref('')
 const detail = ref(null)
-const docTypes = ref([])
 
 const isPublic = computed(() => Boolean(route.params.token))
 const layoutComponent = computed(() => (isPublic.value ? 'div' : MainLayout))
@@ -472,23 +477,6 @@ const canAct = computed(() => {
     (step) => step.status === 'PENDING' && Number(step.approver_id) === userId
   )
 })
-
-const activeDocTypeId = computed(() => {
-  if (!detail.value) return null
-  return resolveDocTypeId(detail.value)
-})
-
-const resolveDocTypeId = (record) => {
-  // The public (unauthenticated) approve page can't call /api/doc-types, so
-  // don't require confirmation against that list — trust the document's own
-  // numeric DocTypeId when present.
-  const value = record?.DocTypeId ?? record?.DocTypeID ?? record?.DocumentTypeId ?? record?.DocType
-  const numeric = Number(value)
-  if (!Number.isNaN(numeric) && Number.isInteger(numeric)) return numeric
-
-  const label = String(record?.DocTypeName ?? record?.DocumentType ?? record?.DocType ?? '').trim()
-  return docTypes.value.find((item) => String(item.DocType).trim() === label)?.Id ?? null
-}
 
 const attachmentRows = computed(() => {
   if (isAdvanceSettlement.value) return []
@@ -504,7 +492,7 @@ const isFreeForm = computed(() => resolveTemplateKey(detail.value?.DocType || de
 const isPettyCashSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'pettycashsettlement')
 const itemTaxLabel = (item) => {
   const taxType = item?.TaxType || (Number(item?.HasVat) ? 'VAT' : 'NONE')
-  return taxType === 'VAT' ? 'VAT' : '–'
+  return taxType === 'VAT' ? 'VAT' : 'Ex-VAT'
 }
 const itemsFooterColspan = computed(() => {
   if (isFreeForm.value) return 6
@@ -517,6 +505,12 @@ const detailFreeFormDetailsHtml = computed(() => DOMPurify.sanitize(detailFreeFo
 const freeFormData = ref({ ccList: [], approvers: [] })
 const compareData = ref({ vendors: [], items: [] })
 const pettyCashSettlementItems = ref([])
+const pettyCashSettlementBudget = ref(null)
+const pettyCashSettlementBudgetRemaining = computed(() =>
+  pettyCashSettlementBudget.value == null
+    ? null
+    : pettyCashSettlementBudget.value - pettyCashSettlementTotals.value.netAmount
+)
 const pettyCashSettlementTotals = computed(() =>
   pettyCashSettlementItems.value.reduce(
     (acc, row) => {
@@ -563,7 +557,7 @@ const flowSteps = computed(() => {
   const createdStep = {
     id: 'requester-start',
     step_no: 0,
-    step_name: 'Document Created',
+    step_name: 'Document Creator',
     ApproverName: requesterName,
     ApproverUsername: detail.value.RequesterUsername || requesterName,
     status: 'CREATED',
@@ -622,19 +616,6 @@ const handleAuthError = (err) => {
   return true
 }
 
-const loadDocTypes = async () => {
-  try {
-    const data = await fetchJson(`${API_BASE}/api/doc-types`)
-    docTypes.value = (Array.isArray(data) ? data : []).map((item) => ({
-      Id: Number(item.Id),
-      DocType: item.DocType,
-    }))
-  } catch (err) {
-    console.error('Load doc types failed:', err)
-    docTypes.value = []
-  }
-}
-
 const loadCompareData = async (approvalId) => {
   if (!approvalId || isPublic.value) return
   try {
@@ -663,6 +644,13 @@ const loadPettyCashSettlementItems = async (approvalId) => {
   } catch (err) {
     console.error('Failed to load petty cash settlement items', err)
     pettyCashSettlementItems.value = []
+  }
+  try {
+    const budgetData = await fetchJson(`${API_BASE}/api/approvals/${approvalId}/pettycash-settlement-budget`)
+    pettyCashSettlementBudget.value = Number(budgetData?.budgetAmount ?? null)
+  } catch (err) {
+    console.error('Failed to load petty cash settlement budget', err)
+    pettyCashSettlementBudget.value = null
   }
 }
 
@@ -775,7 +763,6 @@ const closeView = () => {
 }
 
 onMounted(async () => {
-  await loadDocTypes()
   await loadDetail()
 })
 </script>
@@ -868,26 +855,6 @@ onMounted(async () => {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-}
-
-.radio-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1px solid #cfd8d4;
-  border-radius: 20px;
-  background: #ffffff;
-  font-size: 13px;
-}
-
-.radio-pill.active {
-  border-color: #9bc8ab;
-  box-shadow: inset 0 0 0 1px #d6e9dc;
-}
-
-.radio-pill input[type='radio'] {
-  accent-color: #2e7d32;
 }
 
 .doc-type-text {
@@ -997,6 +964,9 @@ onMounted(async () => {
 
 .settl-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .pcs-fixed-label-en { font-size: 11px; color: #5d6f64; }
+.pcs-budget-cell { color: #178f43; }
+.pcs-budget-over { color: #dc2626; font-weight: 700; }
+.pcs-budget-cap { margin-left: 4px; font-size: 11px; font-weight: 400; color: #5a7a6b; white-space: nowrap; }
 .settl-row { display: flex; align-items: center; gap: 8px; background: #f8faf9; border: 1px solid #cde0d4; border-radius: 6px; padding: 6px 12px; }
 .settl-lbl { font-weight: 700; font-size: 12px; color: #244131; white-space: nowrap; }
 .settl-val { font-size: 13px; font-weight: 600; }
