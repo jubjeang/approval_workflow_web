@@ -1860,7 +1860,6 @@ const pettyCashSettlementReportHtml = (detail) => {
             <td colspan="4" class="pcs-total-lbl">รวม / Total</td>
             ${amountCell(totals.before)}${amountCell(totals.vat)}${amountCell(totals.wht)}${amountCell(totals.net)}
           </tr>
-          <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr><td colspan="8" class="pcs-bank">ชื่อบัญชี ……………………………………เลขที่บัญชี ……………………….……………...……. ธนาคารกรุงเทพ สาขา ……………………………</td></tr>
         </tbody>
       </table>
@@ -3205,7 +3204,7 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pcs-remark td { font-weight: bold; font-size: 7.5px; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
       .pcs-total-row td { font-weight: bold; background: #FFFF00; }
       .pcs-total-lbl { text-align: center; }
-      .pcs-bank { border: none !important; font-size: 8px; }
+      .pcs-bank { font-size: 8px; }
       .noncap-v3 .noncap-footer {
         margin-top: auto;
         display: flex;
