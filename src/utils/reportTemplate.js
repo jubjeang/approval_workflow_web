@@ -3186,14 +3186,14 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       /* ── PETTY CASH SETTLEMENT ────────────────────────────── */
       .pcs-report { width: 190mm; font-family: Arial, Tahoma, sans-serif; font-size: 8.5px; line-height: 1.25; color: #000; background: #fff; padding: 4mm; box-sizing: border-box; }
       .pcs-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-      .pcs-table td { border: 1px solid #555; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
-      .pcs-company { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
-      .pcs-title { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
-      .pcs-subtitle { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }
-      .pcs-tiny td { height: 2mm; border: none !important; }
-      .pcs-nb { border: none !important; }
-      .pcs-period { border: none !important; font-weight: bold; color: #C00000; }
-      .pcs-headerbox { font-weight: bold; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
+      .pcs-table td { border: 1px solid #555 !important; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
+      .pcs-table td.pcs-company { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
+      .pcs-table td.pcs-title { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
+      .pcs-table td.pcs-subtitle { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }
+      .pcs-table tr.pcs-tiny td { height: 2mm; border: none !important; }
+      .pcs-table td.pcs-nb { border: none !important; }
+      .pcs-table td.pcs-period { border: none !important; font-weight: bold; color: #C00000; }
+      .pcs-table td.pcs-headerbox { font-weight: bold; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
       .pcs-th { font-weight: bold; font-size: 7.5px; text-align: center; }
       .pcs-th-orange { background: #ED7D31; color: #fff; }
       .pcs-th-blue { background: #DCE6F1; color: #000; }
