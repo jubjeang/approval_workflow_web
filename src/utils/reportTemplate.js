@@ -1893,7 +1893,15 @@ const pettyCashSettlementReportHtml = (detail) => {
             <td colspan="4" class="pcs-total-lbl">รวม / Total</td>
             ${amountCell(totals.before)}${amountCell(totals.vat)}${amountCell(totals.wht)}${amountCell(totals.net)}
           </tr>
-          <tr><td colspan="8" class="pcs-bank">ชื่อบัญชี ……………………………………เลขที่บัญชี ……………………….……………...……. ธนาคารกรุงเทพ สาขา ……………………………</td></tr>
+          <tr>
+            <td colspan="8" class="pcs-bank">
+              <div class="pcs-bank-row">
+                <span class="pcs-bank-lbl">ชื่อบัญชี</span><span class="pcs-bank-fill"></span>
+                <span class="pcs-bank-lbl">เลขที่บัญชี</span><span class="pcs-bank-fill"></span>
+                <span class="pcs-bank-lbl">ธนาคารกรุงเทพ สาขา</span><span class="pcs-bank-fill"></span>
+              </div>
+            </td>
+          </tr>
         </tbody>
       </table>
     </section>
@@ -3237,7 +3245,10 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pcs-remark td { font-weight: bold; font-size: 7.5px; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
       .pcs-total-row td { font-weight: bold; background: #FFFF00; }
       .pcs-total-lbl { text-align: center; }
-      .pcs-bank { font-size: 8px; }
+      .pcs-bank { font-size: 8px; height: 9mm; padding: 1mm 2mm; }
+      .pcs-bank-row { display: flex; align-items: flex-end; gap: 2mm; height: 100%; }
+      .pcs-bank-lbl { white-space: nowrap; font-weight: bold; padding-bottom: 0.8mm; }
+      .pcs-bank-fill { flex: 1; border-bottom: 1px dotted #000; margin-bottom: 0.8mm; }
       .noncap-v3 .noncap-footer {
         margin-top: auto;
         display: flex;

@@ -1370,7 +1370,10 @@ onBeforeUnmount(() => {
 :deep(.pcs-remark td) { font-weight: bold; font-size: 7.5px; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
 :deep(.pcs-total-row td) { font-weight: bold; background: #FFFF00; }
 :deep(.pcs-total-lbl) { text-align: center; }
-:deep(.pcs-bank) { font-size: 8px; }
+:deep(.pcs-bank) { font-size: 8px; height: 9mm; padding: 1mm 2mm; }
+:deep(.pcs-bank-row) { display: flex; align-items: flex-end; gap: 2mm; height: 100%; }
+:deep(.pcs-bank-lbl) { white-space: nowrap; font-weight: bold; padding-bottom: 0.8mm; }
+:deep(.pcs-bank-fill) { flex: 1; border-bottom: 1px dotted #000; margin-bottom: 0.8mm; }
 
 :deep(.csr-page) { width: 194mm; min-height: 271mm; font-family: Arial, Tahoma, sans-serif; font-size: 9px; color: #111; padding: 6mm 8mm 8mm; margin-top: 10mm; border: 1px solid #ccc; background: #fff; }
 :deep(.csr-company) { text-align: center; font-size: 10px; font-weight: bold; margin-bottom: 1mm; }
