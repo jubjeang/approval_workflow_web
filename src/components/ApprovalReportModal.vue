@@ -1349,6 +1349,29 @@ onBeforeUnmount(() => {
 :deep(.pc-remark-extra td) { height: 6mm; border-top: none !important; }
 :deep(.pc-sig-gap td) { height: 4mm; border: none !important; }
 
+/* ── PETTY CASH SETTLEMENT REPORT PREVIEW ──────────── */
+:deep(.pcs-report) { width: 190mm; font-family: Arial, Tahoma, sans-serif; font-size: 8.5px; line-height: 1.25; color: #000; background: #fff; padding: 4mm; box-sizing: border-box; }
+:deep(.pcs-table) { width: 100%; border-collapse: collapse; table-layout: fixed; }
+:deep(.pcs-table td) { border: 1px solid #555 !important; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
+:deep(.pcs-table td.pcs-company) { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
+:deep(.pcs-table td.pcs-title) { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
+:deep(.pcs-table td.pcs-subtitle) { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }
+:deep(.pcs-table tr.pcs-tiny td) { height: 2mm; border: none !important; }
+:deep(.pcs-table td.pcs-nb) { border: none !important; }
+:deep(.pcs-table td.pcs-period) { border: none !important; font-weight: bold; color: #C00000; }
+:deep(.pcs-table td.pcs-headerbox) { font-weight: bold; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
+:deep(.pcs-th) { font-weight: bold; font-size: 7.5px; text-align: center; }
+:deep(.pcs-th-orange) { background: #ED7D31; color: #fff; }
+:deep(.pcs-th-blue) { background: #DCE6F1; color: #000; }
+:deep(.pcs-th-pink) { background: #FF9EDB; color: #002060; }
+:deep(.pcs-item-row td) { height: 5mm; }
+:deep(.pcs-center) { text-align: center; }
+:deep(.pcs-amount) { text-align: right; white-space: nowrap; }
+:deep(.pcs-remark td) { font-weight: bold; font-size: 7.5px; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
+:deep(.pcs-total-row td) { font-weight: bold; background: #FFFF00; }
+:deep(.pcs-total-lbl) { text-align: center; }
+:deep(.pcs-bank) { font-size: 8px; }
+
 :deep(.csr-page) { width: 194mm; min-height: 271mm; font-family: Arial, Tahoma, sans-serif; font-size: 9px; color: #111; padding: 6mm 8mm 8mm; margin-top: 10mm; border: 1px solid #ccc; background: #fff; }
 :deep(.csr-company) { text-align: center; font-size: 10px; font-weight: bold; margin-bottom: 1mm; }
 :deep(.csr-title) { text-align: center; font-size: 13px; font-weight: bold; margin-bottom: 4mm; text-decoration: underline; }
