@@ -971,11 +971,10 @@ const templateCellStyle = (style, box) => {
   return css.join(';')
 }
 
-const templateWorkbookToHtml = (workbook, buffer, options = {}) => {
+const templateWorkbookToHtml = (workbook, buffer) => {
   const sheet = workbook?.Sheets?.[workbook.SheetNames[0]]
   if (!sheet || !buffer) return ''
 
-  const forceVisibleRows = options.forceVisibleRows || new Set()
   const { sheet: sheetXml, styles: stylesXml, sharedStrings } = parseTemplateXml(buffer)
   const styles = parseTemplateStyles(stylesXml)
   const template = parseTemplateSheet(sheetXml)
@@ -985,7 +984,7 @@ const templateWorkbookToHtml = (workbook, buffer, options = {}) => {
   }))
   const rows = template.rows.map((row, index) => ({
     height: sheet['!rows']?.[index]?.hpx || row?.height || 22,
-    hidden: forceVisibleRows.has(index) ? false : Boolean(sheet['!rows']?.[index]?.hidden || row?.hidden),
+    hidden: Boolean(sheet['!rows']?.[index]?.hidden || row?.hidden),
   }))
   const sharedStringValues = directChildren(sharedStrings.querySelector('sst'), 'si').map((si) =>
     directChildren(si, 't').length
@@ -1756,6 +1755,122 @@ const pettyCashReportHtml = (detail) => {
   `
 }
 
+// Hand-built to match form_doc/Form_Petty Cash Settlement.xlsx (the master
+// paper form) - the 20 fixed expense categories come from
+// dbo.PettyCashSettlementCategories (fetched via useApprovalReport, sorted by
+// SortOrder) rather than being hardcoded here, so Finance can add/relabel a
+// category without a frontend redeploy. Only categories that were actually
+// used, plus any genuinely custom (no-category) line items, get an amount
+// row - no blank placeholder rows are ever rendered.
+const pettyCashSettlementReportHtml = (detail) => {
+  const values = commonValues(detail)
+  const items = detail?.pettyCashSettlementItems?.items || []
+  const categories = [...(detail?.pettyCashSettlementItems?.categories || [])].sort(
+    (a, b) => Number(a.SortOrder) - Number(b.SortOrder)
+  )
+
+  const amountsOf = (rowItems) =>
+    rowItems.reduce(
+      (acc, item) => {
+        acc.before += Number(item.AmountBeforeVat) || 0
+        acc.vat += Number(item.VatAmount) || 0
+        acc.wht += Number(item.WhtAmount) || 0
+        acc.net += Number(item.NetAmount) || 0
+        return acc
+      },
+      { before: 0, vat: 0, wht: 0, net: 0 }
+    )
+
+  const amountCell = (value) => `<td class="pcs-amount">${value ? formatMoney(value) : '-'}</td>`
+
+  const categoryRowsHtml = categories
+    .map((cat) => {
+      const catItems = items.filter((item) => Number(item.CategoryId) === Number(cat.Id))
+      const amounts = amountsOf(catItems)
+      return `
+        <tr class="pcs-item-row">
+          <td class="pcs-center">${escapeHtml(cat.SortOrder)}</td>
+          <td>${escapeHtml(cat.CategoryLabelTh)}</td>
+          <td>${escapeHtml(cat.CategoryLabelEn)}</td>
+          <td class="pcs-center">${escapeHtml(cat.ACCode || '')}</td>
+          ${amountCell(amounts.before)}${amountCell(amounts.vat)}${amountCell(amounts.wht)}${amountCell(amounts.net)}
+        </tr>`
+    })
+    .join('')
+
+  const customItems = items.filter((item) => !item.CategoryId)
+  const customRowsHtml = customItems
+    .map(
+      (item) => `
+        <tr class="pcs-item-row">
+          <td class="pcs-center">-</td>
+          <td colspan="2">${escapeHtml(item.CategoryLabelTh || '')}</td>
+          <td class="pcs-center">${escapeHtml(item.ACCode || '')}</td>
+          ${amountCell(item.AmountBeforeVat)}${amountCell(item.VatAmount)}${amountCell(item.WhtAmount)}${amountCell(item.NetAmount)}
+        </tr>`
+    )
+    .join('')
+
+  const totals = amountsOf(items)
+
+  return `
+    <section class="pcs-report">
+      <table class="pcs-table">
+        <colgroup>
+          <col style="width:4%"/><col style="width:19%"/><col style="width:19%"/><col style="width:11%"/>
+          <col style="width:11.75%"/><col style="width:11.75%"/><col style="width:11.75%"/><col style="width:11.75%"/>
+        </colgroup>
+        <tbody>
+          <tr><td colspan="8" class="pcs-company">Guardforce Cash Solutions Security (Thailand) Company Limited</td></tr>
+          <tr><td colspan="8" class="pcs-title">Summary Petty Cash</td></tr>
+          <tr><td colspan="8" class="pcs-subtitle">รายงานเบิกเงินสดย่อย</td></tr>
+          <tr class="pcs-tiny"><td colspan="8"></td></tr>
+          <tr>
+            <td colspan="5" class="pcs-nb"></td>
+            <td colspan="3" class="pcs-headerbox">PC No.&nbsp; ${escapeHtml(values.docNo)}</td>
+          </tr>
+          <tr>
+            <td colspan="5" class="pcs-nb"></td>
+            <td colspan="3" class="pcs-headerbox">Department :&nbsp; ${escapeHtml(values.department)}</td>
+          </tr>
+          <tr class="pcs-tiny"><td colspan="8"></td></tr>
+          <tr class="pcs-head">
+            <td class="pcs-th" rowspan="2">No.</td>
+            <td class="pcs-th" rowspan="2">รายละเอียด</td>
+            <td class="pcs-th" rowspan="2">Description</td>
+            <td class="pcs-th" rowspan="2">A/C Code</td>
+            <td class="pcs-th pcs-paid-head" colspan="4">Paid</td>
+          </tr>
+          <tr class="pcs-head">
+            <td class="pcs-th">ค่าใช้จ่ายก่อนVAT</td>
+            <td class="pcs-th">Vat 7%</td>
+            <td class="pcs-th">หัก (WHT) 3%,5%</td>
+            <td class="pcs-th">จ่ายสุทธิ</td>
+          </tr>
+          ${categoryRowsHtml}
+          ${customRowsHtml}
+          <tr class="pcs-remark"><td colspan="8">การหัก WHT /// และส่งบัญชี ก่อนส่งมาบันทึกบัญชีค่ะ</td></tr>
+          <tr class="pcs-remark"><td colspan="8">*****Remark ค่าเช่า หัก Witholding Tax = 5%</td></tr>
+          <tr class="pcs-remark"><td colspan="8">*****Remark ค่าบริการ หัก Witholding Tax = 3% _จากยอดก่อน VAT</td></tr>
+          <tr class="pcs-total-row">
+            <td colspan="4" class="pcs-total-lbl">รวม / Total</td>
+            ${amountCell(totals.before)}${amountCell(totals.vat)}${amountCell(totals.wht)}${amountCell(totals.net)}
+          </tr>
+          <tr class="pcs-tiny"><td colspan="8"></td></tr>
+          <tr><td colspan="8" class="pcs-bank">ชื่อบัญชี ……………………………………เลขที่บัญชี ……………………….……………...……. ธนาคารกรุงเทพ สาขา ……………………………</td></tr>
+          <tr class="pcs-tiny"><td colspan="8"></td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Prepared by ${escapeHtml(values.requester)}</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Checked by</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Agreed by Immediate Manager : Nathamon Charoenthanwa</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by&nbsp; Accounting Manager</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by&nbsp; Finance Director</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
+        </tbody>
+      </table>
+    </section>
+  `
+}
+
 const nonCapReportHtml = (detail) => {
   const values = commonValues(detail)
   const summary = getDetailVatSummary(detail, detail.Items || [])
@@ -2479,22 +2594,8 @@ export const reportWorkbookToHtml = (workbook, detail) => {
   else if (key === 'car') mainHtml = carReportHtml(detail)
   else if (key === 'lar') mainHtml = larReportHtml(detail)
   else if (key === 'dar') mainHtml = darReportHtml(detail)
-  else if (key === 'pettycashsettlement') {
-    // sheetToHtml only reads what the xlsx-js-style read API exposes, which
-    // does not include border info - templateWorkbookToHtml parses the raw
-    // OOXML (styles.xml/sheet1.xml) directly instead, so the grid lines from
-    // Form_Petty Cash Settlement.xlsx actually show up.
-    //
-    // Rows 59-69 (bank account line + all 5 signature rows) are saved as a
-    // collapsed Excel outline group (hidden="1" outlineLevel="1") - force
-    // them visible for the report regardless of that saved UI state. Rows
-    // 12-23 (a separate, unrelated cash-reconciliation section, also
-    // collapsed) are intentionally left hidden - that section isn't part of
-    // the Settlement report.
-    mainHtml = templateWorkbookToHtml(workbook, workbook?.__templateBuffer, {
-      forceVisibleRows: new Set(Array.from({ length: 69 - 56 + 1 }, (_, i) => 56 + i)),
-    })
-  } else {
+  else if (key === 'pettycashsettlement') mainHtml = pettyCashSettlementReportHtml(detail)
+  else {
     const sheet = workbook?.Sheets?.[workbook.SheetNames[0]]
     mainHtml = sheet ? sheetToHtml(sheet) : ''
   }
@@ -3086,6 +3187,27 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pc-finance-head td { font-weight: bold; font-size: 10px; border: none !important; padding-top: 3mm; }
       .pc-remark-extra td { height: 6mm; border-top: none !important; }
       .pc-sig-gap td { height: 4mm; border: none !important; }
+      /* ── PETTY CASH SETTLEMENT ────────────────────────────── */
+      .pcs-report { width: 190mm; font-family: Arial, Tahoma, sans-serif; font-size: 8.5px; line-height: 1.25; color: #000; background: #fff; padding: 4mm; box-sizing: border-box; }
+      .pcs-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .pcs-table td { border: 1px solid #555; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
+      .pcs-company { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
+      .pcs-title { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
+      .pcs-subtitle { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }
+      .pcs-tiny td { height: 2mm; border: none !important; }
+      .pcs-nb { border: none !important; }
+      .pcs-headerbox { font-weight: bold; background: #FFFF00; border: 1px solid #C00000 !important; }
+      .pcs-head .pcs-th { font-weight: bold; font-size: 7.5px; text-align: center; background: #FF9EDB; }
+      .pcs-paid-head { background: #FF9EDB; }
+      .pcs-item-row td { height: 5mm; }
+      .pcs-center { text-align: center; }
+      .pcs-amount { text-align: right; white-space: nowrap; }
+      .pcs-remark td { font-weight: bold; font-size: 7.5px; background: #FFFF00; border: 1px solid #C00000 !important; }
+      .pcs-total-row td { font-weight: bold; }
+      .pcs-total-lbl { text-align: center; }
+      .pcs-bank { border: none !important; font-size: 8px; }
+      .pcs-sig-row td { height: 8mm; border: none !important; padding-top: 2mm; }
+      .pcs-sig-line { text-align: right; }
       .noncap-v3 .noncap-footer {
         margin-top: auto;
         display: flex;
