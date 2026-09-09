@@ -198,7 +198,7 @@
                 <input :value="detail.BusinessUnit || '-'" readonly />
               </div>
               <div class="form-row">
-                <label>Date request</label>
+                <label>{{ isPettyCashSettlement ? 'Date period' : 'Date request' }}</label>
                 <input :value="formatDateForUI(detail.RequestDate || detail.CreateDate)" readonly />
               </div>
               <div class="form-row">

@@ -68,7 +68,7 @@
                 <input :value="pendingDetail.BusinessUnit || '-'" readonly />
               </div>
               <div class="form-row">
-                <label>Date request</label>
+                <label>{{ isPendingPettyCashSettlement ? 'Date period' : 'Date request' }}</label>
                 <input :value="formatDateForUI(pendingDetail.RequestDate || pendingDetail.CreateDate)" readonly />
               </div>
               <div class="form-row">
@@ -500,7 +500,7 @@
                 <input :value="historyDetail.BusinessUnit || '-'" readonly />
               </div>
               <div class="form-row">
-                <label>Date request</label>
+                <label>{{ isHistoryPettyCashSettlement ? 'Date period' : 'Date request' }}</label>
                 <input :value="formatDateTime(historyDetail.RequestDate || historyDetail.CreateDate)" readonly />
               </div>
               <div class="form-row">

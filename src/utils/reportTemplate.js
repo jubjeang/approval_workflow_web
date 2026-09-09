@@ -1826,7 +1826,7 @@ const pettyCashSettlementReportHtml = (detail) => {
           <tr><td colspan="8" class="pcs-subtitle">รายงานเบิกเงินสดย่อย</td></tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr>
-            <td colspan="5" class="pcs-period">For the period of &nbsp;………………………………</td>
+            <td colspan="5" class="pcs-period">For the period of &nbsp;${escapeHtml(values.requestDate)}</td>
             <td colspan="3" class="pcs-headerbox">PC No.&nbsp; ${escapeHtml(values.docNo)}</td>
           </tr>
           <tr>
