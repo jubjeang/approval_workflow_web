@@ -1862,13 +1862,6 @@ const pettyCashSettlementReportHtml = (detail) => {
           </tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr><td colspan="8" class="pcs-bank">ชื่อบัญชี ……………………………………เลขที่บัญชี ……………………….……………...……. ธนาคารกรุงเทพ สาขา ……………………………</td></tr>
-          <tr class="pcs-tiny"><td colspan="8"></td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Prepared by ${escapeHtml(values.requester)}</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Checked by</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Agreed by Immediate Manager : Nathamon Charoenthanwa</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by&nbsp; Accounting Manager</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
-          <tr class="pcs-sig-row"><td colspan="4">Approved&nbsp; by&nbsp; Finance Director</td><td colspan="4" class="pcs-sig-line">Signature&nbsp; :&nbsp; …………………………………….</td></tr>
         </tbody>
       </table>
     </section>
@@ -3213,8 +3206,6 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pcs-total-row td { font-weight: bold; background: #FFFF00; }
       .pcs-total-lbl { text-align: center; }
       .pcs-bank { border: none !important; font-size: 8px; }
-      .pcs-sig-row td { height: 8mm; border: none !important; padding-top: 2mm; }
-      .pcs-sig-line { text-align: right; }
       .noncap-v3 .noncap-footer {
         margin-top: auto;
         display: flex;
