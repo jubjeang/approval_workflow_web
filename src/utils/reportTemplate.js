@@ -1783,7 +1783,19 @@ const pettyCashSettlementReportHtml = (detail) => {
 
   const amountCell = (value) => `<td class="pcs-amount">${value ? formatMoney(value) : '-'}</td>`
 
-  const categoryRowsHtml = categories
+  // "Other (please specify)" (the last category, SortOrder 20) is the slot for
+  // any expense that doesn't fit the fixed categories above it - a
+  // custom-labeled item goes INTO that row (replacing its placeholder text),
+  // not as an extra row tacked on after it. A no-category item with no
+  // matching "Other" category (data issue) still falls back to that same
+  // bucket by CategoryId alone.
+  const lastCategory = categories[categories.length - 1] || null
+  const fixedCategories = lastCategory ? categories.slice(0, -1) : categories
+  const otherItems = items.filter(
+    (item) => !item.CategoryId || (lastCategory && Number(item.CategoryId) === Number(lastCategory.Id))
+  )
+
+  const categoryRowsHtml = fixedCategories
     .map((cat) => {
       const catItems = items.filter((item) => Number(item.CategoryId) === Number(cat.Id))
       const amounts = amountsOf(catItems)
@@ -1798,18 +1810,39 @@ const pettyCashSettlementReportHtml = (detail) => {
     })
     .join('')
 
-  const customItems = items.filter((item) => !item.CategoryId)
-  const customRowsHtml = customItems
-    .map(
-      (item) => `
-        <tr class="pcs-item-row">
-          <td class="pcs-center">-</td>
-          <td colspan="2">${escapeHtml(item.CategoryLabelTh || '')}</td>
-          <td class="pcs-center">${escapeHtml(item.ACCode || '')}</td>
-          ${amountCell(item.AmountBeforeVat)}${amountCell(item.VatAmount)}${amountCell(item.WhtAmount)}${amountCell(item.NetAmount)}
-        </tr>`
-    )
-    .join('')
+  // The first "Other" item (if any) takes over row 20's own label/A-C code;
+  // its amounts fill row 20 too. Any further "Other" items (more than one
+  // custom expense on the same document) spill into their own rows right
+  // after it, same as row 20, just without a category number.
+  const otherRowHtml = lastCategory
+    ? (() => {
+        const [firstOther, ...restOther] = otherItems
+        const label = firstOther?.CategoryLabelTh || lastCategory.CategoryLabelTh
+        const labelEn = firstOther ? '' : lastCategory.CategoryLabelEn
+        const acCode = firstOther?.ACCode || lastCategory.ACCode || ''
+        const amounts = amountsOf(firstOther ? [firstOther] : [])
+        const firstRow = `
+          <tr class="pcs-item-row">
+            <td class="pcs-center">${escapeHtml(lastCategory.SortOrder)}</td>
+            <td>${escapeHtml(label)}</td>
+            <td>${escapeHtml(labelEn)}</td>
+            <td class="pcs-center">${escapeHtml(acCode)}</td>
+            ${amountCell(amounts.before)}${amountCell(amounts.vat)}${amountCell(amounts.wht)}${amountCell(amounts.net)}
+          </tr>`
+        const extraRows = restOther
+          .map(
+            (item) => `
+          <tr class="pcs-item-row">
+            <td class="pcs-center">-</td>
+            <td colspan="2">${escapeHtml(item.CategoryLabelTh || '')}</td>
+            <td class="pcs-center">${escapeHtml(item.ACCode || '')}</td>
+            ${amountCell(item.AmountBeforeVat)}${amountCell(item.VatAmount)}${amountCell(item.WhtAmount)}${amountCell(item.NetAmount)}
+          </tr>`
+          )
+          .join('')
+        return firstRow + extraRows
+      })()
+    : ''
 
   const totals = amountsOf(items)
 
@@ -1852,7 +1885,7 @@ const pettyCashSettlementReportHtml = (detail) => {
             <td class="pcs-th pcs-th-pink">จ่ายสุทธิ</td>
           </tr>
           ${categoryRowsHtml}
-          ${customRowsHtml}
+          ${otherRowHtml}
           <tr class="pcs-remark"><td colspan="8">การหัก WHT /// และส่งบัญชี ก่อนส่งมาบันทึกบัญชีค่ะ</td></tr>
           <tr class="pcs-remark"><td colspan="8">*****Remark ค่าเช่า หัก Witholding Tax = 5%</td></tr>
           <tr class="pcs-remark"><td colspan="8">*****Remark ค่าบริการ หัก Witholding Tax = 3% _จากยอดก่อน VAT</td></tr>
