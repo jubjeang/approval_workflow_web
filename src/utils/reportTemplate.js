@@ -79,6 +79,7 @@ const commonValues = (detail) => ({
   company: detail.Company || '',
   businessUnit: detail.BusinessUnit || '',
   department: detail.Department || detail.RequesterDepartment || '',
+  branch: detail.RequesterBranch || '',
   requestDate: formatDateForUI(detail.RequestDate || detail.CreateDate),
   docNo: detail.DocNo || '',
   title: detail.ProjectTitle || '',
@@ -1868,7 +1869,7 @@ const pettyCashSettlementReportHtml = (detail) => {
           </tr>
           <tr>
             <td colspan="5" class="pcs-nb"></td>
-            <td colspan="3" class="pcs-headerbox">Branch……………………………………..</td>
+            <td colspan="3" class="pcs-headerbox">Branch :&nbsp; ${escapeHtml(values.branch)}</td>
           </tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr class="pcs-head">
