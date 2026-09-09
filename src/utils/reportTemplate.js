@@ -276,6 +276,16 @@ const fillPettyCashSettlement = (sheet, detail) => {
     writeAmounts(row, item)
   })
 
+  // Blank out the template's "XXXXX" placeholder text on any 45-50 row that
+  // no item claimed, so an unused overflow row prints empty instead of
+  // literal placeholder text.
+  for (let i = otherIndex; i < otherRows.length; i += 1) {
+    const row = otherRows[i]
+    if (row === 44) continue
+    setText(sheet, `C${row}`, '')
+    setText(sheet, `G${row}`, '')
+  }
+
   const totals = items.reduce(
     (acc, item) => {
       acc.before += Number(item.AmountBeforeVat) || 0
