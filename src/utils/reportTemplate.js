@@ -1826,26 +1826,30 @@ const pettyCashSettlementReportHtml = (detail) => {
           <tr><td colspan="8" class="pcs-subtitle">รายงานเบิกเงินสดย่อย</td></tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr>
-            <td colspan="5" class="pcs-nb"></td>
+            <td colspan="5" class="pcs-period">For the period of &nbsp;………………………………</td>
             <td colspan="3" class="pcs-headerbox">PC No.&nbsp; ${escapeHtml(values.docNo)}</td>
           </tr>
           <tr>
             <td colspan="5" class="pcs-nb"></td>
             <td colspan="3" class="pcs-headerbox">Department :&nbsp; ${escapeHtml(values.department)}</td>
           </tr>
+          <tr>
+            <td colspan="5" class="pcs-nb"></td>
+            <td colspan="3" class="pcs-headerbox">Branch……………………………………..</td>
+          </tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr class="pcs-head">
-            <td class="pcs-th" rowspan="2">No.</td>
-            <td class="pcs-th" rowspan="2">รายละเอียด</td>
-            <td class="pcs-th" rowspan="2">Description</td>
-            <td class="pcs-th" rowspan="2">A/C Code</td>
-            <td class="pcs-th pcs-paid-head" colspan="4">Paid</td>
+            <td class="pcs-th pcs-th-orange" rowspan="2">No.</td>
+            <td class="pcs-th pcs-th-orange" rowspan="2">รายละเอียด</td>
+            <td class="pcs-th pcs-th-orange" rowspan="2">Description</td>
+            <td class="pcs-th pcs-th-orange" rowspan="2">A/C Code</td>
+            <td class="pcs-th pcs-th-blue" colspan="4">Paid</td>
           </tr>
           <tr class="pcs-head">
-            <td class="pcs-th">ค่าใช้จ่ายก่อนVAT</td>
-            <td class="pcs-th">Vat 7%</td>
-            <td class="pcs-th">หัก (WHT) 3%,5%</td>
-            <td class="pcs-th">จ่ายสุทธิ</td>
+            <td class="pcs-th pcs-th-pink">ค่าใช้จ่ายก่อนVAT</td>
+            <td class="pcs-th pcs-th-pink">Vat 7%</td>
+            <td class="pcs-th pcs-th-pink">หัก (WHT) 3%,5%</td>
+            <td class="pcs-th pcs-th-pink">จ่ายสุทธิ</td>
           </tr>
           ${categoryRowsHtml}
           ${customRowsHtml}
@@ -3196,14 +3200,17 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pcs-subtitle { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }
       .pcs-tiny td { height: 2mm; border: none !important; }
       .pcs-nb { border: none !important; }
-      .pcs-headerbox { font-weight: bold; background: #FFFF00; border: 1px solid #C00000 !important; }
-      .pcs-head .pcs-th { font-weight: bold; font-size: 7.5px; text-align: center; background: #FF9EDB; }
-      .pcs-paid-head { background: #FF9EDB; }
+      .pcs-period { border: none !important; font-weight: bold; color: #C00000; }
+      .pcs-headerbox { font-weight: bold; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
+      .pcs-th { font-weight: bold; font-size: 7.5px; text-align: center; }
+      .pcs-th-orange { background: #ED7D31; color: #fff; }
+      .pcs-th-blue { background: #DCE6F1; color: #000; }
+      .pcs-th-pink { background: #FF9EDB; color: #002060; }
       .pcs-item-row td { height: 5mm; }
       .pcs-center { text-align: center; }
       .pcs-amount { text-align: right; white-space: nowrap; }
-      .pcs-remark td { font-weight: bold; font-size: 7.5px; background: #FFFF00; border: 1px solid #C00000 !important; }
-      .pcs-total-row td { font-weight: bold; }
+      .pcs-remark td { font-weight: bold; font-size: 7.5px; background: #FFFF00; color: #C00000; border: 1px solid #C00000 !important; }
+      .pcs-total-row td { font-weight: bold; background: #FFFF00; }
       .pcs-total-lbl { text-align: center; }
       .pcs-bank { border: none !important; font-size: 8px; }
       .pcs-sig-row td { height: 8mm; border: none !important; padding-top: 2mm; }
