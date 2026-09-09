@@ -971,10 +971,11 @@ const templateCellStyle = (style, box) => {
   return css.join(';')
 }
 
-const templateWorkbookToHtml = (workbook, buffer) => {
+const templateWorkbookToHtml = (workbook, buffer, options = {}) => {
   const sheet = workbook?.Sheets?.[workbook.SheetNames[0]]
   if (!sheet || !buffer) return ''
 
+  const forceVisibleRows = options.forceVisibleRows || new Set()
   const { sheet: sheetXml, styles: stylesXml, sharedStrings } = parseTemplateXml(buffer)
   const styles = parseTemplateStyles(stylesXml)
   const template = parseTemplateSheet(sheetXml)
@@ -984,7 +985,7 @@ const templateWorkbookToHtml = (workbook, buffer) => {
   }))
   const rows = template.rows.map((row, index) => ({
     height: sheet['!rows']?.[index]?.hpx || row?.height || 22,
-    hidden: Boolean(sheet['!rows']?.[index]?.hidden || row?.hidden),
+    hidden: forceVisibleRows.has(index) ? false : Boolean(sheet['!rows']?.[index]?.hidden || row?.hidden),
   }))
   const sharedStringValues = directChildren(sharedStrings.querySelector('sst'), 'si').map((si) =>
     directChildren(si, 't').length
@@ -2478,7 +2479,22 @@ export const reportWorkbookToHtml = (workbook, detail) => {
   else if (key === 'car') mainHtml = carReportHtml(detail)
   else if (key === 'lar') mainHtml = larReportHtml(detail)
   else if (key === 'dar') mainHtml = darReportHtml(detail)
-  else {
+  else if (key === 'pettycashsettlement') {
+    // sheetToHtml only reads what the xlsx-js-style read API exposes, which
+    // does not include border info - templateWorkbookToHtml parses the raw
+    // OOXML (styles.xml/sheet1.xml) directly instead, so the grid lines from
+    // Form_Petty Cash Settlement.xlsx actually show up.
+    //
+    // Rows 59-69 (bank account line + all 5 signature rows) are saved as a
+    // collapsed Excel outline group (hidden="1" outlineLevel="1") - force
+    // them visible for the report regardless of that saved UI state. Rows
+    // 12-23 (a separate, unrelated cash-reconciliation section, also
+    // collapsed) are intentionally left hidden - that section isn't part of
+    // the Settlement report.
+    mainHtml = templateWorkbookToHtml(workbook, workbook?.__templateBuffer, {
+      forceVisibleRows: new Set(Array.from({ length: 69 - 56 + 1 }, (_, i) => 56 + i)),
+    })
+  } else {
     const sheet = workbook?.Sheets?.[workbook.SheetNames[0]]
     mainHtml = sheet ? sheetToHtml(sheet) : ''
   }
