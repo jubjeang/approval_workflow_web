@@ -10,6 +10,7 @@ import darTemplateUrl from '../../form_doc/Form_DAR.xlsx?url'
 import larTemplateUrl from '../../form_doc/Form_LAR.xlsx?url'
 import nonCapTemplateUrl from '../../form_doc/Form_NONCAP.xlsx?url'
 import pettyCashTemplateUrl from '../../form_doc/Form_Petty Cash.xls?url'
+import pettyCashSettlementTemplateUrl from '../../form_doc/Form_Petty Cash Settlement.xlsx?url'
 import compareFormTemplateUrl from '../../form_doc/AD-PCM-001-04 Price Comparison Form ใบเปรียบเทียบราคา.xls?url'
 import gfcsReportLogoUrl from '@/assets/images/gfcs_logo_report.png'
 
@@ -21,6 +22,7 @@ export const reportTemplates = {
   lar: { label: 'LAR', url: larTemplateUrl },
   noncap: { label: 'NONCAP', url: nonCapTemplateUrl },
   pettycash: { label: 'Petty Cash', url: pettyCashTemplateUrl },
+  pettycashsettlement: { label: 'Petty Cash Settlement', url: pettyCashSettlementTemplateUrl },
   compareform: { label: 'Compare Form', url: compareFormTemplateUrl },
 }
 
@@ -218,6 +220,80 @@ const fillAdvanceSettlement = (sheet, detail) => {
   })
   clearFormula(sheet, 'G44')
   setNumber(sheet, 'G44', expenses)
+}
+
+// Form_Petty Cash Settlement.xlsx has 20 fixed expense-category rows
+// (25-44, one per dbo.PettyCashSettlementCategories row, in SortOrder) with
+// their description/A-C code already baked into the template, plus 6 more
+// blank rows (45-50) for "Other" entries beyond the 20th category. Rows
+// 51-53 are printed WHT remark text, not item rows, even though the
+// template's own SUM(I25:I53) formulas happen to span them (harmless -
+// those cells are never populated). categorySortOrder maps CategoryId ->
+// SortOrder so a row is picked correctly even if categories are ever
+// reordered/renumbered later.
+const fillPettyCashSettlement = (sheet, detail) => {
+  const values = commonValues(detail)
+  const items = detail?.pettyCashSettlementItems?.items || []
+  const categorySortOrder = new Map(
+    (detail?.pettyCashSettlementItems?.categories || []).map((c) => [Number(c.Id), Number(c.SortOrder)])
+  )
+
+  setText(sheet, 'J6', `PC No.  ${values.docNo}`)
+  setText(sheet, 'J7', `Department : ${values.department}`)
+  setText(sheet, 'B59', `Prepared by ${values.requester}`)
+
+  const OTHER_CATEGORY_ID = 20
+  const otherRows = [44, 45, 46, 47, 48, 49, 50]
+  let otherIndex = 0
+
+  const writeAmounts = (row, item) => {
+    setNumber(sheet, `I${row}`, item.AmountBeforeVat)
+    if (Number(item.VatAmount)) setNumber(sheet, `J${row}`, item.VatAmount)
+    setNumber(sheet, `K${row}`, item.WhtAmount)
+    clearFormula(sheet, `L${row}`)
+    setNumber(sheet, `L${row}`, item.NetAmount)
+  }
+
+  items.forEach((item) => {
+    const categoryId = Number(item.CategoryId) || null
+    const sortOrder = categoryId ? categorySortOrder.get(categoryId) : null
+
+    if (categoryId && sortOrder && categoryId !== OTHER_CATEGORY_ID) {
+      writeAmounts(24 + sortOrder, item)
+      return
+    }
+
+    // "Other" (category 20) or a fully custom item with no category at all -
+    // the first one keeps row 44's own label unless a custom label/A-C code
+    // was given, further ones spill into the blank 45-50 rows. Anything past
+    // the 7th "other" item has nowhere left on this fixed-layout form and is
+    // dropped (matches the paper form's own fixed row count).
+    if (otherIndex >= otherRows.length) return
+    const row = otherRows[otherIndex]
+    otherIndex += 1
+    if (item.CategoryLabelTh || row !== 44) setText(sheet, `C${row}`, item.CategoryLabelTh || '')
+    if (item.ACCode) setText(sheet, `G${row}`, item.ACCode)
+    writeAmounts(row, item)
+  })
+
+  const totals = items.reduce(
+    (acc, item) => {
+      acc.before += Number(item.AmountBeforeVat) || 0
+      acc.vat += Number(item.VatAmount) || 0
+      acc.wht += Number(item.WhtAmount) || 0
+      acc.net += Number(item.NetAmount) || 0
+      return acc
+    },
+    { before: 0, vat: 0, wht: 0, net: 0 }
+  )
+  clearFormula(sheet, 'I54')
+  clearFormula(sheet, 'J54')
+  clearFormula(sheet, 'K54')
+  clearFormula(sheet, 'L54')
+  setNumber(sheet, 'I54', totals.before)
+  setNumber(sheet, 'J54', totals.vat)
+  setNumber(sheet, 'K54', totals.wht)
+  setNumber(sheet, 'L54', totals.net)
 }
 
 const fillNonCap = (sheet, detail) => {
@@ -577,6 +653,7 @@ export const fillReportWorkbook = (workbook, detail) => {
   if (key === 'advance') fillAdvance(sheet, detail)
   else if (key === 'advancesettlement') fillAdvanceSettlement(sheet, detail)
   else if (key === 'pettycash') fillPettyCash(sheet, detail)
+  else if (key === 'pettycashsettlement') fillPettyCashSettlement(sheet, detail)
   else if (key === 'noncap') fillNonCap(sheet, detail)
   else if (key === 'dar') fillDar(sheet, detail)
   else if (key === 'car') fillCar(sheet, detail)
@@ -2086,7 +2163,6 @@ const nonCapReportHtmlV3 = (detail) => {
   const itemsText = joinedItems(detail) || values.title
   const requestedBy = values.requester || ''
   const requestDate = values.requestDate || ''
-  const meta = (() => { try { return JSON.parse(detail.NoncapMeta || '{}') } catch { return {} } })()
   return `
     <section class="noncap-report noncap-v3">
       <div class="noncap-form">
@@ -2128,17 +2204,13 @@ const nonCapReportHtmlV3 = (detail) => {
           <div class="v3-ruled">${escapeHtml(itemsText)}</div>
         </div>
 
-        <div class="v3-line">3. Supporting documentation เอกสารแนบ : ${checked(meta.supportJCS)} JCS&nbsp;&nbsp;${checked(meta.supportOther)} Other (Pls specify)<u>${meta.supportOther ? escapeHtml(meta.supportOtherText || '') : ''}</u></div>
-        <div class="v3-line">4. Document from Purchasing dept. เอกสารแนบที่ได้รับจากแผนกจัดซื้อ :</div>
-        <div class="v3-line v3-indent">${checked(meta.docPriceComparison)} Price comparison&nbsp;&nbsp;&nbsp;${checked(meta.docQuotation)} Quotation&nbsp;&nbsp;&nbsp;${checked(meta.docSpecSheet)} Specification Sheet&nbsp;&nbsp;&nbsp;${checked(meta.docOther)} Other (Pls specify)<u>${meta.docOther ? escapeHtml(meta.docOtherText || '') : ''}</u></div>
-
         <div class="v3-line v3-amount">
-          <span>5. Total amount ราคารวม :</span>
+          <span>3. Total amount ราคารวม :</span>
           <strong>${formatMoney(summary.totalAmount)}</strong>
           <span>Baht. (Including VAT รวมภาษีมูลค่าเพิ่ม)</span>
         </div>
         <div class="v3-line v3-sign">
-          <div>6. Requested by : <u>${escapeHtml(requestedBy)}</u></div>
+          <div>4. Requested by : <u>${escapeHtml(requestedBy)}</u></div>
           <div>Signature : <u>${signatureImgTag(detail.RequesterSignatureFile)}</u></div>
           <div>Date : <u>${escapeHtml(requestDate)}</u></div>
         </div>

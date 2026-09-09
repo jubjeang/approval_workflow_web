@@ -69,8 +69,17 @@ export const useApprovalReport = ({ approvalId, onUnauthorized } = {}) => {
       let compareData = { vendors: [], items: [] }
       try { compareData = await fetchJson(`${API_BASE}/api/approvals/${id}/compare-data`) } catch (_) {}
 
+      let pettyCashSettlementItems = { items: [], categories: [] }
+      try {
+        const [itemsData, categories] = await Promise.all([
+          fetchJson(`${API_BASE}/api/approvals/${id}/pettycash-settlement-items`),
+          fetchJson(`${API_BASE}/api/pettycash-settlement/categories`),
+        ])
+        pettyCashSettlementItems = { items: itemsData.items || [], categories: categories || [] }
+      } catch (_) {}
+
       const loadedWorkbook = await readTemplateWorkbook(template)
-      detail.value = { ...data, costSheet, compareData }
+      detail.value = { ...data, costSheet, compareData, pettyCashSettlementItems }
       workbook.value = fillReportWorkbook(loadedWorkbook, detail.value)
       renderWorkbook()
     } catch (err) {
