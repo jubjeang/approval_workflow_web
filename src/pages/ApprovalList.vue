@@ -1532,7 +1532,12 @@
                 </div>
 
                 <div v-else class="attach-section">
-                  <div class="attach-label">Attach File</div>
+                  <div class="attach-label">
+                    Attach File
+                    <span v-if="isPettyCashSettlement" class="attach-hint"
+                      >(max 10 MB combined for all files)</span
+                    >
+                  </div>
                   <div class="attach-card" v-for="(attachment, index) in attachments" :key="index">
                     <input
                       type="file"
@@ -2306,12 +2311,24 @@ const handleFileChange = (event, index) => {
     event.target.value = ''
     return
   }
+  if (isPettyCashSettlement.value) {
+    const othersTotal = attachments.value.reduce(
+      (sum, attachment, i) => sum + (i !== index && attachment.file ? attachment.file.size : 0),
+      0
+    )
+    if (othersTotal + file.size > MAX_ATTACHMENT_SIZE) {
+      notifyWarning('Combined size of all attached files must not exceed 10 MB.')
+      event.target.value = ''
+      return
+    }
+  }
   attachments.value[index].file = file
   attachments.value[index].name = file.name
 }
 const resetAttachments = () => {
   attachments.value = emptyEditableAttachments({
     isFreeForm: isFreeForm.value,
+    isPettyCashSettlement: isPettyCashSettlement.value,
     docTypeId: Number(form.value.docType),
   })
 }
@@ -3540,6 +3557,14 @@ const validateForm = () => {
       )
       return false
     }
+    const attachedFilesTotal = attachments.value.reduce(
+      (sum, attachment) => sum + (attachment.file ? attachment.file.size : 0),
+      0
+    )
+    if (attachedFilesTotal > MAX_ATTACHMENT_SIZE) {
+      notifyWarning('Combined size of all attached files must not exceed 10 MB.')
+      return false
+    }
   } else if (isFreeForm.value) {
     // Items are optional for Free Form.
   } else {
@@ -3607,6 +3632,7 @@ const editDoc = async (row) => {
     }
     attachments.value = editableAttachmentsFromRecord(data, {
       isFreeForm: isFreeForm.value,
+      isPettyCashSettlement: isPettyCashSettlement.value,
       docTypeId: Number(form.value.docType),
     })
     selectedId.value = row.Id

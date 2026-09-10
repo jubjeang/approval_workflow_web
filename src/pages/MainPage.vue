@@ -1023,13 +1023,13 @@ const historyDisplayDocType = computed(() =>
 const attachmentRows = computed(() => {
   if (isPendingSettlement.value) return []
   const rows = attachmentRowsFromRecord(pendingDetail.value)
-  return isPendingFreeForm.value ? rows : rows.slice(0, 1)
+  return isPendingFreeForm.value || isPendingPettyCashSettlement.value ? rows : rows.slice(0, 1)
 })
 
 const historyAttachmentRows = computed(() => {
   if (isHistorySettlement.value) return []
   const rows = attachmentRowsFromRecord(historyDetail.value)
-  return isHistoryFreeForm.value ? rows : rows.slice(0, 1)
+  return isHistoryFreeForm.value || isHistoryPettyCashSettlement.value ? rows : rows.slice(0, 1)
 })
 const pendingVatSummary = computed(() => getDetailVatSummary(pendingDetail.value, pendingDetail.value?.Items || []))
 const historyVatSummary = computed(() => getDetailVatSummary(historyDetail.value, historyDetail.value?.Items || []))

@@ -38,12 +38,13 @@ export const displayAttachmentName = (value) => {
 
 const ADVANCE_SETTLEMENT_DOC_TYPE_ID = 7
 
-// How many attachment slots (File1..File4) a doc type gets: Free Form keeps
-// all 4, Advance Settlement gets none, everything else gets a single
-// optional slot. `isFreeForm`/`docTypeId` are both optional so existing call
-// sites (mid-migration) keep working and default to the safe single-slot case.
-const attachmentSlotCount = ({ isFreeForm = false, docTypeId = null } = {}) => {
-  if (isFreeForm) return MAX_ATTACHMENT_COUNT
+// How many attachment slots (File1..File4) a doc type gets: Free Form and
+// Petty Cash Settlement keep all 4, Advance Settlement gets none, everything
+// else gets a single optional slot. `isFreeForm`/`isPettyCashSettlement`/
+// `docTypeId` are all optional so existing call sites (mid-migration) keep
+// working and default to the safe single-slot case.
+const attachmentSlotCount = ({ isFreeForm = false, isPettyCashSettlement = false, docTypeId = null } = {}) => {
+  if (isFreeForm || isPettyCashSettlement) return MAX_ATTACHMENT_COUNT
   if (docTypeId === ADVANCE_SETTLEMENT_DOC_TYPE_ID) return 0
   return 1
 }

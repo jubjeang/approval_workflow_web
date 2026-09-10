@@ -763,7 +763,7 @@ const displayDocType = computed(() =>
 const attachmentRows = computed(() => {
   if (isAdvanceSettlement.value) return []
   const rows = attachmentRowsFromRecord(detail.value)
-  return isFreeForm.value ? rows : rows.slice(0, 1)
+  return isFreeForm.value || isPettyCashSettlement.value ? rows : rows.slice(0, 1)
 })
 const detailVatSummary = computed(() => getDetailVatSummary(detail.value, detail.value?.Items || []))
 const isAdvanceSettlement = computed(() => resolveTemplateKey(detail.value?.DocType || detail.value?.DocTypeName || '') === 'advancesettlement')
