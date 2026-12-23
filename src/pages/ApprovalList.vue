@@ -3734,6 +3734,7 @@ const submitForm = async (action) => {
               compareFormRefNo: form.value.compareFormRefNo || '',
             })
           )
+  let missingApprovers = []
         }
         if (isCar.value || isLar.value) {
           formData.append(
@@ -3981,6 +3982,7 @@ const deleteDoc = async (row) => {
     const confirmed = await runConfirmedAction(
       {
         confirmMessage: 'Delete this document?',
+        missingApprovers = Array.isArray(saveResult?.missingApprovers) ? saveResult.missingApprovers : []
         confirmOptions: { confirmLabel: 'Delete' },
         loadingMessage: 'Deleting document...',
       },
@@ -4024,6 +4026,13 @@ const openDetail = async (row) => {
     loadApprovalPettyCashSettlementItems(row.Id)
     resetFreeFormState()
     if (isFreeForm.value) {
+    if (action !== 'draft' && missingApprovers.length) {
+      notifyWarning(
+        'Submitted, but these approval steps were skipped because no active user is assigned to the role: ' +
+          missingApprovers.map((m) => m.stepName + ' (' + m.roleName + ')').join(', ') +
+          '. Please ask an administrator to assign a user, then resubmit.'
+      )
+    }
       freeFormDetailsEditor.value?.commands.setContent(form.value.freeFormDetails || '')
       freeFormDetailsEditor.value?.setEditable(false)
       loadFreeFormData(row.Id)
