@@ -365,9 +365,18 @@
                         <span v-if="isCompareRefRequired" class="req">*</span></label
                       >
                       <div class="compare-ref-block">
-                        <span v-if="isDetailMode" class="settl-ref-text">{{
-                          form.compareFormRefNo || '-'
-                        }}</span>
+                        <template v-if="isDetailMode">
+                          <button
+                            v-if="form.compareFormRefNo"
+                            type="button"
+                            class="compare-ref-link"
+                            title="View Compare Form"
+                            @click="compareFormPopupDocNo = form.compareFormRefNo"
+                          >
+                            {{ form.compareFormRefNo }}
+                          </button>
+                          <span v-else class="settl-ref-text">-</span>
+                        </template>
                         <template v-else>
                           <input
                             v-model.trim="form.compareFormRefNo"
@@ -1802,6 +1811,12 @@ import {
   displayAttachmentName,
   editableAttachmentsFromRecord,
   emptyEditableAttachments,
+    <CompareFormPopup
+      v-if="compareFormPopupDocNo"
+      :key="compareFormPopupDocNo"
+      :doc-no="compareFormPopupDocNo"
+      @close="compareFormPopupDocNo = ''"
+    />
 } from '@/utils/fileUtils'
 import { DEFAULT_VAT_RATE, calculateVatSummary } from '@/utils/financialUtils'
 import { resolveTemplateKey } from '@/utils/reportTemplate'
@@ -1845,6 +1860,8 @@ const selectedReportId = ref(null)
 
 const attachments = ref(emptyEditableAttachments())
 const fileInputs = []
+const CompareFormPopup = defineAsyncComponent(() => import('@/components/CompareFormPopup.vue'))
+const compareFormPopupDocNo = ref('')
 const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024
 
 // ── Free Form ──────────────────────────────────────────────────────────────
@@ -5007,6 +5024,19 @@ onMounted(async () => {
 }
 .dar-totals-row .fw-bold {
   text-align: right;
+.compare-ref-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #1a6fd6;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.compare-ref-link:hover {
+  color: #0b4aa0;
+}
   padding-right: 8px;
 }
 .vat-check {
