@@ -186,6 +186,8 @@
               v-for="docType in docTypes"
               :key="`picker-${docType.Id}`"
               class="picker-card"
+              :class="{ 'picker-card-disabled': !isDocTypeEnabled(docType.DocType) }"
+              :disabled="!isDocTypeEnabled(docType.DocType)"
               type="button"
               @click="selectDocTypeForTemplate(docType)"
             >
@@ -266,7 +268,10 @@
                   </template>
                 </div>
 
-                <div v-if="!isCompareForm && !isFreeForm" class="textarea-block">
+                <div
+                  v-if="!isCompareForm && !isFreeForm && !isPettyCashSettlement"
+                  class="textarea-block"
+                >
                   <label>Project Title Description <span class="req">*</span></label>
                   <textarea v-model.trim="form.ProjectTitle"></textarea>
                 </div>
@@ -445,113 +450,15 @@
                       @click="
                         freeFormDetailsEditor?.chain().focus().unsetAllMarks().clearNodes().run()
                       "
+                      title="Remove bold/italic/underline formatting - does not delete text"
                     >
-                      Clear
+                      Clear Formatting
                     </button>
                   </div>
                   <EditorContent
                     :editor="freeFormDetailsEditor"
                     class="freeform-rich-editor-wrap"
                   />
-                </div>
-
-                <!-- Non-capital checkboxes -->
-                <div v-if="isNoncap" class="noncap-section">
-                  <template v-if="isTemplateReadonly">
-                    <div class="noncap-check-row">
-                      <span class="noncap-row-label">Supporting documentation เอกสารแนบ :</span>
-                      <span class="noncap-ro-item" :class="{ active: form.noncapSupportJCS }">
-                        <span class="noncap-ro-box">{{ form.noncapSupportJCS ? '✓' : '' }}</span>
-                        JCS
-                      </span>
-                      <span class="noncap-ro-item" :class="{ active: form.noncapSupportOther }">
-                        <span class="noncap-ro-box">{{ form.noncapSupportOther ? '✓' : '' }}</span>
-                        Other (Pls specify)
-                        <span
-                          v-if="form.noncapSupportOther && form.noncapSupportOtherText"
-                          class="noncap-ro-text"
-                          >{{ form.noncapSupportOtherText }}</span
-                        >
-                      </span>
-                    </div>
-                    <div class="noncap-check-row">
-                      <span class="noncap-row-label"
-                        >Document from Purchasing dept. เอกสารแนบที่ได้รับจากฝ่ายจัดซื้อ :</span
-                      >
-                      <span
-                        class="noncap-ro-item"
-                        :class="{ active: form.noncapDocPriceComparison }"
-                      >
-                        <span class="noncap-ro-box">{{
-                          form.noncapDocPriceComparison ? '✓' : ''
-                        }}</span>
-                        Price comparison
-                      </span>
-                      <span class="noncap-ro-item" :class="{ active: form.noncapDocQuotation }">
-                        <span class="noncap-ro-box">{{ form.noncapDocQuotation ? '✓' : '' }}</span>
-                        Quotation
-                      </span>
-                      <span class="noncap-ro-item" :class="{ active: form.noncapDocSpecSheet }">
-                        <span class="noncap-ro-box">{{ form.noncapDocSpecSheet ? '✓' : '' }}</span>
-                        Specification Sheet
-                      </span>
-                      <span class="noncap-ro-item" :class="{ active: form.noncapDocOther }">
-                        <span class="noncap-ro-box">{{ form.noncapDocOther ? '✓' : '' }}</span>
-                        Other (Pls specify)
-                        <span
-                          v-if="form.noncapDocOther && form.noncapDocOtherText"
-                          class="noncap-ro-text"
-                          >{{ form.noncapDocOtherText }}</span
-                        >
-                      </span>
-                    </div>
-                  </template>
-                  <template v-else>
-                    <div class="noncap-check-row">
-                      <span class="noncap-row-label">Supporting documentation เอกสารแนบ :</span>
-                      <label class="noncap-check-item"
-                        ><input type="checkbox" v-model="form.noncapSupportJCS" /> JCS</label
-                      >
-                      <label class="noncap-check-item">
-                        <input type="checkbox" v-model="form.noncapSupportOther" /> Other (Pls
-                        specify)
-                        <input
-                          type="text"
-                          v-model="form.noncapSupportOtherText"
-                          :disabled="!form.noncapSupportOther"
-                          class="noncap-other-input"
-                          placeholder="Please specify..."
-                        />
-                      </label>
-                    </div>
-                    <div class="noncap-check-row">
-                      <span class="noncap-row-label"
-                        >Document from Purchasing dept. เอกสารแนบที่ได้รับจากฝ่ายจัดซื้อ :</span
-                      >
-                      <label class="noncap-check-item"
-                        ><input type="checkbox" v-model="form.noncapDocPriceComparison" /> Price
-                        comparison</label
-                      >
-                      <label class="noncap-check-item"
-                        ><input type="checkbox" v-model="form.noncapDocQuotation" />
-                        Quotation</label
-                      >
-                      <label class="noncap-check-item"
-                        ><input type="checkbox" v-model="form.noncapDocSpecSheet" /> Specification
-                        Sheet</label
-                      >
-                      <label class="noncap-check-item">
-                        <input type="checkbox" v-model="form.noncapDocOther" /> Other (Pls specify)
-                        <input
-                          type="text"
-                          v-model="form.noncapDocOtherText"
-                          :disabled="!form.noncapDocOther"
-                          class="noncap-other-input"
-                          placeholder="Please specify..."
-                        />
-                      </label>
-                    </div>
-                  </template>
                 </div>
 
                 <template v-if="!isCompareForm && !isFreeForm && !isPettyCashSettlement">
@@ -604,7 +511,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darCostOrig"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darCostOrig ? formatNumber(form.darCostOrig) : '-'
                         }}</span>
@@ -615,7 +523,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darCostReval"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darCostReval ? formatNumber(form.darCostReval) : '-'
                         }}</span>
@@ -633,7 +542,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darCapital"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darCapital ? formatNumber(form.darCapital) : '-'
                         }}</span>
@@ -644,7 +554,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darLease"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darLease ? formatNumber(form.darLease) : '-'
                         }}</span>
@@ -661,7 +572,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darAdOrig"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darAdOrig ? formatNumber(form.darAdOrig) : '-'
                         }}</span>
@@ -672,7 +584,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="form.darAdReval"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         /><span v-else class="text-right-amount">{{
                           form.darAdReval ? formatNumber(form.darAdReval) : '-'
                         }}</span>
@@ -775,7 +688,8 @@
                           type="number"
                           step="0.01"
                           v-model.number="item.amount"
-                          class="text-right-input small-input"
+                          class="text-right-input small-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         />
                         <span v-else class="text-right-amount">{{
                           formatNumber(item.amount)
@@ -783,10 +697,10 @@
                       </td>
                       <td>
                         <select v-if="!isTemplateReadonly" v-model="item.taxType">
-                          <option value="NONE">No VAT</option>
+                          <option value="NONE">Ex-VAT</option>
                           <option value="VAT">VAT</option>
                         </select>
-                        <span v-else>{{ item.taxType === 'VAT' ? 'VAT' : 'No VAT' }}</span>
+                        <span v-else>{{ item.taxType === 'VAT' ? 'VAT' : 'Ex-VAT' }}</span>
                       </td>
                       <td class="text-right-amount fw-bold">
                         {{ formatNumber(settlTemplItemTotal(item)) }}
@@ -839,9 +753,9 @@
                       <tr>
                         <th rowspan="2" style="width: 3%">No</th>
                         <th rowspan="2" style="width: 6%">Item Code</th>
-                        <th rowspan="2" style="width: 22%">Description</th>
+                        <th rowspan="2" style="width: 21%">Description</th>
                         <th rowspan="2" style="width: 6%">Unit</th>
-                        <th rowspan="2" style="width: 6%">Qty</th>
+                        <th rowspan="2" style="width: 5%">Qty</th>
                         <th rowspan="2" style="width: 6%">Current Price</th>
                         <th
                           v-for="(vendor, vIndex) in compareVendors"
@@ -896,7 +810,7 @@
                           v-for="(vendor, vIndex) in compareVendors"
                           :key="`vsub-${vIndex}`"
                         >
-                          <th class="text-center">Price</th>
+                          <th class="text-center">Price/Unit</th>
                           <th class="text-center">Total</th>
                         </template>
                       </tr>
@@ -930,7 +844,8 @@
                             type="number"
                             step="0.01"
                             v-model.number="item.quantity"
-                            class="text-right-input small-input"
+                            class="text-right-input small-input qty-input no-spinner"
+                            @keydown="preventInvalidDecimalKey"
                             @input="compareVendors.forEach((v, vi) => syncCompareTotal(item, vi))"
                           />
                           <span v-else class="text-right-amount">{{
@@ -943,7 +858,8 @@
                             type="number"
                             step="0.01"
                             v-model.number="item.currentPrice"
-                            class="text-right-input small-input"
+                            class="text-right-input small-input no-spinner"
+                            @keydown="preventInvalidDecimalKey"
                           />
                           <span v-else class="text-right-amount">{{
                             item.currentPrice ? formatNumber(item.currentPrice) : '-'
@@ -956,7 +872,8 @@
                               type="number"
                               step="0.01"
                               v-model.number="item.prices[vIndex].price"
-                              class="text-right-input small-input"
+                              class="text-right-input small-input no-spinner"
+                              @keydown="preventInvalidDecimalKey"
                               @input="syncCompareTotal(item, vIndex)"
                             />
                             <span v-else class="text-right-amount">{{
@@ -980,7 +897,8 @@
                             type="number"
                             step="0.01"
                             v-model.number="item.priceVariancePercent"
-                            class="text-right-input small-input"
+                            class="text-right-input small-input no-spinner"
+                            @keydown="preventInvalidDecimalKey"
                           />
                           <span v-else class="text-right-amount">{{
                             item.priceVariancePercent != null
@@ -1163,7 +1081,11 @@
                       </td>
                       <td>
                         <span v-if="row.categoryId">{{ row.acCode || '-' }}</span>
-                        <input v-else-if="!isTemplateReadonly" v-model="row.customACCode" class="small-input" />
+                        <input
+                          v-else-if="!isTemplateReadonly"
+                          v-model="row.customACCode"
+                          class="small-input"
+                        />
                         <span v-else>{{ row.customACCode || '-' }}</span>
                       </td>
                       <td>
@@ -1172,9 +1094,12 @@
                           type="number"
                           step="0.01"
                           v-model.number="row.amountBeforeVat"
-                          class="text-right-input small-input"
+                          class="text-right-input small-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         />
-                        <span v-else class="text-right-amount">{{ formatNumber(row.amountBeforeVat) }}</span>
+                        <span v-else class="text-right-amount">{{
+                          formatNumber(row.amountBeforeVat)
+                        }}</span>
                       </td>
                       <td>
                         <input
@@ -1182,9 +1107,12 @@
                           type="number"
                           step="0.01"
                           v-model.number="row.vatAmount"
-                          class="text-right-input small-input"
+                          class="text-right-input small-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         />
-                        <span v-else class="text-right-amount">{{ formatNumber(row.vatAmount) }}</span>
+                        <span v-else class="text-right-amount">{{
+                          formatNumber(row.vatAmount)
+                        }}</span>
                       </td>
                       <td>
                         <input
@@ -1192,9 +1120,12 @@
                           type="number"
                           step="0.01"
                           v-model.number="row.whtAmount"
-                          class="text-right-input small-input"
+                          class="text-right-input small-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         />
-                        <span v-else class="text-right-amount">{{ formatNumber(row.whtAmount) }}</span>
+                        <span v-else class="text-right-amount">{{
+                          formatNumber(row.whtAmount)
+                        }}</span>
                       </td>
                       <td class="text-right-amount fw-bold">{{ formatNumber(pcsRowNet(row)) }}</td>
                     </tr>
@@ -1202,10 +1133,18 @@
                   <tfoot>
                     <tr>
                       <td colspan="3" class="text-end fw-bold">รวม / Total:</td>
-                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.amountBeforeVat) }}</td>
-                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.vatAmount) }}</td>
-                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.whtAmount) }}</td>
-                      <td class="text-right-amount fw-bold">{{ formatNumber(pettyCashSettlementTotals.netAmount) }}</td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(pettyCashSettlementTotals.amountBeforeVat) }}
+                      </td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(pettyCashSettlementTotals.vatAmount) }}
+                      </td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(pettyCashSettlementTotals.whtAmount) }}
+                      </td>
+                      <td class="text-right-amount fw-bold">
+                        {{ formatNumber(pettyCashSettlementTotals.netAmount) }}
+                      </td>
                     </tr>
                   </tfoot>
                 </table>
@@ -1217,14 +1156,15 @@
                   <thead>
                     <tr>
                       <th style="width: 5%">No</th>
-                      <th :style="{ width: isFreeForm ? '28%' : '52%' }">
+                      <th :style="{ width: isFreeForm ? '29%' : '52%' }">
                         {{ isFreeForm ? 'Description' : 'Project Description' }}
                       </th>
                       <th style="width: 8%">Qty</th>
                       <th style="width: 12%">Price</th>
-                      <th v-if="isFreeForm" style="width: 10%">Unit</th>
-                      <th v-if="isFreeForm" style="width: 15%">Remark</th>
-                      <th style="width: 14%">Amount</th>
+                      <th v-if="isFreeForm" style="width: 8%">Unit</th>
+                      <th v-if="isFreeForm" style="width: 13%">Remark</th>
+                      <th v-if="isFreeForm" style="width: 10%">Tax</th>
+                      <th :style="{ width: isFreeForm ? '9%' : '14%' }">Amount</th>
                       <th style="width: 6%" class="text-center">
                         <button
                           v-if="!isTemplateReadonly"
@@ -1247,7 +1187,8 @@
                           type="number"
                           min="0"
                           step="0.01"
-                          class="text-right-input"
+                          class="text-right-input no-spinner"
+                          @keydown="preventInvalidDecimalKey"
                         />
                       </td>
                       <td>
@@ -1263,6 +1204,12 @@
                       </td>
                       <td v-if="isFreeForm"><input v-model.trim="item.unit" /></td>
                       <td v-if="isFreeForm"><input v-model.trim="item.remark" /></td>
+                      <td v-if="isFreeForm">
+                        <select v-model="item.taxType">
+                          <option value="NONE">Ex-VAT</option>
+                          <option value="VAT">VAT</option>
+                        </select>
+                      </td>
                       <td class="text-right">
                         {{ formatNumber((Number(item.qty) || 0) * (Number(item.price) || 0)) }}
                       </td>
@@ -1280,14 +1227,14 @@
                   </tbody>
                   <tfoot>
                     <tr v-if="!isAdvance">
-                      <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Subtotal:</td>
+                      <td :colspan="isFreeForm ? 7 : 4" class="text-end fw-bold">Subtotal:</td>
                       <td class="text-right fw-bold">
                         {{ formatNumber(templateVatSummary.subTotalAmount) }}
                       </td>
                       <td></td>
                     </tr>
                     <tr v-if="!isAdvance && !isPettyCash">
-                      <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">
+                      <td :colspan="isFreeForm ? 7 : 4" class="text-end fw-bold">
                         VAT ({{ formatNumber(templateVatSummary.vatRate) }}%):
                       </td>
                       <td class="text-right fw-bold">
@@ -1296,7 +1243,7 @@
                       <td></td>
                     </tr>
                     <tr>
-                      <td :colspan="isFreeForm ? 6 : 4" class="text-end fw-bold">Total Amount:</td>
+                      <td :colspan="isFreeForm ? 7 : 4" class="text-end fw-bold">Total Amount:</td>
                       <td class="text-right fw-bold">
                         {{ formatNumber(templateVatSummary.totalAmount) }}
                       </td>
@@ -1361,8 +1308,9 @@
                           step="0.01"
                           min="0"
                           v-model.number="row.amount"
-                          class="text-right-input cs-amount-input"
+                          class="text-right-input cs-amount-input no-spinner"
                           placeholder="0.00"
+                          @keydown="preventInvalidDecimalKey"
                         />
                         <span v-else class="text-right-amount">{{
                           row.amount > 0 ? formatNumber(row.amount) : '-'
@@ -1436,11 +1384,22 @@ import { notifyError, notifyWarning, runConfirmedAction } from '@/services/notif
 import { useAuthStore } from '@/stores/auth'
 import { formatDateTime } from '@/utils/dateUtils'
 import { DEFAULT_VAT_RATE, calculateVatSummary } from '@/utils/financialUtils'
-import { resolveTemplateKey } from '@/utils/reportTemplate'
+import { resolveTemplateKey, sortDocTypesForDisplay } from '@/utils/reportTemplate'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import DOMPurify from 'dompurify'
+
+// Which document types can be picked in "Select Document Type", configured via
+// VITE_ENABLED_DOC_TYPES (comma-separated doc-type keys, see .env) - kept in
+// sync with the same gate in ApprovalList.vue's "Create Document" picker.
+const enabledDocTypeKeys = new Set(
+  String(import.meta.env.VITE_ENABLED_DOC_TYPES || 'freeform,lar')
+    .split(',')
+    .map((key) => key.trim().toLowerCase())
+    .filter(Boolean)
+)
+const isDocTypeEnabled = (docTypeName) => enabledDocTypeKeys.has(resolveTemplateKey(docTypeName))
 
 const authStore = useAuthStore()
 const API_BASE = import.meta.env.VITE_API_APP_URL
@@ -1653,8 +1612,6 @@ const pickerDescriptions = {
   freeform: 'General-purpose approval request',
   default: 'Advanced Settlement Form',
 }
-
-const docTypeSortWeight = (docTypeName) => (resolveTemplateKey(docTypeName) === 'freeform' ? 0 : 1)
 
 const getDocTypeIcon = (docTypeName) => {
   const key = resolveTemplateKey(docTypeName)
@@ -1880,6 +1837,15 @@ const pettyCashSettlementTotals = computed(() =>
   )
 )
 
+// Petty Cash Settlement has no standalone "Project Title" field (its expense
+// table already describes the document) - the submitted ProjectTitle is
+// derived from the first line item with an amount, same approach as Compare
+// Form deriving it from its first item's description.
+const pettyCashSettlementProjectTitle = computed(() => {
+  const row = pettyCashSettlementItems.value.find((r) => (Number(r.amountBeforeVat) || 0) > 0)
+  return row ? row.categoryLabelEn || row.customLabel || '' : ''
+})
+
 const resetPettyCashSettlementRows = () => {
   const fixedRows = pettyCashSettlementCategories.value.map((c) => createPettyCashSettlementRow(c))
   const customRows = Array.from({ length: PETTY_CASH_SETTLEMENT_CUSTOM_ROW_COUNT }, () =>
@@ -1958,6 +1924,7 @@ const createItem = (item = {}) => {
     priceText: price ? formatPriceInput(price) : '',
     unit: item.unit ?? item.Unit ?? '',
     remark: item.remark ?? item.Remark ?? '',
+    taxType: item.taxType ?? item.TaxType ?? 'NONE',
   }
 }
 
@@ -2038,6 +2005,42 @@ const formatPrice = (item) => {
   item.priceText = item.price ? formatNumber(item.price) : ''
 }
 
+// For plain type="number" fields (Compare Form's Qty / Current Price / Price-Unit /
+// Price Variance %) that keep v-model.number instead of the priceText masking above -
+// blocks letters/e/+/- and a 3rd decimal digit at the keydown level, since step="0.01"
+// alone doesn't stop the browser from accepting more precision than that.
+const preventInvalidDecimalKey = (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  const allowedControlKeys = [
+    'Backspace',
+    'Delete',
+    'Tab',
+    'Enter',
+    'Escape',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowUp',
+    'ArrowDown',
+    'Home',
+    'End',
+  ]
+  if (allowedControlKeys.includes(event.key)) return
+  const value = event.target.value || ''
+  if (event.key === '.') {
+    if (value.includes('.')) event.preventDefault()
+    return
+  }
+  if (!/^[0-9]$/.test(event.key)) {
+    event.preventDefault()
+    return
+  }
+  const dotIndex = value.indexOf('.')
+  if (dotIndex === -1) return
+  const selectionStart = event.target.selectionStart ?? value.length
+  const decimalsSoFar = value.length - dotIndex - 1
+  if (selectionStart > dotIndex && decimalsSoFar >= 2) event.preventDefault()
+}
+
 const applySearch = () => {
   searchKeyword.value = searchText.value.trim()
 }
@@ -2051,12 +2054,11 @@ const resetFilters = () => {
 
 const loadDocTypes = async () => {
   const data = await fetchJson(`${API_BASE}/api/doc-types`)
-  docTypes.value = (Array.isArray(data) ? data : [])
-    .map((docType) => ({
-      Id: Number(docType.Id),
-      DocType: docType.DocType,
-    }))
-    .sort((a, b) => docTypeSortWeight(a.DocType) - docTypeSortWeight(b.DocType))
+  const mapped = (Array.isArray(data) ? data : []).map((docType) => ({
+    Id: Number(docType.Id),
+    DocType: docType.DocType,
+  }))
+  docTypes.value = sortDocTypesForDisplay(mapped, (dt) => dt.DocType)
 }
 
 const loadData = async () => {
@@ -2176,9 +2178,17 @@ const openEditModal = async (row) => {
       TemplateDescription: detail.TemplateDescription || '',
       ProjectTitle: detail.ProjectTitle || '',
       BankAccountNo:
-        detailDocTypeKey === 'pettycashsettlement' ? '' : detailIsBankAccountType ? detail.BankInfo || '' : '',
+        detailDocTypeKey === 'pettycashsettlement'
+          ? ''
+          : detailIsBankAccountType
+          ? detail.BankInfo || ''
+          : '',
       VendorName:
-        detailDocTypeKey === 'pettycashsettlement' ? '' : detailIsBankAccountType ? '' : detail.VendorName || '',
+        detailDocTypeKey === 'pettycashsettlement'
+          ? ''
+          : detailIsBankAccountType
+          ? ''
+          : detail.VendorName || '',
       IsActive: isActiveTemplate(detail),
       // DAR fields
       darCostOrig: metaAll.darCostOrig ?? '',
@@ -2562,19 +2572,19 @@ const saveTemplate = async () => {
           TemplateDescription: form.value.TemplateDescription,
           ProjectTitle: isCompareForm.value
             ? compareItems.value.find((item) => item.description)?.description || ''
+            : isPettyCashSettlement.value
+            ? pettyCashSettlementProjectTitle.value
             : form.value.ProjectTitle,
-          BankInfo:
-            isPettyCashSettlement.value
-              ? ''
-              : isPettyCash.value || isAdvanceSettlement.value
-              ? form.value.BankAccountNo || ''
-              : '',
-          VendorName:
-            isPettyCashSettlement.value
-              ? ''
-              : isPettyCash.value || isAdvanceSettlement.value
-              ? ''
-              : form.value.VendorName || '',
+          BankInfo: isPettyCashSettlement.value
+            ? ''
+            : isPettyCash.value || isAdvanceSettlement.value
+            ? form.value.BankAccountNo || ''
+            : '',
+          VendorName: isPettyCashSettlement.value
+            ? ''
+            : isPettyCash.value || isAdvanceSettlement.value
+            ? ''
+            : form.value.VendorName || '',
           IsActive: form.value.IsActive,
           AdvanceMeta: buildAdvanceMeta(),
           SubTotalAmount: isDar.value
@@ -2587,11 +2597,17 @@ const saveTemplate = async () => {
             ? pettyCashSettlementTotals.value.netAmount
             : templateVatSummary.value.subTotalAmount,
           VatRate:
-            isDar.value || isAdvanceSettlement.value || isCompareForm.value || isPettyCashSettlement.value
+            isDar.value ||
+            isAdvanceSettlement.value ||
+            isCompareForm.value ||
+            isPettyCashSettlement.value
               ? 0
               : templateVatSummary.value.vatRate,
           VatAmount:
-            isDar.value || isAdvanceSettlement.value || isCompareForm.value || isPettyCashSettlement.value
+            isDar.value ||
+            isAdvanceSettlement.value ||
+            isCompareForm.value ||
+            isPettyCashSettlement.value
               ? 0
               : templateVatSummary.value.vatAmount,
           Amount: isDar.value
@@ -2604,7 +2620,10 @@ const saveTemplate = async () => {
             ? pettyCashSettlementTotals.value.netAmount
             : templateVatSummary.value.totalAmount,
           Items:
-            isDar.value || isAdvanceSettlement.value || isCompareForm.value || isPettyCashSettlement.value
+            isDar.value ||
+            isAdvanceSettlement.value ||
+            isCompareForm.value ||
+            isPettyCashSettlement.value
               ? []
               : items.value
                   .filter((item) => item.desc)
@@ -2614,6 +2633,8 @@ const saveTemplate = async () => {
                     Price: Number(item.price || 0),
                     Unit: item.unit || '',
                     Remark: item.remark || '',
+                    // Only Free Form shows a Tax column here; every other doc type keeps NULL (= Ex-VAT).
+                    TaxType: isFreeForm.value ? item.taxType || 'NONE' : '',
                   })),
         }
         const url = form.value.TemplateId
@@ -3110,6 +3131,17 @@ textarea {
   transform: translateY(-2px);
 }
 
+.picker-card-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: grayscale(0.6);
+}
+.picker-card-disabled:hover {
+  border-color: #e0e8e3;
+  box-shadow: none;
+  transform: none;
+}
+
 .picker-icon {
   display: flex;
   align-items: center;
@@ -3360,9 +3392,9 @@ textarea {
   padding-right: 8px;
 }
 .text-right-amount {
-  display: block;
   text-align: right;
-  padding-right: 4px;
+  padding-right: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .text-right-input {
   text-align: right;
@@ -3556,11 +3588,12 @@ textarea {
 
 .btn-add,
 .btn-remove {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #cfd8d4;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
-  background: #fff;
+  border: 1px solid #cfd8d4;
+  background: #ffffff;
+  font-weight: 600;
 }
 
 .settl-table th {
@@ -3568,6 +3601,15 @@ textarea {
 }
 .small-input {
   max-width: 100%;
+}
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 .text-end {
   text-align: right;
@@ -3654,6 +3696,9 @@ button:disabled {
 }
 .compare-table {
   margin-top: 10px;
+}
+.qty-input {
+  min-width: 40px;
 }
 .compare-vendor-head {
   position: relative;

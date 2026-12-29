@@ -1353,6 +1353,8 @@ onBeforeUnmount(() => {
 :deep(.pcs-report) { width: 190mm; font-family: Arial, Tahoma, sans-serif; font-size: 8.5px; line-height: 1.25; color: #000; background: #fff; padding: 4mm; box-sizing: border-box; }
 :deep(.pcs-table) { width: 100%; border-collapse: collapse; table-layout: fixed; }
 :deep(.pcs-table td) { border: 1px solid #555 !important; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
+:deep(.pcs-table td.pcs-logo-cell) { text-align: center; vertical-align: middle; border: none !important; }
+:deep(.pcs-logo) { max-height: 9mm; max-width: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
 :deep(.pcs-table td.pcs-company) { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
 :deep(.pcs-table td.pcs-title) { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
 :deep(.pcs-table td.pcs-subtitle) { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }

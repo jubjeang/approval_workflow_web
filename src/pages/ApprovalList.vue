@@ -6,14 +6,25 @@
           <h2 class="page-title">My List</h2>
           <p class="page-subtitle">Showing documents you requested or participate in approving.</p>
         </div>
-        <button
-          class="refresh-btn"
-          @click="openModal()"
-          :disabled="!canCreate"
-          :title="canCreate ? 'Create new request' : 'Only Requester role can create documents'"
-        >
-          Create Document
-        </button>
+        <div class="page-actions">
+          <button
+            type="button"
+            class="ghost-btn"
+            :disabled="refreshing"
+            title="Refresh"
+            @click="refreshList"
+          >
+            {{ refreshing ? 'Refreshing...' : 'Refresh' }}
+          </button>
+          <button
+            class="refresh-btn"
+            @click="openModal()"
+            :disabled="!canCreate"
+            :title="canCreate ? 'Create new request' : 'Only Requester role can create documents'"
+          >
+            Create Document
+          </button>
+        </div>
       </div>
 
       <div class="summary-grid">
@@ -118,20 +129,7 @@
                   sortOrder === 'asc' ? '↑' : '↓'
                 }}</span>
               </th>
-              <th class="action-col">
-                <span class="action-col-head">
-                  Actions
-                  <button
-                    type="button"
-                    class="table-refresh-btn"
-                    :disabled="refreshing"
-                    title="Refresh"
-                    @click.stop="refreshList"
-                  >
-                    {{ refreshing ? 'Refreshing...' : 'Refresh' }}
-                  </button>
-                </span>
-              </th>
+              <th class="action-col">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -359,6 +357,29 @@
                       <label>Department <span class="req">*</span></label
                       ><input v-model="form.department" readonly />
                     </div>
+                    <div v-if="isLar" class="form-row lease-period-row">
+                      <label>Lease Period <span class="req">*</span></label>
+                      <span v-if="isDetailMode" class="settl-ref-text">{{
+                        form.leasePeriodValue
+                          ? `${form.leasePeriodValue} ${form.leasePeriodUnit || ''}`.trim()
+                          : '-'
+                      }}</span>
+                      <div v-else class="lease-period-inputs">
+                        <input
+                          v-model="form.leasePeriodValue"
+                          type="text"
+                          inputmode="numeric"
+                          maxlength="4"
+                          placeholder="e.g. 12"
+                          @input="onLeasePeriodInput"
+                        />
+                        <select v-model="form.leasePeriodUnit">
+                          <option value="" disabled>Select</option>
+                          <option value="Month">Month</option>
+                          <option value="Year">Year</option>
+                        </select>
+                      </div>
+                    </div>
                     <div v-if="isCompareRefApplicable" class="form-row compare-ref-row">
                       <label
                         >Compare No.
@@ -366,25 +387,31 @@
                       >
                       <div class="compare-ref-block">
                         <template v-if="isDetailMode">
-                          <button
-                            v-if="form.compareFormRefNo"
-                            href="#"
-                            role="button"
-                            class="compare-ref-link"
-                            title="View Compare Form"
-                            @click.prevent="compareFormPopupDocNo = form.compareFormRefNo"
-                          >
-                            {{ form.compareFormRefNo }}
-                          </a>
+                          <!-- <a>, not <button>: the surrounding <fieldset disabled> would block a button's click -->
+                          <div v-if="form.compareFormRefNo" class="copy-field">
+                            <a
+                              href="#"
+                              role="button"
+                              class="compare-ref-link"
+                              title="View Compare Form"
+                              @click.prevent="compareFormPopupDocNo = form.compareFormRefNo"
+                            >
+                              {{ form.compareFormRefNo }}
+                            </a>
+                            <CopyIconButton :text="form.compareFormRefNo" title="Copy Compare No." />
+                          </div>
                           <span v-else class="settl-ref-text">-</span>
                         </template>
                         <template v-else>
-                          <input
-                            v-model.trim="form.compareFormRefNo"
-                            placeholder="e.g. CP-202607-01"
-                            @input="onCompareFormRefInput"
-                            @blur="verifyCompareFormRef"
-                          />
+                          <div class="copy-field">
+                            <input
+                              v-model.trim="form.compareFormRefNo"
+                              placeholder="e.g. CP-202607-01"
+                              @input="onCompareFormRefInput"
+                              @blur="verifyCompareFormRef"
+                            />
+                            <CopyIconButton :text="form.compareFormRefNo" title="Copy Compare No." />
+                          </div>
                           <span v-if="compareRefStatus === 'checking'" class="compare-ref-hint"
                             >Checking...</span
                           >
@@ -411,8 +438,11 @@
                     </div>
                   </template>
                   <div class="form-row">
-                    <label>Document No.</label
-                    ><input v-model="form.docNo" class="doc-no-input" readonly />
+                    <label>Document No.</label>
+                    <div class="copy-field">
+                      <input v-model="form.docNo" class="doc-no-input" readonly />
+                      <CopyIconButton :text="form.docNo" title="Copy Document No." />
+                    </div>
                   </div>
                   <template v-if="isDar">
                     <div class="form-row">
@@ -697,8 +727,9 @@
                       @click="
                         freeFormDetailsEditor?.chain().focus().unsetAllMarks().clearNodes().run()
                       "
+                      title="Remove bold/italic/underline formatting - does not delete text"
                     >
-                      Clear
+                      Clear Formatting
                     </button>
                   </div>
                   <EditorContent
@@ -751,7 +782,7 @@
                           v-model="item.date"
                           class="small-input"
                         />
-                        <span v-else>{{ item.date }}</span>
+                        <span v-else>{{ formatDateForUI(item.date) }}</span>
                       </td>
                       <td>
                         <input v-if="!isDetailMode" v-model="item.desc" />
@@ -1436,7 +1467,7 @@
                   <thead>
                     <tr>
                       <th style="width: 5%">No</th>
-                      <th :style="{ width: isFreeForm ? '28%' : '50%' }">
+                      <th :style="{ width: isFreeForm ? '29%' : '50%' }">
                         {{ isFreeForm ? 'Description' : 'Project Description' }}
                         <span v-if="!isFreeForm" class="req">*</span>
                       </th>
@@ -1444,10 +1475,10 @@
                       <th style="width: 12%">
                         Price <span v-if="!isFreeForm" class="req">*</span>
                       </th>
-                      <th v-if="isFreeForm" style="width: 10%">Unit</th>
-                      <th v-if="isFreeForm" style="width: 15%">Remark</th>
-                      <th v-if="!isFreeForm && !isPettyCash" style="width: 10%">Tax</th>
-                      <th style="width: 15%">Amount</th>
+                      <th v-if="isFreeForm" style="width: 8%">Unit</th>
+                      <th v-if="isFreeForm" style="width: 13%">Remark</th>
+                      <th v-if="!isPettyCash" style="width: 10%">Tax</th>
+                      <th :style="{ width: isFreeForm ? '10%' : '15%' }">Amount</th>
                       <th style="width: 5%" class="text-center">
                         <button class="btn-add" @click.prevent="addItem" type="button">+</button>
                       </th>
@@ -1479,7 +1510,7 @@
                       </td>
                       <td v-if="isFreeForm"><input v-model="item.unit" /></td>
                       <td v-if="isFreeForm"><input v-model="item.remark" /></td>
-                      <td v-if="!isFreeForm && !isPettyCash">
+                      <td v-if="!isPettyCash">
                         <select v-model="item.taxType" class="small-input">
                           <option value="NONE">Ex-VAT</option>
                           <option value="VAT">VAT</option>
@@ -1495,7 +1526,7 @@
                   </tbody>
                   <tfoot>
                     <tr>
-                      <td :colspan="isFreeForm ? 6 : isPettyCash ? 4 : 5" class="text-end fw-bold">
+                      <td :colspan="isFreeForm ? 7 : isPettyCash ? 4 : 5" class="text-end fw-bold">
                         Subtotal:
                       </td>
                       <td class="text-right-amount fw-bold">
@@ -1504,7 +1535,7 @@
                       <td></td>
                     </tr>
                     <tr v-if="!isPettyCash">
-                      <td :colspan="isFreeForm ? 6 : 5" class="text-end fw-bold">
+                      <td :colspan="isFreeForm ? 7 : 5" class="text-end fw-bold">
                         VAT ({{ formatNumber(vatSummary.vatRate) }}%):
                       </td>
                       <td class="text-right-amount fw-bold">
@@ -1513,7 +1544,7 @@
                       <td></td>
                     </tr>
                     <tr>
-                      <td :colspan="isFreeForm ? 6 : isPettyCash ? 4 : 5" class="text-end fw-bold">
+                      <td :colspan="isFreeForm ? 7 : isPettyCash ? 4 : 5" class="text-end fw-bold">
                         Total Amount:
                       </td>
                       <td class="text-right-amount fw-bold">
@@ -1600,7 +1631,7 @@
                 <div v-else class="attach-section">
                   <div class="attach-label">
                     Attach File
-                    <span class="attach-hint">(max 10 MB per file)</span>
+                    <span class="attach-hint">(Max total 10 MB)</span>
                   </div>
                   <div class="attach-card" v-for="(attachment, index) in attachments" :key="index">
                     <input
@@ -1790,6 +1821,12 @@
       :approval-id="selectedReportId"
       @close="closeReport"
     />
+    <CompareFormPopup
+      v-if="compareFormPopupDocNo"
+      :key="compareFormPopupDocNo"
+      :doc-no="compareFormPopupDocNo"
+      @close="compareFormPopupDocNo = ''"
+    />
   </MainLayout>
 </template>
 <script setup>
@@ -1806,21 +1843,15 @@ import {
   workflowStatusSymbol,
   groupWorkflowSteps,
 } from '@/utils/workflowText'
-import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
+import { formatDateForUI, formatDateTime, toDateInputValue } from '@/utils/dateUtils'
 import {
   attachmentRowsFromRecord,
   displayAttachmentName,
   editableAttachmentsFromRecord,
   emptyEditableAttachments,
-    <CompareFormPopup
-      v-if="compareFormPopupDocNo"
-      :key="compareFormPopupDocNo"
-      :doc-no="compareFormPopupDocNo"
-      @close="compareFormPopupDocNo = ''"
-    />
 } from '@/utils/fileUtils'
 import { DEFAULT_VAT_RATE, calculateVatSummary } from '@/utils/financialUtils'
-import { resolveTemplateKey } from '@/utils/reportTemplate'
+import { resolveTemplateKey, sortDocTypesForDisplay } from '@/utils/reportTemplate'
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
@@ -1839,6 +1870,9 @@ const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 const API_BASE = import.meta.env.VITE_API_APP_URL
+import CopyIconButton from '@/components/CopyIconButton.vue'
+const CompareFormPopup = defineAsyncComponent(() => import('@/components/CompareFormPopup.vue'))
+const compareFormPopupDocNo = ref('')
 const ApprovalReportModal = defineAsyncComponent(() =>
   import('@/components/ApprovalReportModal.vue')
 )
@@ -1861,8 +1895,6 @@ const selectedReportId = ref(null)
 
 const attachments = ref(emptyEditableAttachments())
 const fileInputs = []
-const CompareFormPopup = defineAsyncComponent(() => import('@/components/CompareFormPopup.vue'))
-const compareFormPopupDocNo = ref('')
 const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024
 
 // ── Free Form ──────────────────────────────────────────────────────────────
@@ -2329,7 +2361,7 @@ const handleFileChange = (event, index) => {
     event.target.value = ''
     return
   }
-  if (isPettyCashSettlement.value) {
+  if (isPettyCashSettlement.value || isFreeForm.value) {
     const othersTotal = attachments.value.reduce(
       (sum, attachment, i) => sum + (i !== index && attachment.file ? attachment.file.size : 0),
       0
@@ -2419,17 +2451,14 @@ const refreshList = async () => {
   }
 }
 
-const docTypeSortWeight = (docTypeName) => (resolveTemplateKey(docTypeName) === 'freeform' ? 0 : 1)
-
 const loadDocTypes = async () => {
   try {
     const data = await fetchJson(`${API_BASE}/api/doc-types`)
-    docTypes.value = (Array.isArray(data) ? data : [])
-      .map((docType) => ({
-        Id: Number(docType.Id),
-        DocType: docType.DocType,
-      }))
-      .sort((a, b) => docTypeSortWeight(a.DocType) - docTypeSortWeight(b.DocType))
+    const mapped = (Array.isArray(data) ? data : []).map((docType) => ({
+      Id: Number(docType.Id),
+      DocType: docType.DocType,
+    }))
+    docTypes.value = sortDocTypesForDisplay(mapped, (dt) => dt.DocType)
   } catch (err) {
     console.error('Load doc types failed:', err)
     docTypes.value = []
@@ -2527,7 +2556,14 @@ const getDefaultForm = () => {
     freeFormSubject: '',
     freeFormTo: 'Chief Executive Officer',
     compareFormRefNo: '',
+    leasePeriodValue: '',
+    leasePeriodUnit: '',
   }
+}
+
+// Lease Period amount accepts digits only.
+const onLeasePeriodInput = () => {
+  form.value.leasePeriodValue = String(form.value.leasePeriodValue || '').replace(/\D/g, '')
 }
 
 const form = ref(getDefaultForm())
@@ -2558,6 +2594,14 @@ const clearTemplateAppliedValues = () => {
   items.value = [createItem()]
   settlementItems.value = [createSettlementItem()]
   resetCompareForm()
+  // Free Form templates also fill subject / to / urgency / details / approvers / CC, so
+  // choosing "No template" has to clear those too (otherwise the previous template's
+  // data stays in the form while the dropdown says "No template").
+  form.value.freeFormUrgency = 'normal'
+  form.value.freeFormSubject = ''
+  form.value.freeFormTo = 'Chief Executive Officer'
+  form.value.freeFormDetails = ''
+  resetFreeFormState()
 }
 
 watch(
@@ -2588,7 +2632,7 @@ const createItem = (item = {}) => {
 }
 
 const createSettlementItem = (item = {}) => ({
-  date: item.date ?? item.ItemDate ?? '',
+  date: toDateInputValue(item.date ?? item.ItemDate ?? ''),
   desc: item.desc ?? item.ItemDescription ?? '',
   amount: Number(item.amount ?? item.Amount ?? 0),
   taxType: item.taxType ?? item.TaxType ?? 'NONE',
@@ -3207,6 +3251,8 @@ const mapDataToForm = (data) => {
     freeFormTo: freeFormMeta.to || 'Chief Executive Officer',
     freeFormDetails: freeFormMeta.details || '',
     compareFormRefNo: advMeta.compareFormRefNo || meta.compareFormRefNo || '',
+    leasePeriodValue: advMeta.leasePeriodValue != null ? String(advMeta.leasePeriodValue) : '',
+    leasePeriodUnit: advMeta.leasePeriodUnit || '',
   }
 }
 
@@ -3489,6 +3535,11 @@ const validateForm = () => {
     return false
   }
 
+  if (isAdvance.value && !form.value.advanceNeedDate) {
+    notifyWarning('Need Date required')
+    return false
+  }
+
   if (!isCompareForm.value && !isFreeForm.value && !isPettyCashSettlement.value) {
     if (!form.value.projectTitle) {
       notifyWarning('Project Title required')
@@ -3511,6 +3562,18 @@ const validateForm = () => {
     }
     if (!manualApprovers.value.length) {
       notifyWarning('Please select at least one Approver')
+      return false
+    }
+  }
+
+  if (isLar.value) {
+    const leaseValue = String(form.value.leasePeriodValue || '').trim()
+    if (!leaseValue || Number(leaseValue) <= 0) {
+      notifyWarning('Lease Period required')
+      return false
+    }
+    if (!form.value.leasePeriodUnit) {
+      notifyWarning('Please select Lease Period unit (Month/Year)')
       return false
     }
   }
@@ -3565,6 +3628,10 @@ const validateForm = () => {
       return false
     }
   } else if (isCompareForm.value) {
+    if (!String(form.value.compareProcurementComment || '').trim()) {
+      notifyWarning('Procurement Comment required')
+      return false
+    }
     if (!compareVendors.value.some((v) => v.vendorName)) {
       notifyWarning('Price Comparison: Please enter at least one vendor name.')
       return false
@@ -3626,6 +3693,14 @@ const validateForm = () => {
     }
   } else if (isFreeForm.value) {
     // Items are optional for Free Form.
+    const attachedFilesTotal = attachments.value.reduce(
+      (sum, attachment) => sum + (attachment.file ? attachment.file.size : 0),
+      0
+    )
+    if (attachedFilesTotal > MAX_ATTACHMENT_SIZE) {
+      notifyWarning('Combined size of all attached files must not exceed 10 MB.')
+      return false
+    }
   } else {
     for (const item of items.value) {
       if (!item.desc) {
@@ -3737,6 +3812,7 @@ const submitForm = async (action) => {
 
   submitting.value = true
   let savedApprovalId = selectedId.value || null
+  let missingApprovers = []
   try {
     const confirmed = await runConfirmedAction(
       {
@@ -3793,13 +3869,18 @@ const submitForm = async (action) => {
               compareFormRefNo: form.value.compareFormRefNo || '',
             })
           )
-  let missingApprovers = []
         }
         if (isCar.value || isLar.value) {
           formData.append(
             'AdvanceMeta',
             JSON.stringify({
               compareFormRefNo: form.value.compareFormRefNo || '',
+              ...(isLar.value
+                ? {
+                    leasePeriodValue: form.value.leasePeriodValue || '',
+                    leasePeriodUnit: form.value.leasePeriodUnit || '',
+                  }
+                : {}),
             })
           )
         }
@@ -3912,6 +3993,7 @@ const submitForm = async (action) => {
                 Price: Number(item.price || 0),
                 Unit: item.unit || '',
                 Remark: item.remark || '',
+                TaxType: item.taxType || 'NONE',
               }))
             )
           )
@@ -3978,6 +4060,7 @@ const submitForm = async (action) => {
           : `${API_BASE}/api/approvals/add`
         const method = selectedId.value ? 'PUT' : 'POST'
         const saveResult = await fetchJson(url, { method, body: formData })
+        missingApprovers = Array.isArray(saveResult?.missingApprovers) ? saveResult.missingApprovers : []
         if (!selectedId.value) {
           savedApprovalId = saveResult?.id || saveResult?.Id || null
         }
@@ -4021,6 +4104,13 @@ const submitForm = async (action) => {
     notifySuccess(
       action === 'draft' ? 'Draft saved successfully.' : 'Saved and submitted successfully.'
     )
+    if (action !== 'draft' && missingApprovers.length) {
+      notifyWarning(
+        'Submitted, but these approval steps were skipped because no active user is assigned to the role: ' +
+          missingApprovers.map((m) => m.stepName + ' (' + m.roleName + ')').join(', ') +
+          '. Please ask an administrator to assign a user, then resubmit.'
+      )
+    }
     await loadData()
     closeModal()
   } catch (err) {
@@ -4041,7 +4131,6 @@ const deleteDoc = async (row) => {
     const confirmed = await runConfirmedAction(
       {
         confirmMessage: 'Delete this document?',
-        missingApprovers = Array.isArray(saveResult?.missingApprovers) ? saveResult.missingApprovers : []
         confirmOptions: { confirmLabel: 'Delete' },
         loadingMessage: 'Deleting document...',
       },
@@ -4085,13 +4174,6 @@ const openDetail = async (row) => {
     loadApprovalPettyCashSettlementItems(row.Id)
     resetFreeFormState()
     if (isFreeForm.value) {
-    if (action !== 'draft' && missingApprovers.length) {
-      notifyWarning(
-        'Submitted, but these approval steps were skipped because no active user is assigned to the role: ' +
-          missingApprovers.map((m) => m.stepName + ' (' + m.roleName + ')').join(', ') +
-          '. Please ask an administrator to assign a user, then resubmit.'
-      )
-    }
       freeFormDetailsEditor.value?.commands.setContent(form.value.freeFormDetails || '')
       freeFormDetailsEditor.value?.setEditable(false)
       loadFreeFormData(row.Id)
@@ -4171,6 +4253,11 @@ onMounted(async () => {
   align-items: flex-start;
   gap: 16px;
 }
+.page-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
 .page-title {
   margin: 0;
   font-size: 28px;
@@ -4190,6 +4277,19 @@ onMounted(async () => {
   font-weight: 600;
 }
 .refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ghost-btn {
+  border: 1px solid #cfd8d4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #244131;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ghost-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -4967,11 +5067,30 @@ onMounted(async () => {
 .compare-ref-row {
   align-items: flex-start;
 }
+.lease-period-inputs {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+.lease-period-inputs input {
+  flex: 1;
+  min-width: 0;
+}
+.lease-period-inputs select {
+  width: 110px;
+}
 .compare-ref-block {
   display: flex;
   flex-direction: column;
   gap: 4px;
   flex: 1;
+}
+.copy-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 .compare-ref-link {
   color: #1a6fd6;
@@ -5382,27 +5501,6 @@ onMounted(async () => {
 }
 .action-col {
   text-align: center;
-}
-.action-col-head {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.table-refresh-btn {
-  border: none;
-  border-radius: 12px;
-  background: #178f43;
-  color: #fff;
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: none;
-  cursor: pointer;
-}
-.table-refresh-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 .icon-btn {
   border: none;

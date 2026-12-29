@@ -135,7 +135,7 @@ export const steps = [
     caption: 'รูปที่ 13 ข้อความแจ้งผลสำเร็จและรายการเอกสารที่เพิ่งสร้าง',
     body: [
       'ระบบแสดงกล่องข้อความ "Completed: Saved and submitted successfully." ยืนยันว่าบันทึกและส่งเอกสารเข้ากระบวนการอนุมัติเรียบร้อยแล้ว',
-      'เอกสารได้รับเลขที่เอกสารอัตโนมัติ (ในตัวอย่างนี้คือ WF-202607-24) และปรากฏเป็นแถวใหม่ในตาราง Approval Requests ของผู้ขอ โดยมี Document Type = Free Form, Total Amount = 18,725.00, Approved Status = "Waiting for Manual Review: IT_Manager Manager" และ Document Status = "In Progress"',
+      'เอกสารได้รับเลขที่เอกสารอัตโนมัติ (ในตัวอย่างนี้คือ WF-202607-24) และปรากฏเป็นแถวใหม่ในตาราง Approval Requests ของผู้ขอ โดยมี Document Type = Free Form, Total Amount = 18,725.00, Approved Status = "Waiting for Approval" และ Document Status = "In Progress"',
       'สถานะ "In Progress" หมายถึงเอกสารอยู่ระหว่างรอผู้อนุมัติที่เลือกไว้ (IT_Manager Manager) ดำเนินการ',
     ],
   },

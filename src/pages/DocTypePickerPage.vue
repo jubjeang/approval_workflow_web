@@ -38,7 +38,7 @@ import { useRouter } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
 import { fetchJson } from '@/services/api'
 import { useAuthStore } from '@/stores/auth'
-import { resolveTemplateKey } from '@/utils/reportTemplate'
+import { resolveTemplateKey, sortDocTypesForDisplay } from '@/utils/reportTemplate'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -81,8 +81,6 @@ const descriptions = {
   default: 'Advanced Settlement Form',
 }
 
-const docTypeSortWeight = (docTypeName) => (resolveTemplateKey(docTypeName) === 'freeform' ? 0 : 1)
-
 const getIcon = (docTypeName) => {
   const key = resolveTemplateKey(docTypeName)
   return iconPaths[key] || iconPaths.default
@@ -108,11 +106,10 @@ onMounted(async () => {
   }
   try {
     const data = await fetchJson(`${API_BASE}/api/doc-types`)
-    docTypes.value = Array.isArray(data)
-      ? data
-          .map((item) => ({ Id: Number(item.Id), DocType: item.DocType }))
-          .sort((a, b) => docTypeSortWeight(a.DocType) - docTypeSortWeight(b.DocType))
+    const mapped = Array.isArray(data)
+      ? data.map((item) => ({ Id: Number(item.Id), DocType: item.DocType }))
       : []
+    docTypes.value = sortDocTypesForDisplay(mapped, (dt) => dt.DocType)
   } catch {
     error.value = 'Failed to load document types.'
   } finally {

@@ -6,7 +6,7 @@
           <h2 class="page-title">Pending Approvals</h2>
           <p class="page-subtitle">Documents waiting for your action in the current workflow step.</p>
         </div>
-        <button class="refresh-btn" @click="loadData" :disabled="loading">Refresh</button>
+        <button class="ghost-btn" type="button" @click="loadData" :disabled="loading">Refresh</button>
       </div>
 
       <div v-if="loading" class="state-card">Loading data...</div>
@@ -207,7 +207,10 @@
               </div>
               <div class="form-row">
                 <label>Document No.</label>
-                <input :value="detail.DocNo || '-'" class="doc-no-input" readonly />
+                <div class="copy-field">
+                  <input :value="detail.DocNo || '-'" class="doc-no-input" readonly />
+                  <CopyIconButton :text="detail.DocNo" title="Copy Document No." />
+                </div>
               </div>
             </div>
 
@@ -616,8 +619,9 @@ import {
 import { formatDateForUI, formatDateTime } from '@/utils/dateUtils'
 import { attachmentRowsFromRecord } from '@/utils/fileUtils'
 import { getDetailVatSummary } from '@/utils/financialUtils'
-import { resolveTemplateKey } from '@/utils/reportTemplate'
+import { resolveTemplateKey, sortDocTypesForDisplay } from '@/utils/reportTemplate'
 import DOMPurify from 'dompurify'
+import CopyIconButton from '@/components/CopyIconButton.vue'
 
 const router = useRouter()
 const API_BASE = import.meta.env.VITE_API_APP_URL
@@ -860,10 +864,11 @@ const goToPage = (page) => {
 const loadDocTypes = async () => {
   try {
     const data = await fetchJson(`${API_BASE}/api/doc-types`)
-    docTypes.value = (Array.isArray(data) ? data : []).map((item) => ({
+    const mapped = (Array.isArray(data) ? data : []).map((item) => ({
       Id: Number(item.Id),
       DocType: item.DocType,
     }))
+    docTypes.value = sortDocTypesForDisplay(mapped, (dt) => dt.DocType)
   } catch (err) {
     console.error('Load doc types failed:', err)
     docTypes.value = []
@@ -1110,7 +1115,6 @@ onMounted(async () => {
   color: #5d6f64;
 }
 
-.refresh-btn,
 .open-btn {
   border: none;
   border-radius: 10px;
@@ -1121,8 +1125,22 @@ onMounted(async () => {
   font-weight: 600;
 }
 
-.refresh-btn:disabled,
 .open-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ghost-btn {
+  border: 1px solid #cfd8d4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #244131;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ghost-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -1486,6 +1504,14 @@ onMounted(async () => {
   border-radius: 6px;
   font-size: 13px;
   background: #fff;
+}
+
+.copy-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 
 .doc-no-input {

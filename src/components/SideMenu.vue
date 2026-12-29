@@ -20,10 +20,9 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { fetchJson } from '@/services/api'
 
 defineProps({
   open: {
@@ -36,44 +35,17 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 
-// Ad-hoc Free Form approvers have no Approver role, so authStore.can()
-// alone would hide this menu even though they have a real item waiting —
-// fall back to an actual pending-item check for them. Fetched once on
-// mount (a point-in-time snapshot, not live-updating).
-const pendingCount = ref(0)
-onMounted(async () => {
-  if (!authStore.isLoggedIn) return
-  try {
-    const rows = await fetchJson(`${import.meta.env.VITE_API_APP_URL}/api/approvals/waiting`)
-    pendingCount.value = Array.isArray(rows) ? rows.length : 0
-  } catch {
-    pendingCount.value = 0
-  }
-})
-
 const baseMenus = [
   {
     label: 'My List',
     path: '/approvals',
     icon: 'M5 5h4v4H5V5zm5 0h4v4h-4V5zm5 0h4v4h-4V5zM5 10h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4zM5 15h4v4H5v-4zm5 0h4v4h-4v-4zm5 0h4v4h-4v-4z',
-    hidden: () => !authStore.hasRole('Requester'),
+    hidden: () => false,
   },
   {
     label: 'Pending Approvals',
     path: '/main/waiting',
     icon: 'M12 3.75A8.25 8.25 0 1 0 20.25 12 8.26 8.26 0 0 0 12 3.75zm0 1.5A6.75 6.75 0 1 1 5.25 12 6.76 6.76 0 0 1 12 5.25zm.75 2.5h-1.5V12a.75.75 0 0 0 .75.75H16v-1.5h-3.25V7.75z',
-    hidden: () => false,
-  },
-  {
-    label: 'User Manual',
-    path: '/main/manual',
-    icon: 'M7 4.5h8.25A2.75 2.75 0 0 1 18 7.25v11a.75.75 0 0 1-1.09.67 4.42 4.42 0 0 0-2.01-.42H7A2.75 2.75 0 0 1 4.25 15.75V7.25A2.75 2.75 0 0 1 7 4.5zm0 1.5c-.69 0-1.25.56-1.25 1.25v8.5c0 .69.56 1.25 1.25 1.25h7.47c.69 0 1.35.13 2.03.4V7.25c0-.69-.56-1.25-1.25-1.25H7zm1.5 2h6v1.5h-6V8zm0 3h6v1.5h-6V11z',
-    hidden: () => false,
-  },
-  {
-    label: 'Template',
-    path: '/admin/templates',
-    icon: 'M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5zm0 1.5v12h14V6H5zm2 2h10v1.5H7V8zm0 3h10v1.5H7V11zm0 3h6v1.5H7V14z',
     hidden: () => false,
   },
   {
@@ -89,10 +61,34 @@ const baseMenus = [
     hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
   },
   {
+    label: 'Petty Cash Budget',
+    path: '/admin/pettycash-budget',
+    icon: 'M4 6h16v2H4V6zm0 4h16v8H4v-8zm2 2v4h12v-4H6zm3 1h2v2H9v-2z',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
+  },
+  {
+    label: 'Completion Notification',
+    path: '/admin/completion-notify',
+    icon: 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-4 3v-3.2A2.5 2.5 0 0 1 4 15.5v-9zm2.5-1A1 1 0 0 0 5.5 6.5v9a1 1 0 0 0 1 1H7v1.2l1.6-1.2h8.9a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-11zM8 8h8v1.5H8V8zm0 3h5v1.5H8V11z',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
+  },
+  {
     label: 'Application Logs',
     path: '/admin/logs',
     icon: 'M5 4.5h14v3H5v-3zm0 5h14v10H5v-10zm2 2v1.5h10v-1.5H7zm0 3v1.5h6v-1.5H7z',
     hidden: () => !(authStore.hasRole('Admin') || authStore.can('user:manage')),
+  },
+  {
+    label: 'Template',
+    path: '/admin/templates',
+    icon: 'M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5zm0 1.5v12h14V6H5zm2 2h10v1.5H7V8zm0 3h10v1.5H7V11zm0 3h6v1.5H7V14z',
+    hidden: () => false,
+  },
+  {
+    label: 'User Manual',
+    path: '/main/manual',
+    icon: 'M7 4.5h8.25A2.75 2.75 0 0 1 18 7.25v11a.75.75 0 0 1-1.09.67 4.42 4.42 0 0 0-2.01-.42H7A2.75 2.75 0 0 1 4.25 15.75V7.25A2.75 2.75 0 0 1 7 4.5zm0 1.5c-.69 0-1.25.56-1.25 1.25v8.5c0 .69.56 1.25 1.25 1.25h7.47c.69 0 1.35.13 2.03.4V7.25c0-.69-.56-1.25-1.25-1.25H7zm1.5 2h6v1.5h-6V8zm0 3h6v1.5h-6V11z',
+    hidden: () => false,
   },
 ]
 

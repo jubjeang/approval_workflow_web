@@ -28,6 +28,17 @@ export const formatDateForUI = (value) => {
   return `${p.day}-${p.month}-${p.year}`
 }
 
+// For binding to <input type="date">, which requires a plain "YYYY-MM-DD"
+// value - a raw ISO datetime (e.g. from a SQL DATETIME column) is converted
+// to the Bangkok-local calendar date first so it doesn't shift a day off.
+export const toDateInputValue = (value) => {
+  if (!value) return ''
+  const date = parseApiDate(value)
+  if (isNaN(date.getTime())) return ''
+  const p = getParts(date, { day: '2-digit', month: '2-digit', year: 'numeric' })
+  return `${p.year}-${p.month}-${p.day}`
+}
+
 export const formatDateTime = (value) => {
   if (!value) return '-'
   const date = parseApiDate(value)

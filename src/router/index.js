@@ -125,6 +125,11 @@ const router = createRouter({
       component: () => import('@/pages/PublicAcknowledgeView.vue'),
     },
     {
+      path: '/public/view/:token',
+      name: 'PublicDocumentView',
+      component: () => import('@/pages/PublicDocumentView.vue'),
+    },
+    {
       path: '/admin/users',
       name: 'AdminUsers',
       component: () => import('@/pages/AdminUserPage.vue'),
@@ -134,6 +139,18 @@ const router = createRouter({
       path: '/admin/approver2-config',
       name: 'Approver2Config',
       component: () => import('@/pages/Approver2ConfigPage.vue'),
+      meta: { requiresAuth: true, requiresUserManagement: true },
+    },
+    {
+      path: '/admin/pettycash-budget',
+      name: 'PettyCashBudget',
+      component: () => import('@/pages/PettyCashBudgetPage.vue'),
+      meta: { requiresAuth: true, requiresUserManagement: true },
+    },
+    {
+      path: '/admin/completion-notify',
+      name: 'CompletionNotify',
+      component: () => import('@/pages/CompletionNotifyPage.vue'),
       meta: { requiresAuth: true, requiresUserManagement: true },
     },
     {

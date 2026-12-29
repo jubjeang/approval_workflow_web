@@ -56,6 +56,40 @@ export const resolveTemplateKey = (docType) => {
 
 export const getTemplateForDocType = (docType) => reportTemplates[resolveTemplateKey(docType)] || null
 
+// Petty Cash and Petty Cash Settlement are unrelated by DocType.Id (added at
+// different times) so they don't naturally land next to each other in a
+// "Type" filter list. This nudges Settlement to sit right after Petty Cash
+// without disturbing every other entry's relative order.
+export const groupPettyCashDocTypes = (items = [], getName = (item) => item) => {
+  const list = [...items]
+  const settlementIndex = list.findIndex((item) => resolveTemplateKey(getName(item)) === 'pettycashsettlement')
+  if (settlementIndex === -1) return list
+
+  const [settlement] = list.splice(settlementIndex, 1)
+  const pettyCashIndex = list.findIndex((item) => resolveTemplateKey(getName(item)) === 'pettycash')
+  if (pettyCashIndex === -1) {
+    list.splice(settlementIndex, 0, settlement)
+    return list
+  }
+
+  list.splice(pettyCashIndex + 1, 0, settlement)
+  return list
+}
+
+const docTypeSortWeight = (docTypeName) => (resolveTemplateKey(docTypeName) === 'freeform' ? 0 : 1)
+
+// Single source of truth for how doc types are ordered wherever they're
+// listed (My List / Pending Approvals / Template "Type" filters, the Create
+// Document picker) - Free Form first, then everything else in its original
+// DocType.Id order, with Petty Cash Settlement grouped next to Petty Cash.
+// Every caller must go through this so the three pages can't drift apart.
+export const sortDocTypesForDisplay = (items = [], getName = (item) => item) => {
+  const sorted = [...items].sort(
+    (a, b) => docTypeSortWeight(getName(a)) - docTypeSortWeight(getName(b))
+  )
+  return groupPettyCashDocTypes(sorted, getName)
+}
+
 const ensureCell = (sheet, address) => {
   if (!sheet[address]) sheet[address] = { t: 's', v: '' }
   return sheet[address]
@@ -1855,16 +1889,19 @@ const pettyCashSettlementReportHtml = (detail) => {
           <col style="width:11.75%"/><col style="width:11.75%"/><col style="width:11.75%"/><col style="width:11.75%"/>
         </colgroup>
         <tbody>
-          <tr><td colspan="8" class="pcs-company">Guardforce Cash Solutions Security (Thailand) Company Limited</td></tr>
-          <tr><td colspan="8" class="pcs-title">Summary Petty Cash</td></tr>
-          <tr><td colspan="8" class="pcs-subtitle">รายงานเบิกเงินสดย่อย</td></tr>
+          <tr>
+            <td rowspan="3" colspan="2" class="pcs-logo-cell"><img src="${gfcsReportLogoUrl}" alt="GFCS" class="pcs-logo"/></td>
+            <td colspan="6" class="pcs-company">Guardforce Cash Solutions Security (Thailand) Company Limited</td>
+          </tr>
+          <tr><td colspan="6" class="pcs-title">Summary Petty Cash</td></tr>
+          <tr><td colspan="6" class="pcs-subtitle">รายงานเบิกเงินสดย่อย</td></tr>
           <tr class="pcs-tiny"><td colspan="8"></td></tr>
           <tr>
-            <td colspan="5" class="pcs-period">For the period of &nbsp;${escapeHtml(values.requestDate)}</td>
+            <td colspan="5" class="pcs-nb"></td>
             <td colspan="3" class="pcs-headerbox">PC No.&nbsp; ${escapeHtml(values.docNo)}</td>
           </tr>
           <tr>
-            <td colspan="5" class="pcs-nb"></td>
+            <td colspan="5" class="pcs-period">For the period of &nbsp;${escapeHtml(values.requestDate)}</td>
             <td colspan="3" class="pcs-headerbox">Department :&nbsp; ${escapeHtml(values.department)}</td>
           </tr>
           <tr>
@@ -3229,6 +3266,8 @@ export const buildReportPrintDocument = (contentHtml, title = 'Report') => `
       .pcs-report { width: 190mm; font-family: Arial, Tahoma, sans-serif; font-size: 8.5px; line-height: 1.25; color: #000; background: #fff; padding: 4mm; box-sizing: border-box; }
       .pcs-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
       .pcs-table td { border: 1px solid #555 !important; padding: 1mm 1.5mm; vertical-align: middle; overflow-wrap: anywhere; }
+      .pcs-table td.pcs-logo-cell { text-align: center; vertical-align: middle; border: none !important; }
+      .pcs-logo { max-height: 9mm; max-width: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
       .pcs-table td.pcs-company { text-align: center; font-size: 11px; font-weight: bold; color: #0070C0; border: none !important; }
       .pcs-table td.pcs-title { text-align: center; font-size: 12px; font-weight: bold; border: none !important; }
       .pcs-table td.pcs-subtitle { text-align: center; font-size: 10px; font-weight: bold; border: none !important; }

@@ -68,7 +68,7 @@ const englishManual = {
         'When a document is submitted, the system determines the required approval steps from the document type, requester department, configured roles, and total amount.',
       bullets: [
         'Approval steps are processed in sequence. A later step becomes active only after the previous step is approved.',
-        'Higher total amounts can require additional approval levels such as Director, CEO, CFO, F&A Manager, or Admin Approval.',
+        'Higher total amounts can require additional approval levels such as Director, CEO, CFO, F&A Manager, or Admin.',
         'Approvers are mapped by workflow role and department. Returned documents are remapped when the requester submits the revised document again.',
         'Approver2 is controlled by branch and department configuration. A branch-department scope must be enabled for Approver2 and must have at least one active Approver2 user from the same branch and department assigned.',
         'If multiple approvers are assigned to the same step level, the system records the acting approver and can skip the remaining approvers at that same level when appropriate.',
@@ -313,7 +313,7 @@ const englishManual = {
       bullets: [
         'Only users who currently have the Approver2 role and belong to the same branch and department can be selected.',
         'If a branch-department scope is enabled but no Approver2 user is assigned, new submissions for that scope are blocked with a configuration error so the workflow does not start with a missing approver.',
-        'This setting affects only the Approver2 step. Approver, Director, CEO, CFO, F&A Manager, Admin Approval, and other workflow roles keep their existing routing rules.',
+        'This setting affects only the Approver2 step. Approver, Director, CEO, CFO, F&A Manager, Admin, and other workflow roles keep their existing routing rules.',
         'Drafts or returned documents use the latest configuration when submitted again. Documents already in progress keep their current generated approval steps.',
       ],
     },
@@ -379,7 +379,7 @@ const thaiManual = {
         'เมื่อส่งเอกสารเข้าระบบ ระบบจะกำหนดขั้นตอนอนุมัติจากประเภทเอกสาร แผนกของผู้ขอ บทบาทผู้อนุมัติ และยอดเงินรวมของเอกสาร',
       bullets: [
         'ขั้นตอนอนุมัติทำงานตามลำดับ ขั้นตอนถัดไปจะเริ่มทำงานเมื่อขั้นตอนก่อนหน้าอนุมัติแล้ว',
-        'ยอดเงินที่สูงขึ้นอาจต้องผ่านระดับอนุมัติเพิ่ม เช่น Director, CEO, CFO, F&A Manager หรือ Admin Approval',
+        'ยอดเงินที่สูงขึ้นอาจต้องผ่านระดับอนุมัติเพิ่ม เช่น Director, CEO, CFO, F&A Manager หรือ Admin',
         'ระบบ map ผู้อนุมัติตาม workflow role และ department และจะ map ใหม่เมื่อเอกสารที่ถูกส่งคืนถูก submit อีกครั้ง',
         'กรณีมีผู้อนุมัติหลายคนในระดับเดียวกัน ระบบบันทึกผู้ที่ดำเนินการจริง และสามารถข้ามผู้อนุมัติคนอื่นในระดับเดียวกันได้ตาม workflow',
       ],
@@ -623,7 +623,7 @@ const thaiManual = {
       bullets: [
         'ระบบจะแสดงให้เลือกเฉพาะผู้ใช้ที่ยัง active มี role Approver2 และอยู่สาขา/แผนกเดียวกับ scope ที่กำลังตั้งค่า',
         'ถ้าเปิดใช้ Approver2 ให้สาขาและแผนกแล้ว แต่ยังไม่กำหนดผู้อนุมัติ Approver2 ระบบจะไม่ให้เริ่ม workflow ใหม่ของ scope นั้น เพื่อป้องกันขั้นตอนอนุมัติที่ไม่มีผู้รับผิดชอบ',
-        'การตั้งค่านี้มีผลเฉพาะขั้นตอน Approver2 เท่านั้น ไม่กระทบ role Approver, Director, CEO, CFO, F&A Manager, Admin Approval หรือ role อื่น ๆ',
+        'การตั้งค่านี้มีผลเฉพาะขั้นตอน Approver2 เท่านั้น ไม่กระทบ role Approver, Director, CEO, CFO, F&A Manager, Admin หรือ role อื่น ๆ',
         'เอกสาร Draft หรือ Returned จะใช้ค่าตั้งค่าล่าสุดเมื่อ submit ใหม่ ส่วนเอกสารที่อยู่ระหว่างดำเนินการแล้วจะยังใช้ approval steps ที่สร้างไว้เดิม',
       ],
     },
@@ -662,13 +662,13 @@ englishManual.sections.push(
     bullets: [
       'Only Free Form and LAR are currently enabled for selection. The other document type cards below are shown for reference but appear greyed out and cannot be clicked; contact an administrator if a disabled type must be re-enabled.',
       'Free Form: records urgency, subject, recipients, CC users, and rich-text details for requests that do not use a fixed financial form.',
-      'LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report.',
+      'LAR (Lease Appropriation Request): records lease appropriation details and produces the matching LAR report. Lease Period (a whole number plus Month or Year) is required and sits above Compare No. Approval order: Document Creator, Department Head, Verify1, Verify2, Financial Controller, MD, CFO, CEO. After the final approval the Admin is emailed to issue the PO (notification only, no approval needed). CFO and CEO remain amount-conditional.',
       'Advance: records an advance payment request, including the required date and advance-specific information. (Currently disabled in the picker.)',
       'Advanced Settlement: selects an approved advance reference, shows the advanced amount, and records dated expense lines, VAT, withholding tax, and the amount to return. (Currently disabled in the picker.)',
       'Petty Cash: records petty-cash reimbursement lines; VAT is not added by the standard VAT calculation. (Currently disabled in the picker.)',
       'Petty Cash Settlement: records the fixed list of expense categories with A/C codes; each row\'s amount before VAT, VAT 7%, and withholding tax (3%/5%) are entered manually, and the net paid amount is calculated automatically. Has no Account Number field.',
       'CAR (Capital Appropriation Request): records capital expenditure details and cost-sheet allocation when applicable. (Currently disabled in the picker.)',
-      'DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information. (Currently disabled in the picker.)',
+      'DAR (Disposal Appropriation Request): records asset class plus original/revaluation cost, accumulated depreciation, and net book value information. Approval order: Document Creator, Department Head, Verify1, Verify2, Verify3, Financial Controller, MD, CFO, CEO. After the final approval the Admin department is emailed to proceed with the asset sale (notification only, no approval needed). CFO remains amount-conditional. (Currently disabled in the picker.)',
       'NONCAP: records non-capital expenditure details and the relevant cost-sheet allocation. (Currently disabled in the picker.)',
       'Compare Form: records multiple vendors, item prices, totals, price variance, commercial terms, and procurement comments. (Currently disabled in the picker.)',
       'Which document types are enabled is a system configuration setting and can change; the on-screen picker always reflects the current setting.',
@@ -764,13 +764,13 @@ thaiManual.sections.push(
     bullets: [
       'ปัจจุบันเปิดให้เลือกได้เฉพาะ Free Form และ LAR เท่านั้น ส่วนประเภทเอกสารอื่นด้านล่างจะแสดงไว้เพื่อดูข้อมูลแต่การ์ดจะถูกทำให้จางลงและกดเลือกไม่ได้ หากต้องการเปิดใช้งานประเภทที่ถูกปิดไว้ ให้ติดต่อผู้ดูแลระบบ',
       'Free Form: บันทึกความเร่งด่วน เรื่อง ผู้รับ ผู้รับสำเนา และรายละเอียดแบบ Rich Text สำหรับคำขอที่ไม่ใช้แบบฟอร์มการเงินตายตัว',
-      'LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR',
+      'LAR (Lease Appropriation Request): บันทึกรายละเอียดคำขอเช่าและสร้างรายงานในรูปแบบ LAR ต้องกรอก Lease Period (ตัวเลขและเลือก Month หรือ Year) เหนือช่อง Compare No. ลำดับอนุมัติ: Document Creator, Department Head, Verify1, Verify2, Financial Controller, MD, CFO, CEO เมื่ออนุมัติครบระบบส่งอีเมลแจ้ง Admin เพื่อออก PO (แจ้งเฉยๆ ไม่ต้องกดอนุมัติ) โดย CFO และ CEO ยังคงเงื่อนไขตามจำนวนเงินเดิม',
       'Advance: บันทึกคำขอเงินทดรอง รวมถึงวันที่ต้องการใช้เงินและข้อมูลเฉพาะของเงินทดรอง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'Advanced Settlement: เลือกเลขที่ Advance ที่อนุมัติแล้ว แสดงยอดเงินทดรอง และบันทึกรายการค่าใช้จ่ายตามวันที่ VAT ภาษีหัก ณ ที่จ่าย และยอดเงินคงเหลือที่ต้องคืน (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'Petty Cash: บันทึกรายการเบิกเงินสดย่อย โดยการคำนวณมาตรฐานจะไม่บวก VAT เพิ่ม (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'Petty Cash Settlement: บันทึกรายการค่าใช้จ่ายตามหมวดหมู่ที่กำหนดไว้ล่วงหน้าพร้อมรหัสบัญชี (A/C Code) โดยกรอกยอดก่อน VAT, VAT 7% และภาษีหัก ณ ที่จ่าย (3%/5%) เองในแต่ละแถว ระบบจะคำนวณยอดจ่ายสุทธิให้อัตโนมัติ และไม่มีช่องเลขที่บัญชี',
       'CAR (Capital Appropriation Request): บันทึกรายละเอียดค่าใช้จ่ายลงทุนและการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
-      'DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
+      'DAR (Disposal Appropriation Request): บันทึก Asset Class, ราคาทุนเดิม/ส่วนตีราคา, ค่าเสื่อมราคาสะสม และมูลค่าตามบัญชีสุทธิ ลำดับอนุมัติ: Document Creator, Department Head, Verify1, Verify2, Verify3, Financial Controller, MD, CFO, CEO เมื่ออนุมัติครบระบบส่งอีเมลแจ้ง Admin เพื่อดำเนินการขายทรัพย์สินต่อ (แจ้งเฉยๆ ไม่ต้องกดอนุมัติ) โดย CFO ยังคงเงื่อนไขตามจำนวนเงินเดิม (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'NONCAP: บันทึกค่าใช้จ่ายที่ไม่เป็นสินทรัพย์และการกระจาย Cost Sheet ที่เกี่ยวข้อง (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'Compare Form: เปรียบเทียบผู้ขายหลายราย ราคาและยอดรวมแต่ละรายการ เปอร์เซ็นต์ส่วนต่างราคา เงื่อนไขทางการค้า และความเห็นฝ่ายจัดซื้อ (ปัจจุบันปิดใช้งานในหน้าเลือกประเภทเอกสาร)',
       'ประเภทเอกสารที่เปิดใช้งานเป็นค่าที่ตั้งค่าได้ในระบบและอาจเปลี่ยนแปลงได้ หน้าเลือกประเภทเอกสารจะแสดงตามค่าที่ตั้งไว้ล่าสุดเสมอ',
@@ -894,7 +894,7 @@ englishManual.sections.push(
       'For Free Form, set Urgency, Subject, one to four ordered Approvers, optional CC recipients, and formatted Details.',
       'Ad-hoc Free Form approvers can see Pending Approvals and open assigned work even without the general Approver role.',
       'Save the template. When reusing it, review current dates, amounts, recipients, attachments, and business details before Submit.',
-      'For LAR/CAR/PAR, final Admin Approval requires PO Number. The final approver enters it in the approval dialog; the requester field is read-only.',
+      'For LAR/CAR/PAR, the final Admin step requires PO Number. The final approver enters it in the approval dialog; the requester field is read-only.',
     ],
     image: shots.templateDocumentTypePicker,
     caption: 'Figure 24. Document-type selection before creating a template',
@@ -943,7 +943,7 @@ thaiManual.sections.push(
       'สำหรับ Free Form ให้กำหนด Urgency, Subject, ผู้อนุมัติเรียงลำดับ 1-4 คน, CC (ถ้ามี) และ Details แบบ Rich Text',
       'ผู้อนุมัติ Free Form แบบเฉพาะกิจเห็น Pending Approvals และเปิดงานที่ได้รับได้ แม้ไม่มี Role Approver ทั่วไป',
       'บันทึก Template และเมื่อนำมาใช้ต้องตรวจวันที่ ยอดเงิน ผู้รับ ไฟล์แนบ และข้อมูลธุรกิจปัจจุบันก่อน Submit',
-      'สำหรับ LAR/CAR/PAR ขั้น Admin Approval สุดท้ายบังคับ PO Number โดยผู้อนุมัติสุดท้ายเป็นผู้กรอก ส่วนช่องของผู้ขออ่านอย่างเดียว',
+      'สำหรับ LAR/CAR/PAR ขั้น Admin สุดท้ายบังคับ PO Number โดยผู้อนุมัติสุดท้ายเป็นผู้กรอก ส่วนช่องของผู้ขออ่านอย่างเดียว',
     ],
     image: shots.templateDocumentTypePicker,
     caption: 'รูปที่ 24 หน้าเลือกประเภทเอกสารก่อนสร้าง Template',
@@ -955,6 +955,191 @@ thaiManual.sections.push(
     caption: 'รูปที่ 25 Free Form Template พร้อมผู้อนุมัติตามลำดับ CC และ Rich Text',
   }
 )
+
+englishManual.sections.push(
+  {
+    title: '31. Petty Cash Settlement: Creating and Editing a Document',
+    intro:
+      'Petty Cash Settlement is a dedicated settlement form. It uses controlled expense categories and a department-specific per-document budget instead of the standard project, account-number, and generic item layout.',
+    steps: [
+      'Click Create Document, choose Petty Cash Settlement, and confirm the requester department shown by the system.',
+      'Enter the settlement header information and complete each applicable fixed expense category. The form supplies the Thai/English category name and A/C Code from the category master.',
+      'For an expense that does not match a fixed category, add an Other row and enter both the description and A/C Code.',
+      'For every used row, enter Amount Before VAT, VAT Amount, and WHT Amount. The system calculates Net Amount and the document totals.',
+      'Check Budget Remaining. It equals the requester department budget minus the total Net Amount. A negative value is highlighted and submission is blocked.',
+      'Save as Draft when information is incomplete, or Submit to start the approval workflow. A returned document can be opened from My List, corrected, and resubmitted.',
+    ],
+    bullets: [
+      'The default department budget is THB 10,000 unless an administrator has configured another amount.',
+      'The budget applies independently to each document; it is not a monthly or cumulative balance.',
+      'Fixed master rows cannot be deleted. User-added Other rows can be added or removed before saving.',
+      'Petty Cash Settlement does not display Project Title Description or Account Number.',
+      'Decimal inputs reject invalid characters and numeric spinner controls are hidden to reduce accidental value changes.',
+    ],
+  },
+  {
+    title: '32. Petty Cash Settlement: Detail, Approval, History, and Budget Administration',
+    intro:
+      'The same settlement lines, totals, department budget, and remaining amount are used throughout the document life cycle so requesters, approvers, and administrators review the same figures.',
+    bullets: [
+      'My List detail and edit windows load the saved settlement rows and current requester-department budget.',
+      'Dashboard, Pending Approvals, Approval Detail, public email approval, and History Detail show the settlement table and calculated totals in read-only mode.',
+      'Budget Remaining is green when within budget and red when the net total exceeds the configured cap.',
+      'Approvers must review the expense category, A/C Code, amount before VAT, VAT, WHT, net amount, attachments, approval flow, and prior action remarks before acting.',
+      'Admin users can open Petty Cash Budget, search active departments, edit Budget Amount, and save one department at a time. The saved value applies to newly validated and reopened documents for that department.',
+      'The server validates the budget again when settlement rows are saved; changing browser data cannot bypass the cap.',
+    ],
+  },
+  {
+    title: '33. Updated Fields, Calculations, Templates, and Reports',
+    bullets: [
+      'Vendor Name is stored with supported documents and templates and is restored when a template is reused.',
+      'Each standard financial item stores Tax Type. VAT is calculated only for rows marked VAT, using quantity multiplied by price multiplied by the configured VAT rate.',
+      'The backend recalculates VAT and ignores a client-supplied VAT amount. WHT is no longer collected in the standard item editor and is saved as zero there; settlement-specific WHT remains part of Petty Cash Settlement.',
+      'The NONCAP printable report now uses the shortened sequence: purpose, item detail, total amount, and requester/signature information. Removed supporting-document questions are no longer printed.',
+      'Requester and approved-step eSignatures are loaded into supported reports. A missing signature leaves the report cell blank without blocking the workflow.',
+      'The role previously displayed as Accounting Manager is now displayed as F&A Manager in workflow labels, templates, reports, email content, and user-facing pages.',
+      'My List and acted-on history use a rolling three-month window for performance. Pending approvals remain visible without that date cutoff.',
+    ],
+  },
+  {
+    title: '34. Email and Workflow Notification Changes',
+    bullets: [
+      'After submission, the active approver receives a waiting-for-approval email containing the document identity and secure action link.',
+      'A Free Form document marked Urgent adds an [URGENT] marker to the waiting-for-approval email subject.',
+      'Overdue pending steps can receive reminder email after the configured threshold. A daily claim record prevents duplicate reminders for the same step and approver.',
+      'Approve advances the workflow and notifies the next responsible party; Return sends the document back for correction with the entered remark; Reject closes the approval route according to workflow rules.',
+      'Free Form acknowledgement email remains separate from approval. CC recipients receive information but do not become approval steps unless explicitly selected as ordered approvers.',
+      'Email and public-link pages use the same current labels, including Financial Controller, and the same document-specific detail layout used by authenticated pages.',
+    ],
+  },
+  {
+    title: '35. Technical Reference: Frontend and Backend',
+    bullets: [
+      'Frontend pages involved: ApprovalList.vue (create, edit, detail, resubmit), TemplatePage.vue (template form), MainPage.vue (dashboard detail/history), WaitingApprovalList.vue (pending detail), ApproveView.vue (public approval), PettyCashBudgetPage.vue (admin budgets), ReportView.vue/reportTemplate.js (print/PDF/Excel), SideMenu.vue, and router/index.js.',
+      'Main settlement APIs: GET /api/pettycash-settlement/categories, GET /api/pettycash-settlement/budget, GET and PUT /api/approvals/:id/pettycash-settlement-items, and GET /api/approvals/:id/pettycash-settlement-budget.',
+      'Admin budget APIs: GET /api/admin/pettycash-settlement-budgets and PUT /api/admin/pettycash-settlement-budgets/:department_id. They require authentication and Admin/user-management authorization.',
+      'The backend converts settlement rows to XML for transactional replacement, resolves the requester department for budget checks, and returns settlement items with approval workflow detail.',
+      'Workflow initialization uses a transaction-scoped application lock per document to prevent duplicate steps when concurrent submit or resubmit requests occur.',
+    ],
+  },
+  {
+    title: '36. Technical Reference: Database Tables, Views, and Stored Procedures',
+    bullets: [
+      'Tables: ApprovalDocuments (including VendorName), ApprovalItems (including TaxType), ApprovalTemplates (including VendorName), PettyCashSettlementCategories, ApprovalPettyCashSettlementItems, PettyCashSettlementDepartmentBudgets, ApprovalUserSignatures, doc_approval_steps, doc_approval_actions, and ApprovalStepReminderLog.',
+      'Views: v_ApprovalTemplates exposes VendorName and template totals; existing approval list/detail views continue to supply document and workflow data as defined by their migrations.',
+      'Petty Cash Settlement procedures: sp_GetPettyCashSettlementCategories, sp_GetApprovalPettyCashSettlementItems, sp_SaveApprovalPettyCashSettlementItems, sp_GetPettyCashSettlementDepartmentBudgets, and sp_UpsertPettyCashSettlementDepartmentBudget.',
+      'Document/template procedures updated by the form redesign: sp_AddApprovalWithItems, sp_AddApprovalItem, sp_UpdateApprovalFull, sp_GetApprovalWorkflowDetail, and sp_SaveApprovalTemplate.',
+      'Workflow and notification procedures include sp_CreateDocApprovalSteps, sp_RemapDocumentApprovers, sp_GetOverdueApprovalSteps, and sp_ClaimApprovalStepReminder.',
+      'Operational migrations also add the Petty Cash Settlement document type and document-number prefix, configure its workflow, rename Accounting Manager to F&A Manager, remove the Manual Review prefix, normalize waiting status labels, deduplicate active-user lists, and apply the My List three-month window.',
+    ],
+  },
+  {
+    title: '37. End-to-End Verification Checklist',
+    steps: [
+      'Create and save a draft for every enabled document type; reopen it and verify all header fields, type-specific fields, items, tax values, attachments, and totals.',
+      'Create and reuse a template; confirm Vendor Name, item values, Free Form routing, and document-specific fields are restored correctly.',
+      'Submit, open the assigned Pending Approval, compare detail values with the requester page, then test Return and resubmit before testing final approval.',
+      'For Petty Cash Settlement, test an amount within budget and an amount over budget, then verify create, edit, detail, dashboard, pending, email-link approval, history, and report displays.',
+      'Verify notification recipients, [URGENT] subject behavior, reminder deduplication, action remarks, next-step routing, and final status.',
+      'Verify database rows, view results, stored-procedure outputs, eSignatures, application logs, and downloadable report/Excel values against the screen.',
+    ],
+  }
+)
+
+thaiManual.sections.push(
+  {
+    title: '31. Petty Cash Settlement: การสร้างและแก้ไขเอกสาร',
+    intro: 'Petty Cash Settlement เป็นฟอร์มเคลียร์เงินสดย่อยโดยเฉพาะ ใช้หมวดค่าใช้จ่ายมาตรฐานและวงเงินต่อเอกสารตามแผนก แทนช่อง Project, Account Number และตารางรายการแบบทั่วไป',
+    steps: [
+      'กด Create Document เลือก Petty Cash Settlement และตรวจสอบแผนกของผู้ขอที่ระบบแสดง',
+      'กรอกข้อมูลส่วนหัว แล้วกรอกเฉพาะหมวดค่าใช้จ่ายที่ใช้ ระบบดึงชื่อหมวดภาษาไทย/อังกฤษและ A/C Code จากข้อมูลหลัก',
+      'หากไม่ตรงกับหมวดมาตรฐาน ให้เพิ่มแถว Other แล้วกรอกรายละเอียดและ A/C Code',
+      'กรอก Amount Before VAT, VAT Amount และ WHT Amount ของแต่ละแถว ระบบคำนวณ Net Amount และยอดรวมเอกสาร',
+      'ตรวจ Budget Remaining ซึ่งคำนวณจากวงเงินแผนกลบด้วย Net Amount รวม หากติดลบระบบแสดงสีแดงและไม่อนุญาตให้ Submit',
+      'เลือก Save Draft หากข้อมูลยังไม่ครบ หรือ Submit เพื่อเริ่ม Workflow เอกสาร Returned สามารถเปิดจาก My List เพื่อแก้ไขและส่งใหม่',
+    ],
+    bullets: [
+      'วงเงินเริ่มต้นของแต่ละแผนกคือ 10,000 บาท เว้นแต่ผู้ดูแลระบบกำหนดค่าอื่น',
+      'วงเงินเป็นเพดานแยกต่อเอกสาร ไม่ใช่วงเงินสะสมหรือวงเงินรายเดือน',
+      'แถวมาตรฐานลบไม่ได้ ส่วนแถว Other ที่ผู้ใช้เพิ่มสามารถเพิ่มหรือลบก่อนบันทึกได้',
+      'Petty Cash Settlement ไม่แสดง Project Title Description และ Account Number',
+      'ช่องตัวเลขป้องกันอักขระทศนิยมที่ไม่ถูกต้องและซ่อนปุ่ม spinner เพื่อลดการเปลี่ยนค่าโดยไม่ตั้งใจ',
+    ],
+  },
+  {
+    title: '32. Petty Cash Settlement: Detail, Approve, History และการตั้งค่าวงเงิน',
+    intro: 'ระบบใช้รายการ ยอดรวม วงเงินแผนก และยอดคงเหลือชุดเดียวกันตลอดวงจรเอกสาร เพื่อให้ผู้ขอ ผู้อนุมัติ และผู้ดูแลตรวจสอบตัวเลขตรงกัน',
+    bullets: [
+      'หน้าต่าง Detail/Edit ใน My List โหลดรายการที่บันทึกและวงเงินปัจจุบันของแผนกผู้ขอ',
+      'Dashboard, Pending Approvals, Approval Detail, หน้าอนุมัติจากลิงก์อีเมล และ History Detail แสดงตาราง Settlement และยอดรวมแบบอ่านอย่างเดียว',
+      'Budget Remaining แสดงสีเขียวเมื่อไม่เกินวงเงิน และสีแดงเมื่อ Net Amount รวมเกินเพดาน',
+      'ก่อนดำเนินการ ผู้อนุมัติต้องตรวจหมวดค่าใช้จ่าย A/C Code ยอดก่อน VAT, VAT, WHT, Net Amount, ไฟล์แนบ, Approval Flow และหมายเหตุการดำเนินการก่อนหน้า',
+      'Admin เปิดเมนู Petty Cash Budget เพื่อค้นหาแผนกที่ Active แก้ Budget Amount และบันทึกทีละแผนก',
+      'Backend ตรวจวงเงินซ้ำขณะบันทึกรายการ จึงไม่สามารถแก้ข้อมูลใน Browser เพื่อข้ามเพดานวงเงินได้',
+    ],
+  },
+  {
+    title: '33. ฟิลด์ การคำนวณ Template และ Report ที่ปรับปรุง',
+    bullets: [
+      'Vendor Name ถูกเก็บในเอกสารและ Template ที่รองรับ และถูกเติมกลับเมื่อนำ Template มาใช้',
+      'รายการการเงินทั่วไปเก็บ Tax Type รายบรรทัด ระบบคิด VAT เฉพาะแถวที่เลือก VAT จาก Qty x Price x อัตรา VAT',
+      'Backend คำนวณ VAT ใหม่และไม่เชื่อยอด VAT ที่ส่งจาก Client ส่วน WHT ในตารางรายการทั่วไปถูกตัดออกและบันทึกเป็นศูนย์ แต่ WHT เฉพาะ Petty Cash Settlement ยังคงใช้งาน',
+      'รายงาน NONCAP เปลี่ยนเป็นลำดับย่อ ได้แก่ วัตถุประสงค์ รายละเอียดรายการ ยอดรวม และข้อมูลผู้ขอ/ลายเซ็น โดยตัดคำถามเอกสารประกอบเดิมออก',
+      'รายงานที่รองรับแสดง eSignature ของผู้ขอและขั้นตอนที่ Approved หากไม่มีลายเซ็นช่องจะว่างและไม่ขัดขวาง Workflow',
+      'ชื่อบทบาท Accounting Manager เปลี่ยนเป็น F&A Manager ใน Workflow, Template, Report, Email และหน้าจอผู้ใช้',
+      'My List และประวัติที่ดำเนินการแล้วแสดงข้อมูลย้อนหลังแบบ rolling 3 เดือนเพื่อประสิทธิภาพ ส่วน Pending Approvals ไม่มีการตัดตามช่วงเวลาดังกล่าว',
+    ],
+  },
+  {
+    title: '34. การเปลี่ยนแปลง Email และ Workflow Notification',
+    bullets: [
+      'หลัง Submit ผู้อนุมัติขั้นตอนที่ Active ได้รับอีเมล Waiting for Approval พร้อมข้อมูลเอกสารและลิงก์ดำเนินการที่ปลอดภัย',
+      'Free Form ที่เลือก Urgent จะเพิ่ม [URGENT] ใน Subject ของอีเมลรออนุมัติ',
+      'ขั้นตอน Pending ที่เกินเวลาที่ตั้งค่าไว้สามารถได้รับ Reminder โดยระบบบันทึกการ claim รายวันเพื่อไม่ส่งซ้ำให้ step และ approver เดิม',
+      'Approve ส่งต่อ Workflow และแจ้งผู้รับผิดชอบถัดไป Return ส่งคืนผู้ขอพร้อมหมายเหตุ และ Reject ปิดเส้นทางตามกฎ Workflow',
+      'อีเมล Acknowledgement ของ Free Form แยกจากการอนุมัติ ผู้รับ CC เป็นผู้รับข้อมูลและไม่กลายเป็น approval step เว้นแต่ถูกเลือกเป็น Approver ตามลำดับ',
+      'เนื้อหาอีเมลและหน้าลิงก์สาธารณะใช้ชื่อบทบาทล่าสุด เช่น Financial Controller และใช้รูปแบบรายละเอียดเฉพาะประเภทเอกสารเช่นเดียวกับหน้าที่ Login แล้ว',
+    ],
+  },
+  {
+    title: '35. ภาคผนวกเทคนิค: Frontend และ Backend',
+    bullets: [
+      'Frontend ที่เกี่ยวข้อง: ApprovalList.vue (Create/Edit/Detail/Resubmit), TemplatePage.vue, MainPage.vue, WaitingApprovalList.vue, ApproveView.vue, PettyCashBudgetPage.vue, ReportView.vue/reportTemplate.js, SideMenu.vue และ router/index.js',
+      'API หลักของ Settlement: GET /api/pettycash-settlement/categories, GET /api/pettycash-settlement/budget, GET/PUT /api/approvals/:id/pettycash-settlement-items และ GET /api/approvals/:id/pettycash-settlement-budget',
+      'API วงเงิน Admin: GET /api/admin/pettycash-settlement-budgets และ PUT /api/admin/pettycash-settlement-budgets/:department_id ต้องผ่าน Authentication และสิทธิ์ Admin/User Management',
+      'Backend แปลงรายการเป็น XML เพื่อ replace ภายใน transaction ตรวจแผนกผู้ขอและวงเงิน และรวมรายการ Settlement ในข้อมูล Workflow Detail',
+      'การสร้าง Workflow ใช้ transaction-scoped application lock แยกตามเอกสาร เพื่อป้องกัน approval steps ซ้ำจากการ Submit/Resubmit พร้อมกัน',
+    ],
+  },
+  {
+    title: '36. ภาคผนวกเทคนิค: Database Table, View และ Stored Procedure',
+    bullets: [
+      'Table: ApprovalDocuments (VendorName), ApprovalItems (TaxType), ApprovalTemplates (VendorName), PettyCashSettlementCategories, ApprovalPettyCashSettlementItems, PettyCashSettlementDepartmentBudgets, ApprovalUserSignatures, doc_approval_steps, doc_approval_actions และ ApprovalStepReminderLog',
+      'View: v_ApprovalTemplates แสดง VendorName และยอดรวม Template ส่วน View รายการ/รายละเอียดเดิมยังทำหน้าที่ส่งข้อมูลเอกสารและ Workflow ตาม Migration ที่เกี่ยวข้อง',
+      'Stored Procedure ของ Petty Cash Settlement: sp_GetPettyCashSettlementCategories, sp_GetApprovalPettyCashSettlementItems, sp_SaveApprovalPettyCashSettlementItems, sp_GetPettyCashSettlementDepartmentBudgets และ sp_UpsertPettyCashSettlementDepartmentBudget',
+      'Stored Procedure เอกสาร/Template ที่ปรับจาก Form Redesign: sp_AddApprovalWithItems, sp_AddApprovalItem, sp_UpdateApprovalFull, sp_GetApprovalWorkflowDetail และ sp_SaveApprovalTemplate',
+      'Stored Procedure ด้าน Workflow/Notification: sp_CreateDocApprovalSteps, sp_RemapDocumentApprovers, sp_GetOverdueApprovalSteps และ sp_ClaimApprovalStepReminder',
+      'Migration ล่าสุดยังเพิ่ม DocType/DocNo Prefix/Workflow ของ Petty Cash Settlement, เปลี่ยน Accounting Manager เป็น F&A Manager, ตัดคำว่า Manual Review, ปรับสถานะรออนุมัติ, ตัดผู้ใช้ Active ซ้ำ และจำกัด My List ย้อนหลัง 3 เดือน',
+    ],
+  },
+  {
+    title: '37. Checklist ตรวจสอบแบบ End-to-End',
+    steps: [
+      'สร้างและ Save Draft ทุก DocType ที่เปิดใช้ แล้วเปิดใหม่เพื่อตรวจ Header, ฟิลด์เฉพาะประเภท, รายการ, Tax, ไฟล์แนบ และยอดรวม',
+      'สร้างและนำ Template กลับมาใช้ ตรวจ Vendor Name, รายการ, เส้นทาง Free Form และฟิลด์เฉพาะประเภท',
+      'Submit แล้วเปิด Pending Approval เปรียบเทียบ Detail กับหน้าผู้ขอ ทดสอบ Return/Resubmit ก่อนทดสอบ Approve จนจบ',
+      'Petty Cash Settlement ต้องทดสอบทั้งยอดไม่เกินและเกินวงเงิน แล้วตรวจ Create, Edit, Detail, Dashboard, Pending, Email Link, History และ Report',
+      'ตรวจผู้รับอีเมล, [URGENT], การไม่ส่ง Reminder ซ้ำ, Remark, การส่งต่อ Step และสถานะสุดท้าย',
+      'ตรวจข้อมูล Table, View, Stored Procedure, eSignature, Application Log และค่าบน Report/Excel ให้ตรงกับหน้าจอ',
+    ],
+  }
+)
+
+// Sections 33-37 are internal implementation notes and are intentionally not
+// part of the user-facing manual or its downloadable Word documents.
+englishManual.sections.splice(32)
+thaiManual.sections.splice(32)
 
 export const manualContent = {
   th: thaiManual,
