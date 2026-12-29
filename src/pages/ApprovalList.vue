@@ -368,13 +368,14 @@
                         <template v-if="isDetailMode">
                           <button
                             v-if="form.compareFormRefNo"
-                            type="button"
+                            href="#"
+                            role="button"
                             class="compare-ref-link"
                             title="View Compare Form"
-                            @click="compareFormPopupDocNo = form.compareFormRefNo"
+                            @click.prevent="compareFormPopupDocNo = form.compareFormRefNo"
                           >
                             {{ form.compareFormRefNo }}
-                          </button>
+                          </a>
                           <span v-else class="settl-ref-text">-</span>
                         </template>
                         <template v-else>
@@ -2537,6 +2538,22 @@ const clearTemplateAppliedValues = () => {
     projectTitle: '',
     vendorName: '',
     bankAccountNo: '',
+    darCostOrig: '',
+    darCostReval: '',
+    darAdOrig: '',
+    darAdReval: '',
+    darCapital: '',
+    darLease: '',
+    darAssetClass: '',
+    darEstimatedLife: '',
+    noncapSupportJCS: false,
+    noncapSupportOther: false,
+    noncapSupportOtherText: '',
+    noncapDocPriceComparison: false,
+    noncapDocQuotation: false,
+    noncapDocSpecSheet: false,
+    noncapDocOther: false,
+    noncapDocOtherText: '',
   }
   items.value = [createItem()]
   settlementItems.value = [createSettlementItem()]
@@ -3359,6 +3376,31 @@ const applyTemplateDetail = (template) => {
     }
   })()
   if (meta.needDate) form.value.advanceNeedDate = meta.needDate
+
+  // NONCAP: the template stores the Support / Document check boxes in AdvanceMeta.
+  if (isNoncap.value) {
+    form.value.noncapSupportJCS = !!meta.supportJCS
+    form.value.noncapSupportOther = !!meta.supportOther
+    form.value.noncapSupportOtherText = meta.supportOtherText || ''
+    form.value.noncapDocPriceComparison = !!meta.docPriceComparison
+    form.value.noncapDocQuotation = !!meta.docQuotation
+    form.value.noncapDocSpecSheet = !!meta.docSpecSheet
+    form.value.noncapDocOther = !!meta.docOther
+    form.value.noncapDocOtherText = meta.docOtherText || ''
+  }
+
+  // DAR: the template stores the asset/cost figures in AdvanceMeta (see TemplatePage buildAdvanceMeta).
+  if (isDar.value) {
+    const darText = (v) => (v != null && v !== '' ? String(v) : '')
+    form.value.darCostOrig = darText(meta.darCostOrig)
+    form.value.darCostReval = darText(meta.darCostReval)
+    form.value.darAdOrig = darText(meta.darAdOrig)
+    form.value.darAdReval = darText(meta.darAdReval)
+    form.value.darCapital = darText(meta.darCapital)
+    form.value.darLease = darText(meta.darLease)
+    form.value.darAssetClass = meta.darAssetClass || ''
+    form.value.darEstimatedLife = darText(meta.darEstimatedLife)
+  }
   const csItems = meta.costSheetItems || []
   if (csItems.length) {
     costSheetRows.value = csItems.map((r) => ({
@@ -4931,6 +4973,14 @@ onMounted(async () => {
   gap: 4px;
   flex: 1;
 }
+.compare-ref-link {
+  color: #1a6fd6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.compare-ref-link:hover {
+  color: #0b4aa0;
+}
 .compare-ref-hint {
   font-size: 12px;
   color: #5d6f64;
@@ -5024,19 +5074,6 @@ onMounted(async () => {
 }
 .dar-totals-row .fw-bold {
   text-align: right;
-.compare-ref-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #1a6fd6;
-  text-decoration: underline;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-}
-.compare-ref-link:hover {
-  color: #0b4aa0;
-}
   padding-right: 8px;
 }
 .vat-check {
