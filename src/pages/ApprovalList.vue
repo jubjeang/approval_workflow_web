@@ -3,8 +3,14 @@
     <section class="page-shell">
       <div class="page-head">
         <div>
-          <h2 class="page-title">My List</h2>
-          <p class="page-subtitle">Showing documents you requested or participate in approving.</p>
+          <h2 class="page-title">{{ allMode ? 'All List' : 'My List' }}</h2>
+          <p class="page-subtitle">
+            {{
+              allMode
+                ? 'Read-only view of every submitted document in the company.'
+                : 'Showing documents you requested or participate in approving.'
+            }}
+          </p>
         </div>
         <div class="page-actions">
           <button
@@ -17,6 +23,7 @@
             {{ refreshing ? 'Refreshing...' : 'Refresh' }}
           </button>
           <button
+            v-if="!allMode"
             class="refresh-btn"
             @click="openModal()"
             :disabled="!canCreate"
@@ -117,6 +124,18 @@
                   sortOrder === 'asc' ? '↑' : '↓'
                 }}</span>
               </th>
+              <th v-if="allMode" @click="sortBy('RequesterName')">
+                Requester
+                <span class="sort-icon" v-if="sortKey === 'RequesterName'">{{
+                  sortOrder === 'asc' ? '↑' : '↓'
+                }}</span>
+              </th>
+              <th v-if="allMode" @click="sortBy('RequesterDepartment')">
+                Department
+                <span class="sort-icon" v-if="sortKey === 'RequesterDepartment'">{{
+                  sortOrder === 'asc' ? '↑' : '↓'
+                }}</span>
+              </th>
               <th @click="sortBy('TotalAmount')">
                 Total Amount
                 <span class="sort-icon" v-if="sortKey === 'TotalAmount'">{{
@@ -134,12 +153,14 @@
           </thead>
           <tbody>
             <tr v-if="paginatedRows.length === 0">
-              <td colspan="6" class="no-data">No data available</td>
+              <td :colspan="allMode ? 8 : 6" class="no-data">No data available</td>
             </tr>
             <tr v-for="row in paginatedRows" :key="row.Id" @click="openDetail(row)">
               <td>{{ row.DocNo || '-' }}</td>
               <td>{{ row.ProjectTitle || '-' }}</td>
               <td>{{ row.DocType || '-' }}</td>
+              <td v-if="allMode">{{ row.RequesterName || '-' }}</td>
+              <td v-if="allMode">{{ row.RequesterDepartment || '-' }}</td>
               <td class="text-right-amount">{{ formatNumber(row.TotalAmount) }}</td>
               <td>{{ displayApproveStatus(row.ApproveStatus) }}</td>
               <td class="action-col">
@@ -159,6 +180,7 @@
                   </svg>
                 </button>
                 <button
+                  v-if="!allMode"
                   class="icon-btn edit-btn"
                   @click.stop="editDoc(row)"
                   :disabled="row.DocStatus !== 'Draft'"
@@ -166,6 +188,7 @@
                   Edit
                 </button>
                 <button
+                  v-if="!allMode"
                   class="icon-btn delete-btn"
                   @click.stop="deleteDoc(row)"
                   :disabled="row.DocStatus !== 'Draft'"
@@ -1868,6 +1891,11 @@ const enabledDocTypeKeys = new Set(
 
 const router = useRouter()
 const route = useRoute()
+
+// All List (Admin / Secretary Director): same page, read only, every document in the company.
+const props = defineProps({
+  allMode: { type: Boolean, default: false },
+})
 const authStore = useAuthStore()
 const API_BASE = import.meta.env.VITE_API_APP_URL
 import CopyIconButton from '@/components/CopyIconButton.vue'
@@ -2394,6 +2422,17 @@ const handleAuthError = (err) => {
 }
 
 const loadData = async () => {
+  if (props.allMode) {
+    try {
+      const data = await fetchJson(`${API_BASE}/api/approvals/all-list`)
+      rows.value = Array.isArray(data) ? data : []
+    } catch (err) {
+      console.error('Load all list error:', err)
+      rows.value = []
+      handleAuthError(err)
+    }
+    return
+  }
   try {
     const results = await Promise.allSettled([
       fetchJson(`${API_BASE}/api/approvals`),
@@ -2468,7 +2507,11 @@ const loadDocTypes = async () => {
 
 const loadStatusOptions = async () => {
   try {
-    const data = await fetchJson(`${API_BASE}/api/approvals/statuses`)
+    const data = await fetchJson(
+      props.allMode
+        ? `${API_BASE}/api/approvals/all-list/statuses`
+        : `${API_BASE}/api/approvals/statuses`
+    )
     availableStatuses.value = Array.isArray(data) ? data.filter(Boolean) : []
   } catch (err) {
     console.error('Load approval statuses failed:', err)

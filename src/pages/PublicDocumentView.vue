@@ -42,10 +42,32 @@
               <label>Department</label>
               <input :value="detail.Department || detail.RequesterDepartment || '-'" readonly />
             </div>
+            <div v-if="isAdvance" class="form-row">
+              <label>Need Date</label>
+              <input :value="advanceMeta.needDate ? formatDateForUI(advanceMeta.needDate) : '-'" readonly />
+            </div>
+            <div v-if="leasePeriodText" class="form-row">
+              <label>Lease Period</label>
+              <input :value="leasePeriodText" readonly />
+            </div>
+            <div v-if="compareRefNo" class="form-row">
+              <label>Compare No.</label>
+              <a href="#" class="compare-ref-link" title="View Compare Form" @click.prevent="showCompareRef = true">{{ compareRefNo }}</a>
+            </div>
             <div class="form-row">
               <label>Document No.</label>
               <input :value="displayDocNo" class="doc-no-input" readonly />
             </div>
+            <template v-if="isDar">
+              <div class="form-row">
+                <label>Asset class</label>
+                <input :value="advanceMeta.darAssetClass || '-'" readonly />
+              </div>
+              <div class="form-row">
+                <label>Estimated life (years)</label>
+                <input :value="advanceMeta.darEstimatedLife ?? '-'" readonly />
+              </div>
+            </template>
           </div>
 
           <template v-if="!isCompareForm && !isFreeForm">
@@ -153,6 +175,23 @@
                 <td class="text-right-amount fw-bold">{{ darNbvOrig ? formatNumber(darNbvOrig) : '-' }}</td>
                 <td class="text-right-amount fw-bold">{{ darNbvReval ? formatNumber(darNbvReval) : '-' }}</td>
                 <td class="text-right-amount fw-bold">{{ darNbvBal ? formatNumber(darNbvBal) : '-' }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table v-if="isDar" class="dar-cost-table dar-extra-table">
+            <thead>
+              <tr>
+                <th class="text-center">Capital</th>
+                <th class="text-center">Lease</th>
+                <th class="text-center">Expense</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-right-amount">{{ Number(advanceMeta.darCapital) ? formatNumber(advanceMeta.darCapital) : '-' }}</td>
+                <td class="text-right-amount">{{ Number(advanceMeta.darLease) ? formatNumber(advanceMeta.darLease) : '-' }}</td>
+                <td class="text-right-amount fw-bold">{{ darExpense ? formatNumber(darExpense) : '-' }}</td>
               </tr>
             </tbody>
           </table>
@@ -356,6 +395,40 @@
           </table>
         </div>
 
+        <div v-if="showCostSheet" class="item-section">
+          <div class="block-head">Cost Sheet</div>
+          <table class="item-table">
+            <thead>
+              <tr>
+                <th style="width: 5%">No</th>
+                <th>Service Type</th>
+                <th style="width: 15%" class="text-center">Cost Center</th>
+                <th style="width: 18%">Amount (THB)</th>
+                <th style="width: 25%">Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!costSheetRows.length">
+                <td colspan="5" class="text-center">No cost sheet data.</td>
+              </tr>
+              <tr v-for="(row, index) in costSheetRows" :key="row.Id || index">
+                <td class="text-center">{{ index + 1 }}</td>
+                <td>{{ row.ServiceType || '-' }}</td>
+                <td class="text-center">{{ row.CostCenter || '-' }}</td>
+                <td class="text-right-amount">{{ Number(row.Amount) > 0 ? formatNumber(row.Amount) : '-' }}</td>
+                <td>{{ row.LocationCode ? `${row.LocationCode} - ${row.LocationName || ''}` : '-' }}</td>
+              </tr>
+            </tbody>
+            <tfoot v-if="costSheetRows.length">
+              <tr>
+                <td colspan="3" class="text-end fw-bold">Total:</td>
+                <td class="text-right-amount fw-bold">{{ formatNumber(costSheetTotal) }}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
         <div v-if="attachmentRows.length" class="attach-section">
           <div class="attach-label">Attach File</div>
           <div v-for="file in attachmentRows" :key="file.name" class="attach-card">
@@ -416,6 +489,12 @@
         <button class="close-btn" @click="closeView">Close</button>
       </div>
     </div>
+    <CompareFormPopup
+      v-if="showCompareRef"
+      :doc-no="compareRefNo"
+      :fetch-url="`${API_BASE}/public/view-data/${route.params.token}/compare-form`"
+      @close="showCompareRef = false"
+    />
   </section>
 </template>
 
@@ -429,6 +508,7 @@ import { attachmentRowsFromRecord } from '@/utils/fileUtils'
 import { getDetailVatSummary } from '@/utils/financialUtils'
 import { resolveTemplateKey } from '@/utils/reportTemplate'
 import DOMPurify from 'dompurify'
+import CompareFormPopup from '@/components/CompareFormPopup.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -451,6 +531,7 @@ const templateKey = computed(() => resolveTemplateKey(detail.value?.DocType || d
 const isAdvanceSettlement = computed(() => templateKey.value === 'advancesettlement')
 const isPettyCash = computed(() => templateKey.value === 'pettycash')
 const isDar = computed(() => templateKey.value === 'dar')
+const isAdvance = computed(() => templateKey.value === 'advance')
 const isCompareForm = computed(() => templateKey.value === 'compareform')
 const isFreeForm = computed(() => templateKey.value === 'freeform')
 const isPettyCashSettlement = computed(() => templateKey.value === 'pettycashsettlement')
@@ -502,6 +583,20 @@ const darAdOrig    = computed(() => Number(advanceMeta.value.darAdOrig    ?? 0))
 const darAdReval   = computed(() => Number(advanceMeta.value.darAdReval   ?? 0))
 const darCostBal   = computed(() => darCostOrig.value + darCostReval.value)
 const darAdBal     = computed(() => darAdOrig.value + darAdReval.value)
+const darExpense = computed(() => Number(advanceMeta.value.darCapital || 0) + Number(advanceMeta.value.darLease || 0))
+const noncapMeta = computed(() => { try { return JSON.parse(detail.value?.NoncapMeta || '{}') } catch { return {} } })
+const compareRefNo = computed(() => String(advanceMeta.value.compareFormRefNo || noncapMeta.value.compareFormRefNo || '').trim())
+const showCompareRef = ref(false)
+const leasePeriodText = computed(() =>
+  advanceMeta.value.leasePeriodValue
+    ? `${advanceMeta.value.leasePeriodValue} ${advanceMeta.value.leasePeriodUnit || ''}`.trim()
+    : ''
+)
+const costSheetRows = computed(() => detail.value?.CostSheetItems || [])
+const costSheetTotal = computed(() => costSheetRows.value.reduce((sum, r) => sum + (Number(r.Amount) || 0), 0))
+// Same rule as My List: every type except DAR / Free Form has a Cost Sheet tab (Compare Form excluded here
+// because its price comparison already is the cost basis).
+const showCostSheet = computed(() => !isDar.value && !isFreeForm.value && !isCompareForm.value && costSheetRows.value.length > 0)
 const darNbvOrig   = computed(() => darCostOrig.value + darAdOrig.value)
 const darNbvReval  = computed(() => darCostReval.value + darAdReval.value)
 const darNbvBal    = computed(() => darCostBal.value + darAdBal.value)
@@ -584,6 +679,11 @@ const closeView = () => {
     return
   }
   window.close()
+  // A tab opened from an e-mail link cannot always be closed by script: leave a clear end state instead.
+  setTimeout(() => {
+    detail.value = null
+    errorMessage.value = 'You can now close this tab.'
+  }, 300)
 }
 
 onMounted(loadDetail)
@@ -1059,5 +1159,14 @@ onMounted(loadDetail)
     width: 100%;
     margin: 6px 0;
   }
+}
+.compare-ref-link {
+  color: #1a6fd6;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.dar-extra-table {
+  margin-top: 8px;
 }
 </style>

@@ -121,7 +121,11 @@
 import { onMounted, ref } from 'vue'
 import { fetchJson } from '@/services/api'
 
-const props = defineProps({ docNo: { type: String, required: true } })
+// fetchUrl: optional override for pages without a login (e-mail "view" link), see PublicDocumentView.vue.
+const props = defineProps({
+  docNo: { type: String, required: true },
+  fetchUrl: { type: String, default: '' },
+})
 const emit = defineEmits(['close'])
 
 const API_BASE = import.meta.env.VITE_API_APP_URL
@@ -156,7 +160,8 @@ const close = () => emit('close')
 onMounted(async () => {
   try {
     data.value = await fetchJson(
-      `${API_BASE}/api/approvals/compare-form-detail?docNo=${encodeURIComponent(props.docNo)}`
+      props.fetchUrl ||
+        `${API_BASE}/api/approvals/compare-form-detail?docNo=${encodeURIComponent(props.docNo)}`
     )
   } catch (err) {
     error.value = err.message || 'Could not load the Compare Form.'

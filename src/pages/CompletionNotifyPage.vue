@@ -55,8 +55,8 @@
           </button>
         </div>
 
-        <div v-if="draft[cfg.DocTypeId].notifyTarget === 'RECIPIENTS'" class="recipients">
-          <h4>Recipients</h4>
+        <div class="recipients">
+          <h4>{{ draft[cfg.DocTypeId].notifyTarget === 'REQUESTER' ? 'Additional recipients (e-mailed together with the requester)' : 'Recipients' }}</h4>
           <table class="modern-table">
             <thead>
               <tr>

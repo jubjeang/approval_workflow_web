@@ -44,6 +44,8 @@ const hasRole = (role) => {
   }
 }
 
+const hasAnyRole = (roles) => roles.some((role) => hasRole(role))
+
 const hasUserManagementAccess = () => hasRole('Admin') || hasPermission('user:manage')
 
 const router = createRouter({
@@ -65,6 +67,12 @@ const router = createRouter({
       name: 'Approvals',
       component: () => import('@/pages/ApprovalList.vue'),
       meta: { requiresAuth: true },
+    },
+    {
+      path: '/approvals/all',
+      name: 'AllApprovals',
+      component: () => import('@/pages/AllApprovalList.vue'),
+      meta: { requiresAuth: true, requiresAnyRole: ['Admin', 'Secretary_Director'] },
     },
     {
       path: '/approvals/new',
@@ -190,6 +198,10 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.meta?.requiresRole && !hasRole(to.meta.requiresRole)) {
+    return next({ path: '/forbidden' })
+  }
+
+  if (to.meta?.requiresAnyRole && !hasAnyRole(to.meta.requiresAnyRole)) {
     return next({ path: '/forbidden' })
   }
 

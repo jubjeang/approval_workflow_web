@@ -43,6 +43,12 @@ const baseMenus = [
     hidden: () => false,
   },
   {
+    label: 'All List',
+    path: '/approvals/all',
+    icon: 'M4 5h16v2H4V5zm0 6h16v2H4v-2zm0 6h10v2H4v-2zm13.5-.5 1.5 1.5 3-3.5',
+    hidden: () => !(authStore.hasRole('Admin') || authStore.hasRole('Secretary_Director')),
+  },
+  {
     label: 'Pending Approvals',
     path: '/main/waiting',
     icon: 'M12 3.75A8.25 8.25 0 1 0 20.25 12 8.26 8.26 0 0 0 12 3.75zm0 1.5A6.75 6.75 0 1 1 5.25 12 6.76 6.76 0 0 1 12 5.25zm.75 2.5h-1.5V12a.75.75 0 0 0 .75.75H16v-1.5h-3.25V7.75z',
@@ -94,7 +100,9 @@ const baseMenus = [
 
 const visibleMenus = computed(() => baseMenus.filter((menu) => !menu.hidden()))
 
-const isActive = (path) => route.path.startsWith(path)
+// /approvals/all (All List) must not also highlight My List (/approvals).
+const isActive = (path) =>
+  path === '/approvals' ? route.path === path || (route.path.startsWith('/approvals/') && route.path !== '/approvals/all') : route.path.startsWith(path)
 const go = (path) => router.push(path)
 </script>
 
